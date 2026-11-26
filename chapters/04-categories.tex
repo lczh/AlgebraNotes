@@ -1,0 +1,255 @@
+\newpage
+
+\section{Categories}
+A category is a more abstract definition of ``collections'' of objects. Categories
+are useful because \textit{the same definition} can work in several categories.
+\subsection{Basic definitions \& examples}
+\begin{definition}
+A \textit{category} $\C$ consists of 
+\begin{itemize}
+\item a class $\Obj\left(\C\right)$ of \textit{objects}
+\item for all $A,B\in \Obj\left(\C\right)$, a set $\Hom_{\C}\left(A,
+B\right)$, or simply $\Hom\left(A,B\right)$ of \textit{morphisms} from
+$A$ to $B$
+\item for all $A,B,C\in \Obj\left(\C\right)$, a function $\circ:
+\Hom\left(B,C\right)\times \Hom\left(A,B\right)\rightarrow
+\Hom\left(A,C\right)$, called \textit{composition}, such that:
+\begin{enumerate}
+\item composition is associative: Let $A,B,C,D\in \Obj\left(\C\right)$,
+$f\in \Hom\left(A,B\right)$, $g\in \Hom\left(B,C\right)$, $h\in
+\Hom\left(C,D\right)$, then
+\[
+h\circ \left(g\circ f\right)=\left(h\circ g\right)\circ f
+\]
+\item identities: For each $A\in \Obj\left(\C\right)$, there is a
+$1_A\in \Hom\left(A,A\right)$, such that for all $B\in \Obj\left(
+\C\right),f\in \Hom\left(A,B\right),g\in \Hom\left(B,A\right)$:
+\[
+f\circ 1_A=f, 1_A\circ g=g
+\]
+Notice for fixed $A$, $1_A$ is unique: duplicate the argument that proves
+the identity of a binary operation is unique.
+\end{enumerate}
+\end{itemize}
+\end{definition}
+
+\begin{example}
+\begin{enumerate}
+\item The most basic example is the category \underline{Set} of sets:
+\begin{itemize}
+\item $\Obj\left(\underline{\text{Set}}\right)=\text{all sets}$
+\item $\Hom_{\underline{\text{Set}}}\left(A,B\right)=\text{functions from
+$A$ to $B$}$
+\item $\circ=\text{composition of functions}$
+\end{itemize}
+\item One can obtain different categories by taking fewer morphisms:
+\begin{enumerate}
+
+\item 
+\begin{itemize}
+\item $\Obj=\text{all sets}$
+\item $\Hom\left(A,B\right)=\text{bijections from $A$ to $B$}$
+\item $\circ=\text{composition}$
+\end{itemize}
+\item 
+\begin{itemize}
+\item $\Obj=\text{all sets}$
+\item $\Hom\left(A,B\right)=\begin{cases}
+\emptyset, & \text{if $A\not \subseteq B$}\\
+\left\lbrace \text{the inclusion map $A\hookrightarrow B$}\right\rbrace, 
+& \text{if $A\subseteq B$}
+\end{cases}$
+\item $\circ=\text{composition}$
+\end{itemize}
+\end{enumerate}
+\item $\Obj=\Z,\Hom\left(n,m\right)=\begin{cases}
+\emptyset, & \text{if $n>m$} \\
+\text{one element set }\left\lbrace f_{nm}\right\rbrace, & \text{if $n\leq m$}
+\end{cases}$
+
+For composition, we need $\circ:\Hom\left(n,m\right)\times \Hom
+\left(k,n\right)\rightarrow \Hom\left(k,m\right)$.
+\begin{itemize}
+\item If $k\leq n\leq m$, $f_{nm}\circ f_{kn}:=f_{km}$.
+\item Otherwise, there's nothing to define: simply $\emptyset$.
+\end{itemize}
+\item The category of graphs, \underline{Graph}:
+\begin{itemize}
+\item $\Obj\left(\underline{\text{Graph}}\right)=\left\lbrace\text{all 
+graphs}\right\rbrace$
+\item $\Hom\left(G,H\right)=\left\lbrace \text{all homomorphisms from
+$G$ to $H$}\right\rbrace$. Let's recall the definition of a homomorphism of
+graphs: it is a function $f:V\left(G\right)\rightarrow V\left(H\right)$ such that
+if $\left\lbrace x,y\right\rbrace \in E\left(G\right)$, then $\left\lbrace f\left(x
+\right),f\left(y\right)\right\rbrace\in E\left(H\right)$.
+\item $\circ=\text{composition}$
+\end{itemize}
+\item The category of groups, \underline{Grp}:
+\begin{itemize}
+\item $\Obj\left(\underline{\text{Grp}}\right)=\left\lbrace \text{all groups}\right\rbrace$
+\item $\Hom\left(G,H\right)=\left\lbrace \text{all group homomorphisms
+from $G$ to $H$}\right\rbrace$
+\item $\circ=\text{composition}$
+\end{itemize}
+\end{enumerate}
+\end{example}
+
+\newpage
+
+\subsection{Monomorphism, epimorphism}
+In this section, we introduce some general concepts for different categories,
+which are useful in understanding more about groups. 
+\begin{definition}
+Let $\C$ be a category, and $A,B\in \Obj\left(\C\right)$.
+\begin{itemize}
+\item $f\in \Hom\left(A,B\right)$ is a \textit{monomorphism} if for all
+$C\in \Obj\left(\C\right)$ and $g,h\in \Hom\left(C,A\right)$,
+\[
+f\circ g=f\circ h\Rightarrow g=h
+\]
+\item Similarly, $f$ is an \textit{epimorphism} if for all $C\in \Obj\left(
+\C\right)$ and $g,h\in \Hom\left(B,C\right)$, 
+\[
+g\circ f=h\circ f\Rightarrow g=h
+\]
+\end{itemize}
+\end{definition}
+In the category \underline{Set}, it is not hard to show that
+\begin{itemize}
+\item monomorphism $\Leftrightarrow$ injective
+\item epimorphism $\Leftrightarrow$ surjective
+\end{itemize}
+What about in \underline{Grp}? Clearly, injectivity implies monomorphism.
+What about monomorphism implies injectivity? 
+\begin{proof}
+Suppose $f:A\rightarrow B$ is a group homomorphism, take $a,a'\in A$
+with $f\left(a\right)=f\left(a'\right)$. Then there are homomorphisms
+$g,h:\Z\rightarrow A$ given by $g\left(n\right):=a^n,h\left(n\right):=\left(a'
+\right)^n$. Let's verify $f$ and $g,h$ satisfy the monomorphism condition:
+\begin{align*}
+\left(f\circ g\right)\left(n\right) & = f\left(g\left(n\right)\right) \\
+& = f\left(a^n\right) \\
+& = f\left(a\right)^n && \text{since $f$ is a homomorphism} \\
+& = f\left(a'\right)^n \\
+& = f\left(\left(a'\right)^n\right) \\
+& = f\left(h\left(n\right)\right) \\
+& = \left(f\circ h\right)\left(n\right)
+\end{align*}
+So $f\circ g=f\circ h$, combined with $f$ being a monomorphism, we have
+$g=h\Rightarrow g\left(1\right)=h\left(1\right) \Rightarrow a=a'$, therefore,
+$f$ is injective.
+\end{proof}
+So indeed, monomorphism in \underline{Grp} $\Leftrightarrow$ injective.
+
+Note: in this proof, we have used the property of integers: for every group
+$A$ and $a\in A$, there is a unique homomorphism $\Z\rightarrow A$
+sending 1 to $a$.
+
+What about epimorphisms? Surjectivity implies epimorphisms. How about
+the converse? In the category of \underline{Grp}, the converse is true, 
+however, it is a non-trivial task to show.
+
+\begin{theorem}[Schreier]
+If a group homomorphism $\varphi:H\rightarrow G$ is an epimorphism in the
+category \underline{Grp}, then $\varphi$ is surjective.
+\end{theorem}
+Notice it is not true in every category.
+\begin{example}
+Consider the category of subsets of $\R^n$, $n\in \N$, with continuous
+functions as morphisms. The embedding $\iota:\Q\hookrightarrow \R$ is,
+surprisingly, an epimorphism. Given $g,h:\R \rightarrow \R^n$ as continuous
+functions, suppose $g\circ \iota=h\circ \iota$. Since $\Q$ is dense in $\R$, a 
+continuous function on $\R$ is determined by its values on rational points.
+Therefore, $g=h$, and $\iota$ is an epimorphism. But clearly, $\iota$ is not
+surjective.
+\end{example}
+\begin{proof}[Proof of Schreier]
+We can first decompose $\varphi$ into the following diagram: \\
+\begin{tikzcd}[sep = huge]
+H \arrow[r] \arrow[dr, "\varphi"] & \im\left(\varphi\right) 
+\arrow[d, hook, "\iota"] \\
+& G
+\end{tikzcd} \\
+The claim is, if $\varphi$ is an epimorphism, then so is $\iota$. Let $g,h:G
+\rightarrow K$ be group homomorphisms, if $g\circ \iota=h\circ \iota$, then
+$g\circ \varphi=h\circ \varphi$: for any $x\in H$, let $t=\varphi\left(x\right)$, 
+then \added{$g(\varphi(x))=(g\circ\iota)(t)=(h\circ\iota)(t)=h(\varphi(x))$}. 
+So $g=h$ since $\varphi$ is an epimorphism. Therefore, it suffices to 
+consider the case where $H\leq G$, and $\varphi: H\hookrightarrow G$ is 
+the inclusion map. Since $\varphi$ is the inclusion map, $\varphi$ is 
+surjective if and only if $H=G$, and we will show this. 
+\begin{lemma}
+If $H$ is normal in $G$, then $H=G$.
+\end{lemma}
+\begin{proof}[Proof of Lemma]
+Consider the two homomorphisms from $G$ to $G/H$:
+\begin{itemize}
+\item the quotient homomorphism $q:G\twoheadrightarrow G/H$
+\item the trivial homomorphism $t:G\rightarrow G/H:g\mapsto H$
+\end{itemize}
+The claim is $q\circ \varphi=t\circ \varphi$, since for all $h\in H$, we have
+$\left(q\circ \varphi\right)\left(h\right)=q\left(h\right)=H$, and 
+$\left(t\circ \varphi\right)\left(h\right)=t\left(h\right)=H$. Since $\varphi$ is
+an epimorphism, we have $q=t$, i.e., the quotient map is nothing but the 
+trivial map, this means $G/H=\left\lbrace H\right\rbrace$, i.e., $G=H$, as
+desired.
+\end{proof}
+\begin{corollary}
+In such a scenario, we can assume $|G/H|\geq 3$.
+\end{corollary}
+\begin{proof}[Proof of Corollary]
+If $|G/H|=1$, then $G=H$. Otherwise, if $|G/H|=2$, then there are exactly
+two cosets: $H$ and $gH$, for some $g\in G$. Suppose $H$ is not normal,
+i.e., there is some $a\in G$ such that $aHa^{-1}\neq H$, which means,
+\added{after replacing $a$ by $a^{-1}$ if necessary,} there is some $h\in H$,
+with $aha^{-1}\not \in H$. Clearly, $a\not \in H$, so
+we can write $a=g\ell$, for some $\ell\in H$, and $aha^{-1}\not \in H$ implies
+that $aha^{-1}=gh'$, for some $h'\in H$. Multiply both sides by $g^{-1}$,
+we get $g^{-1}aha^{-1}=h'\Rightarrow g^{-1}g\ell h\ell^{-1}g^{-1}=h'
+\Rightarrow \ell h\ell^{-1}g^{-1}=h'$, since $\ell,h,h'\in H$, it must be the
+case that $g^{-1}\in H\Rightarrow g\in H$, contradicts that $gH$ and $H$
+partition $G$. Thus, $H$ must be normal\added{, and then $H=G$ by the lemma}.
+\end{proof}
+Toward a contradiction, let's assume $H\neq G$, so $H$ cannot be normal.
+By the above corollary, it's safe to say $|G/H|\geq 3$. We will show that in this
+case, it's possible to construct two homomorphisms $\alpha,\beta:G
+\rightarrow \Sym\left(G\right)$, such that $\alpha\circ \varphi=\beta\circ
+\varphi$, but $\alpha\neq \beta$, which contradicts that $\varphi$ is an 
+epimorphism. Define $\alpha=\text{left multiplication action}$, and 
+$\beta=\alpha \text{ conjugated by ``swapping'' two of the cosets of $H$}$.
+More specifically, since $|G/H|\geq 3$, there are two elements $u,v\in G$
+such that $H,Hu,Hv$ are all distinct\added{: the map $gH\mapsto Hg^{-1}$ is
+a well-defined bijection from left cosets to right cosets, so $H$ also has at
+least 3 right cosets}. Let $\pi:G\rightarrow G$ be the 
+bijection such that 
+\[
+\pi\left(g\right):=\begin{cases}
+hv, & \text{if $g=hu$ for some $h\in H$} \\
+hu, & \text{if $g=hv$ for some $h\in H$} \\
+g, & \text{if $g\not \in Hu\cup Hv$}
+\end{cases}
+\]
+Define an action $\beta:G\curvearrowright G$ by $\beta\left(g\right):=
+\pi\circ \alpha\left(g\right)\circ \pi^{-1}=\pi\circ \alpha\left(g\right)\circ \pi$.
+We need to check $\alpha,\beta$ agree on $H$. Take $h,h'\in H$, then
+\begin{itemize}
+\item $\alpha\left(h\right)\left(h'\right)=hh',\beta\left(h\right)\left(h'\right)=
+\pi\circ \alpha\left(h\right)\circ \pi\left(h'\right)=\pi\circ \alpha\left(h\right)
+\left(h'\right)=\pi\left(hh'\right)=hh'$
+\item $\alpha\left(h\right)\left(h'u\right)=hh'u,\beta\left(h\right)\left(h'u\right)
+=\pi\circ \alpha\left(h\right)\circ \pi\left(h'u\right)=\pi\circ \alpha\left(h\right)
+\left(h'v\right)=\pi\left(hh'v\right)=hh'u$
+\item $\alpha\left(h\right)\left(h'v\right)=hh'v,\beta\left(h\right)\left(h'v\right)
+=\pi \circ \alpha\left(h\right)\circ \pi\left(h'v\right)=\pi \circ \alpha\left(h\right)
+\left(h'u\right)=\pi\left(hh'u\right)=hh'v$
+\item \added{if $g\not\in H\cup Hu\cup Hv$, then $hg\not\in Hu\cup Hv$ either
+since $Hhg=Hg$, so $\alpha(h)(g)=hg$ and
+$\beta(h)(g)=\pi(\alpha(h)(\pi(g)))=\pi(hg)=hg$}
+\end{itemize}
+Thus, $\alpha|_H=\beta|_H\Rightarrow \alpha\circ \varphi=\beta\circ\varphi$,
+but $\alpha\neq \beta$, in particular, $\alpha\left(u\right)\neq \beta\left(u
+\right):\alpha\left(u\right)\left(e\right)=u,\beta\left(u\right)\left(e\right)=v$.
+This completes the contradiction, and thus completes the proof of the 
+theorem.
+\end{proof}
+

@@ -1,0 +1,49 @@
+% Figure 10 (chapters/03-groups.tex, transitive actions of (Z,+); scan: figures/scans/10.jpg).
+% A two-column table, as in the scan: each shape of orbit (a fixed point, a 2-cycle, a
+% 3-cycle, ..., an infinite chain) next to the corresponding subgroup of Z
+% (Z, 2Z, 3Z, ..., {0}). Arrows show the action of 1, clockwise as in the scan.
+% Header wording copyedited ("isomorphic classes of transitive action" ->
+% "Isomorphism classes of transitive actions"; "subgroup" -> "subgroups"), matching
+% the text just above the figure.
+\begin{tikzpicture}[
+  x=1cm, y=1cm, font=\small, line cap=round,
+  vtx/.style={circle, fill, inner sep=0pt, minimum size=3.6pt},
+  map/.style={line width=0.6pt, -{Stealth[length=4.5pt,width=3.6pt]}, shorten <=2.5pt, shorten >=2.5pt},
+  rule/.style={dashed, line width=0.5pt},
+]
+  % header and rules
+  \node[align=center] at (0,0) {Isomorphism classes of\\ transitive actions};
+  \node[align=center] at (5.6,0) {Conjugacy classes of\\ subgroups of $\Z$};
+  \draw[rule] (-2.7,-0.6) -- (7.8,-0.6);
+  \draw[rule] (2.9,0.55) -- (2.9,-7.7);
+  % one point
+  \node[vtx] (a) at (0,-1.75) {};
+  \draw[map, shorten <=1pt, shorten >=1pt] (a) to[out=60, in=120, looseness=25] (a);
+  \node at (5.6,-1.5) {$\Z$};
+  % two points
+  \node[vtx] (b1) at (-0.6,-2.9) {};
+  \node[vtx] (b2) at (0.6,-2.9) {};
+  \draw[map] (b1) to[bend left=45] (b2);
+  \draw[map] (b2) to[bend left=45] (b1);
+  \node at (5.6,-2.9) {$2\Z$};
+  % three points
+  \begin{scope}[shift={(0,-4.45)}]
+    \foreach \a in {90,330,210} \node[vtx] at (\a:0.6) {};
+    \foreach \a in {90,330,210} {
+      \draw[map, shorten <=3pt, shorten >=3pt] (\a:0.6) arc[start angle=\a, end angle=\a-120, radius=0.6];
+    }
+  \end{scope}
+  \node at (5.6,-4.45) {$3\Z$};
+  % and so on
+  \node at (0,-5.65) {$\vdots$};
+  \node at (5.6,-5.65) {$\vdots$};
+  % an infinite chain
+  \node (l) at (-2.35,-6.75) {$\cdots$};
+  \foreach \x [count=\k] in {-1.6,-0.8,0,0.8,1.6} \node[vtx] (c\k) at (\x,-6.75) {};
+  \node (r) at (2.35,-6.75) {$\cdots$};
+  \draw[map, shorten <=0pt] (l) -- (c1);
+  \foreach \k [evaluate=\k as \kk using int(\k+1)] in {1,...,4} \draw[map] (c\k) -- (c\kk);
+  \draw[map, shorten >=0pt] (c5) -- (r);
+  \node at (0,-7.3) {an infinite chain};
+  \node at (5.6,-6.75) {$\{0\}$};
+\end{tikzpicture}%

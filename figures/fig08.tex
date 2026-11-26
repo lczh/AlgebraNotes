@@ -1,0 +1,18 @@
+% Figure 8 (chapters/03-groups.tex, an action of Z on [6]; scan: figures/scans/8.jpg).
+% The permutation alpha(1) = (3,4,5,2,1,6) as arrows i -> alpha(1)(i), as in the scan:
+% 1 -> 3 and 3 -> 5 above the row, 5 -> 1 below it, 2 -> 4 and 4 -> 2 as two arcs
+% under 2, 3, 4 (4 -> 2 the inner one), and a loop at 6 (6 is fixed).
+\begin{tikzpicture}[
+  x=1cm, y=1cm, font=\small, line cap=round,
+  pnt/.style={inner sep=2pt},
+  map/.style={line width=0.6pt, -{Stealth[length=4.5pt,width=3.6pt]}, shorten <=1pt, shorten >=1pt},
+]
+  \foreach \i in {1,...,5} \node[pnt] (n\i) at (1.1*\i,0) {$\i$};
+  \node[pnt] (n6) at (6.9,0) {$6$};
+  \draw[map] (n1) to[bend left=55] (n3);
+  \draw[map] (n3) to[bend left=55] (n5);
+  \draw[map] (n5) to[bend left=50] (n1);
+  \draw[map] (n4) to[bend left=35] (n2);
+  \draw[map] (n2) to[bend right=70] (n4);
+  \draw[map] (n6.south east) to[out=-60, in=-120, looseness=9] (n6.south west);
+\end{tikzpicture}%

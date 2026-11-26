@@ -1,0 +1,47 @@
+% Figure 1 (chapters/03-groups.tex, automorphisms of graphs; scan: figures/scans/1.jpg).
+% Three graphs: (1) a long path, (2) a triangle with vertices 0, 1, 2,
+% (3) a square with vertices 0, 1, 2, 3 in cyclic order (0 top left, 1 bottom left,
+% 2 bottom right, 3 top right), as in the scan.
+\begin{tikzpicture}[
+  x=1cm, y=1cm, font=\small, line cap=round,
+  vtx/.style={circle, fill, inner sep=0pt, minimum size=3.6pt},
+  edge/.style={line width=0.7pt},
+  num/.style={draw, circle, line width=0.5pt, inner sep=1pt, minimum size=11pt},
+]
+  % (1) a long path
+  \node[num] at (0,0) {1};
+  \node[anchor=west] at (0.35,0) {$G={}$};
+  \foreach \x in {1.6,2.3,3.0,3.7,4.4,6.3,7.0} \node[vtx] (p\x) at (\x,0) {};
+  \draw[edge] (1.6,0) -- (4.4,0) -- (4.85,0);
+  \draw[edge, dotted] (4.95,0) -- (5.75,0);
+  \draw[edge] (5.85,0) -- (7.0,0);
+  \node[anchor=west] at (7.4,0) {$\Rightarrow$ a long path};
+  % (2) a triangle
+  \begin{scope}[yshift=-1.75cm]
+    \node[num] at (0,0) {2};
+    \node[anchor=west] at (0.35,0) {$G={}$};
+    \coordinate (t0) at (2.3,0.62);
+    \coordinate (t1) at (1.6,-0.59);
+    \coordinate (t2) at (3.0,-0.59);
+    \draw[edge] (t0) -- (t1) -- (t2) -- cycle;
+    \node[vtx, label={above:$0$}] at (t0) {};
+    \node[vtx, label={below left:$1$}] at (t1) {};
+    \node[vtx, label={below right:$2$}] at (t2) {};
+    \node[anchor=west] at (3.6,0) {$\Rightarrow$ triangle\,/\,3-cycle};
+  \end{scope}
+  % (3) a square
+  \begin{scope}[yshift=-4.15cm]
+    \node[num] at (0,0) {3};
+    \node[anchor=west] at (0.35,0) {$G={}$};
+    \coordinate (s0) at (1.6,0.65);
+    \coordinate (s1) at (1.6,-0.65);
+    \coordinate (s2) at (2.9,-0.65);
+    \coordinate (s3) at (2.9,0.65);
+    \draw[edge] (s0) -- (s1) -- (s2) -- (s3) -- cycle;
+    \node[vtx, label={above left:$0$}] at (s0) {};
+    \node[vtx, label={below left:$1$}] at (s1) {};
+    \node[vtx, label={below right:$2$}] at (s2) {};
+    \node[vtx, label={above right:$3$}] at (s3) {};
+    \node[anchor=west] at (3.6,0) {$\Rightarrow$ square\,/\,4-cycle};
+  \end{scope}
+\end{tikzpicture}%

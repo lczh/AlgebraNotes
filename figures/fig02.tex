@@ -1,0 +1,17 @@
+% Figure 2 (chapters/03-groups.tex, the dihedral group D_{2n}; scan: figures/scans/2.jpg).
+% The n-cycle with vertices 0, 1, 2, 3, ..., n-3, n-2, n-1. As in the scan, 0 is at
+% the bottom and the labels increase clockwise (1, 2, 3 up the left side, n-1, n-2,
+% n-3 up the right side); the dotted arc stands for the vertices not drawn.
+% Same layout as Figures 3, 4 and the first panel of Figure 9.
+\begin{tikzpicture}[
+  x=1cm, y=1cm, font=\small, line cap=round,
+  vtx/.style={circle, fill, inner sep=0pt, minimum size=3.6pt},
+  edge/.style={line width=0.7pt},
+]
+  \def\rad{1.6}
+  \draw[edge] (150:\rad) -- (190:\rad) -- (230:\rad) -- (270:\rad) -- (310:\rad) -- (350:\rad) -- (30:\rad);
+  \draw[edge, dotted] (150:\rad) arc[start angle=150, end angle=30, radius=\rad];
+  \foreach \a/\lab in {270/0, 230/1, 190/2, 150/3, 310/n-1, 350/n-2, 30/n-3} {
+    \node[vtx, label={[label distance=1pt]\a:{$\lab$}}] at (\a:\rad) {};
+  }
+\end{tikzpicture}%

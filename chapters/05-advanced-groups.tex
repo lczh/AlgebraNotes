@@ -1,0 +1,933 @@
+\newpage
+
+\section{Advanced Topics on Groups}
+In this section, we study more advanced topics on groups, including 
+products \& coproducts, free groups, and Sylow groups.
+\subsection{Product \& coproduct of groups}
+Before studying products \& coproducts of groups, let's first recall them
+in \underline{Set}.
+It is best to illustrate the definitions of products \& coproducts with 
+diagrams. The first is what we need for the product of sets: \\
+\begin{tikzcd}[sep = huge]
+X\times Y \arrow[r, "p"] \arrow[d, "q"] & X\\
+Y & A \arrow[u, "f"] \arrow[l, "g"] \arrow[ul, dashed, "\exists !h"]
+\end{tikzcd} \\
+The second one is what we need for the coproduct of sets, and the coproduct
+is sometimes called \textit{disjoint union}: \\
+\begin{tikzcd}[sep = huge]
+X\sqcup Y \arrow[dr, dashed, "\exists !h"] & X \arrow[l, "i"] \arrow[d, "f"]\\
+Y \arrow[u, "j"] \arrow[r, "g"]& A
+\end{tikzcd} \\
+In \underline{Grp}: Given groups $G,H$, we want a group $G\times H$ and
+homomorphisms $p:G\times H\rightarrow G,q:G\times H\rightarrow H$,
+such that \\
+\begin{tikzcd}[sep = huge]
+G\times H \arrow[r, "p"] \arrow[d, "q"] & G\\
+H & F \arrow[u, "\varphi"] \arrow[l, "\psi"] \arrow[ul, dashed, "\exists !\xi"]
+\end{tikzcd} \\
+As a set, $G\times H$ is just the Cartesian product of $G$ and $H$, where
+operations are defined as $\left(g_1,h_1\right)\cdot \left(g_2,h_2\right):=
+\left(g_1g_2,h_1h_2\right)$, i.e., pointwise multiplication. Define 
+homomorphisms $p,q$ as $p\left(g,h\right)=g,q\left(g,h\right)=h$. Given
+homomorphisms $\varphi:F\rightarrow G,\psi:F\rightarrow H$, there exists
+a unique $\xi:F\rightarrow G\times H$, such that $p\circ \xi=\varphi,
+q\circ \xi=\psi$, by $\xi\left(f\right)=\left(\varphi\left(f\right),\psi\left(f\right)
+\right)$. 
+\begin{definition}
+$G\times H$ is called the \textit{direct product of $G$ and $H$}.
+\end{definition}
+
+\begin{example}
+\begin{enumerate}
+\item $G\times \text{ trivial group}\cong G$
+\item $\Z\times \Z=\Z^2$
+\item $\Z_3\times \Z_7\cong \Z_{21}$
+\begin{exercise}
+Show that if $n,m\geq 2$, $\gcd\left(m,n\right)=1$, then $\Z_n\times
+\Z_m\cong \Z_{nm}$.
+\end{exercise}
+However, \added{the condition $\gcd\left(m,n\right)=1$ cannot be dropped}:
+for example, $\Z_2\times \Z_2\not \cong \Z_4$, since
+$\Z_4$ is cyclic but the former is not.
+\end{enumerate}
+\end{example}
+Now let's switch gears to look at coproducts. In \underline{Grp}, what
+we want is: \\
+\begin{tikzcd}[sep = huge]
+G * H \arrow[dr, dashed, "\exists !\xi"] & G \arrow[l, "i"] \arrow[d, "\varphi"]\\
+H \arrow[u, "j"] \arrow[r, "\psi"]& F
+\end{tikzcd} \\
+Recall that in \underline{Set}: Example~\ref{disjointUnion}, we have shown that if
+$\im\left(i\right)\cap \im\left(j\right)=\emptyset$, then we can simply take
+the union of $G$ and $H$. However, $\im\left(i\right)\cap \im\left(j\right)
+\neq \emptyset$, since $i\left(e_G\right)=j\left(e_H\right)$. The question is,
+is there any group $K$ such that there are homomorphisms $i:G\rightarrow 
+K,j:H\rightarrow K$, $i,j$ are injective, and $\im\left(i\right)\cap \im\left(j
+\right)=\left\lbrace e_K\right\rbrace$? Consider $K=G\times H$, and 
+$i:g\mapsto \left(g,e_H\right),j:h\mapsto \left(e_G,h\right)$.
+
+\begin{proposition}
+In the category \underline{Ab}, a.k.a. abelian groups, $G\times H$ is the 
+coproduct of $G$ and $H$.
+\end{proposition}
+\begin{proof}
+Take an abelian group $F$ with homomorphisms $\varphi:G\rightarrow F,
+\psi:H\rightarrow F$, we want to show there exists a unique $\xi:G\times H
+\rightarrow F$ such that the diagram holds. Simply define $\xi\left(g,h\right)
+:=\varphi\left(g\right)+\psi\left(h\right)$, this is a homomorphism, since
+\begin{align*}
+\xi\left(\left(g_1,h_1\right)+\left(g_2,h_2\right)\right)& =\xi\left(g_1+g_2,h_1+
+h_2\right)\\
+& =\varphi\left(g_1+g_2\right)+\psi\left(h_1+h_2\right)\\
+& =\varphi\left(g_1\right)+\varphi\left(g_2\right)+\psi\left(h_1\right)+\psi
+\left(h_2\right) \\
+& =\varphi\left(g_1\right)+\psi\left(h_1\right)+\varphi\left(g_2\right)+\psi
+\left(h_2\right) \\
+& =\xi\left(g_1,h_1\right)+\xi\left(g_2,h_2\right)
+\end{align*}
+\added{Notice that $\xi\left(g,0\right)=\varphi\left(g\right)+\psi\left(0\right)
+=\varphi\left(g\right)$, so $\xi\circ i=\varphi$, and similarly $\xi\circ j=\psi$.}
+We leave the uniqueness part as an exercise to the reader.
+\end{proof}
+So in abelian groups, we call coproducts \textit{direct sums}.
+
+What about \underline{Grp}? We need to introduce the notion of 
+\textit{free groups}.
+
+\newpage
+
+\subsection{Free groups}
+What are free groups? We use a diagram to introduce the idea. Let $X$ be
+a set and $G$ be a group, then the free group $\F_X$ is the group that
+satisfies the following diagram: \\
+\begin{tikzcd}[sep = huge]
+\label{freeGroupDiag}
+X \arrow[r] \arrow[dr, "f"] & \F_X \arrow[d, dashed, "\exists !\varphi"] \\
+&  G
+\end{tikzcd} \\
+Let's first do the easy case, say $X=\left\lbrace x\right\rbrace$, then we 
+claim $\F_X\cong \Z$, and $\varphi:\Z\rightarrow G:n\mapsto \left(f\left(x
+\right)\right)^n$, and for the map from $\left\lbrace x\right\rbrace$ to 
+$\F_X$, we simply map $x$ to 1. Given such a setting, $\varphi$ is clearly
+unique, and is also a homomorphism.
+
+What if $X=\left\lbrace x,y\right\rbrace$, in such a scenario, what should
+$\F_{\left\lbrace x,y\right\rbrace}$ look like? To address this problem, we
+need to introduce the concept of \textit{reduced words}.
+
+\begin{definition}
+Let $X$ be a set (generators), define \[X'=\left\lbrace x': x\in X \text{ is 
+associated with $x'$, serve as \textit{inverse}}\right\rbrace\]
+The \textit{words} over $X\cup X'$ are simply $\left(X\cup X'\right)^*$, where
+$A^*$ is the \textit{Kleene star}, i.e., all words over alphabet $A$ with finite
+length. The \textit{reduced words} are a subset of words over $X\cup X'$,
+with no $x$ and $x'$ adjacent to each other.
+\end{definition}
+
+\begin{definition}
+The \textit{free group} over a set $X$, denoted by $\F_X$, is defined as the set
+of all reduced words over $X\cup X'$. The
+group operation is concatenation+reduction, i.e., for two reduced words
+$w_1,w_2$, we first concatenate them, then cancel out all adjacent $x$ and
+$x'$.
+\end{definition}
+
+\begin{exercise}
+Show that such an operation is associative. In other words, the result of
+reducing a word is independent of the order of reductions.
+\end{exercise}
+
+For simplicity, we write $x^{-1}$ for $x'$.
+
+Whenever $G$ is a group, $f:X\rightarrow G$, then there exists a unique
+homomorphism $\varphi:\F_X\rightarrow G$ that completes the diagram
+in Section~\ref{freeGroupDiag}: let $w=x_1x_2\ldots x_n$ be a reduced word, define
+$\varphi\left(w\right)=f\left(x_1\right)f\left(x_2\right)\ldots f\left(x_n\right)$,
+and define $f\left(x^{-1}\right):=\left(f\left(x\right)\right)^{-1}$.
+
+What is the coproduct $\Z*\Z$? \\
+\begin{tikzcd}[sep = huge]
+\Z * \Z\cong \F_{\left\lbrace x,y\right\rbrace} \arrow[dr, dashed, "\exists !\xi"] 
+& \Z \arrow[l, "1\mapsto x"] \arrow[d, "1\mapsto a"]\\
+\Z \arrow[u, "1\mapsto y"] \arrow[r, "1\mapsto b"]& G
+\end{tikzcd} \\
+Since $\varphi:\Z\rightarrow G,\psi:\Z\rightarrow G$, we can abstract them
+as $1\mapsto a,1\mapsto b$, so $\xi$ is defined as $\xi\left(x\right)=
+\varphi\left(1\right)=a,\xi\left(y\right)=\psi\left(1\right)=b$.
+\begin{example}
+Consider the dihedral group, $D_{2n}=\left\langle g,h\right\rangle$, where
+$g^n=e,h^2=e,hghg=e$.
+\begin{proposition}
+Suppose $G$ is a group, $x,y\in G$ such that $x^n=y^2=yxyx=e$, then there
+exists a unique homomorphism: $\varphi:D_{2n}\rightarrow G$, such that
+$\varphi\left(g\right)=x,\varphi\left(h\right)=y$.
+\end{proposition}
+\begin{proof}
+Since $D_{2n}$ is generated by $g,h$, every element of $D_{2n}$ is of the
+form $g^{m_1}h^{\ell_1}\ldots g^{m_k}h^{\ell_k}$, where $m_i,\ell_i\in \Z$. 
+Then $\varphi\left(g^{m_1}h^{\ell_1}\ldots g^{m_k}h^{\ell_k}\right)=x^{m_1}
+y^{\ell_1}\ldots x^{m_k}y^{\ell_k}$, this proves uniqueness.
+
+We need to show $\varphi$ is in fact a function, and it suffices to check if
+$g^{m_1}h^{\ell_1}\ldots g^{m_k}h^{\ell_k}=e_{D_{2n}}$, then $x^{m_1}
+y^{\ell_1}\ldots x^{m_k}y^{\ell_k}=e_G$. We proceed by cleaning up the 
+exponents.
+\begin{enumerate}
+\item Get rid of negative powers of $g$ by $g^{n-1}=g^{-1},x^{n-1}=x^{-1}$
+\item Get rid of negative powers of $h$ by $h^{-1}=h,y^{-1}=y$
+\item $hghg=e\Rightarrow ghg=h\Rightarrow hg=g^{n-1}h, yx=x^{n-1}y$, so
+we can move all $g$ in front of $h$, and all $x$ in front of $y$
+\end{enumerate}
+This results in a form of $g^mh^\ell$, where $0\leq m<n,0\leq \ell\leq 1$, and
+we have $x^my^\ell$ as well, since $g^mh^\ell=e_{D_{2n}}$, we must have
+$m=\ell=0\Rightarrow x^0y^0=e_G$, as desired.
+\end{proof}
+\end{example}
+If $w=x_1\ldots x_n$ is a word, let $\tilde f\left(w\right):=f\left(x_1\right)\ldots
+f\left(x_n\right)$, so our diagram becomes: \\
+\begin{tikzcd}[sep = huge]
+X\arrow[r, hook] \arrow[dr, "f"] & \F_X \arrow[d, dashed, "\exists !\tilde f"]\\
+& G
+\end{tikzcd} \\
+\begin{definition}
+Let $R$ be a set of reduced words over $X$, i.e., $R\subseteq \F_X$, call 
+the elements of $R$ \textit{relations}. Given a group $G$ and $f:X\rightarrow
+G$, say $\left(G,f\right)$ \textit{satisfies} $R$ if $\tilde f\left(w\right)=e_G$,
+for all $w\in R$.
+\end{definition}
+
+\begin{example}
+Let $X=\left\lbrace x,y\right\rbrace,G=D_{2n},f:X\rightarrow D_{2n}:
+\left(x\mapsto g,y\mapsto h\right)$, then $\left(D_{2n},f\right)$ satisfies
+$\left\lbrace x^n,y^2,xyxy\right\rbrace$.
+\end{example}
+\label{homoPresentation}
+Note that, if $\left(G,f\right)$ satisfies $R$ and $\varphi:G\rightarrow H$ is
+a homomorphism, then $\left(H,\varphi\circ f\right)$ also satisfies $R$, since
+$\widetilde{\varphi\circ f}\left(w\right)=\varphi\left(\tilde f\left(w\right)\right)
+=\varphi\left(e_G\right)=e_H$.
+
+\begin{definition}
+Let $G$ be a group, $X$ be a set, $f:X\rightarrow G$, $R\subseteq \F_X$,
+we write $\left(G,f\right)\cong \left\langle X\mid R\right\rangle$, if 
+\begin{enumerate}
+\item $\left(G,f\right)$ satisfies $R$.
+\item If there exists another $\left(H,g\right)$ that satisfies $R$, then there exists
+a unique homomorphism $\varphi:G\rightarrow H$, such that $g=\varphi\circ
+f$.
+\end{enumerate}
+We call $\left\langle X\mid R\right\rangle$ a \textit{presentation} of $G$.
+\end{definition}
+
+\begin{exercise}
+If $\left(G,f\right),\left(H,g\right)\cong \left\langle X\mid R\right\rangle$, 
+show that there exists a unique isomorphism $\varphi:G\rightarrow H$,
+such that $g=\varphi\circ f$.
+\end{exercise}
+As a hint, use the homomorphism given by definition of $\left(G,f\right)\cong
+\left\langle X\mid R\right\rangle$, and show the homomorphism given by
+$\left(H,g\right)\cong \left\langle X\mid R\right\rangle$ is its inverse.
+\begin{example}
+\begin{enumerate}
+\item $\F_X\cong \left\langle X\mid \emptyset\right\rangle=\left\langle X\mid
+\right\rangle$
+\item $\left\langle \left\lbrace x\right\rbrace\mid \left\lbrace x^n\right\rbrace
+\right\rangle=\left\langle x\mid x^n\right\rangle\cong \Z_n$
+\begin{exercise}
+If $\left(G,f\right)\cong \left\langle X\mid R\right\rangle$, then $G=\left
+\langle \left\lbrace f\left(x\right):x\in X\right\rbrace\right\rangle$.
+\end{exercise}
+\item As a shorthand notation, below we will write $G\cong \left\langle X\mid
+R\right\rangle$ to denote that there exists $f:X\rightarrow G$ such that
+$\left(G,f\right)\cong \left\langle X\mid R\right\rangle$. With this notation,
+we have $D_{2n}\cong \left\langle x,y\mid x^n,y^2,xyxy\right\rangle$.
+\item Free abelian group over $X$: $\left\langle X\mid \left\lbrace x^{-1}y^{-1}
+xy:x,y\in X\right\rbrace\right\rangle$.
+\item Let $G$ be an arbitrary group, $X=G$, $\id_G:G\rightarrow G$, then
+$\left(G,\id_G\right)\cong \left\langle G\mid R_G\right\rangle$, where
+\begin{align*}
+R_G=\bigl\{ & \text{all reduced words $w\in \F_G$ that are satisfied in
+$\left(G,\id_G\right)$,} \\
+& \text{i.e., $w=g_1\ldots g_n$ such that $g_1\ldots g_n=e_G$}\bigr\}
+\end{align*}
+\end{enumerate}
+\end{example}
+\begin{corollary}
+If $G$ is finite, then $G$ is finitely presented, i.e., it has a presentation
+with finitely many \added{generators and finitely many} relations.
+\end{corollary}
+\begin{proof}
+\added{Notice that $R_G$ itself is infinite, since it contains the word
+$e_Ge_G\ldots e_G$ of every length, so let's use a smaller set. Let $R'_G$ be
+its subset of the words $ghk^{-1}$ with $g,h,k\in G$ and $gh=k$ in $G$, it is
+finite since $G$ is finite. Clearly, $\left(G,\id_G\right)$ satisfies $R'_G$. If
+$\left(H,f\right)$ satisfies $R'_G$, then $f\left(g\right)f\left(h\right)=
+f\left(gh\right)$ for all $g,h\in G$, so $f$ itself is the unique homomorphism
+$\varphi:G\rightarrow H$ with $f=\varphi\circ \id_G$. Thus $\left(G,\id_G
+\right)\cong \left\langle G\mid R'_G\right\rangle$, which has finitely many
+generators and relations, as desired.}
+\end{proof}
+\begin{theorem}
+Let $X$ be a set, $R\subseteq \F_X$, then there exists a group $G$ with a
+function $f:X\rightarrow G$ such that $\left(G,f\right)\cong \left\langle X
+\mid R\right\rangle$.
+\end{theorem}
+We need a Lemma/definition in order to prove this theorem.
+\begin{lemma}
+Let $G$ be a group, $R\subseteq G$, then define $N\left(R\right):=
+\bigcap \left\lbrace H\unlhd G:R\subseteq H\right\rbrace$, it is a normal 
+subgroup of $G$, called the \textit{normal closure} of $R$. $N\left(R\right)$
+is the smallest normal subgroup of $G$ containing $R$.
+\end{lemma}
+\begin{proof}
+Take $g\in G$, we want to show that $N\left(R\right)$ is normal, i.e.,
+$gN\left(R\right)g^{-1}=N\left(R\right)$. Take $h\in N\left(R\right)$, then
+$ghg^{-1}\in N\left(R\right)$, since $h$ is in every normal subgroup that
+contains $R$. This proves $gN\left(R\right)g^{-1}\subseteq N\left(R\right)$.
+Recall in Lemma~\ref{normalContainment}, we have shown that one side of
+containment suffices to show a group is normal. Thus, $N\left(R\right)$ is
+normal, as desired.
+\end{proof}
+\begin{exercise}
+Let $G$ be a group, $R\subseteq G$, show that $N\left(R\right)=\left\langle
+\left\lbrace grg^{-1}:g\in G,r\in R\right\rbrace\right\rangle$.
+\end{exercise}
+\begin{lemma}
+\label{kernelContain}
+Let $G,H_1,H_2$ be groups, $\varphi_1:G\rightarrow H_1,\varphi_2:G
+\rightarrow H_2$ be homomorphisms such that $\im\left(\varphi_1\right)=
+H_1$ and $\ker\left(\varphi_1\right)\subseteq \ker\left(\varphi_2\right)$, then
+there exists a unique homomorphism $\psi:H_1\rightarrow H_2$ such that
+$\psi\circ \varphi_1=\varphi_2$.
+\end{lemma}
+\begin{proof}
+Let $K_1:=\ker\left(\varphi_1\right),K_2:=\ker\left(\varphi_2\right)$, by
+Theorem~\ref{firstisomorphism}, $\im\left(\varphi_1\right)\cong G/K_1$, since 
+$\im\left(\varphi_1\right)=H_1$, we can assume $H_1=G/K_1$, so one can
+view $\varphi_1$ as a homomorphism from $G$ to $G/K_1$, i.e., the quotient
+map. Define $\psi:G/K_1\rightarrow H_2$ by $\psi\left(gK_1\right)=\psi\left(
+\varphi_1\left(g\right)\right)=\varphi_2\left(g\right)$, we need to check that
+$\psi$ is well-defined, i.e., if $gK_1=g'K_1$, then $\varphi_2\left(g\right)=
+\varphi_2\left(g'\right)$. Notice that
+\begin{align*}
+gK_1 & = g'K_1 \\
+\Rightarrow g^{-1}g'K_1 & = K_1 \\
+\Rightarrow g^{-1}g' & \in K_1 \\
+\Rightarrow g^{-1}g' & \in K_2 && \text{since $K_1\subseteq K_2$} \\
+\Rightarrow \varphi_2\left(g^{-1}g'\right) & = e_{H_2} \\
+\Rightarrow \varphi_2\left(g\right) & = \varphi_2\left(g'\right)
+\end{align*}
+\added{Moreover, $\psi$ is a homomorphism, since $\psi\left(gK_1\cdot g'K_1\right)
+=\psi\left(gg'K_1\right)=\varphi_2\left(gg'\right)=\varphi_2\left(g\right)
+\varphi_2\left(g'\right)=\psi\left(gK_1\right)\psi\left(g'K_1\right)$.}
+Uniqueness is left as an exercise to the reader. This gives us the following
+diagram: \\
+\begin{tikzcd}[sep = huge]
+G \arrow[r, "\varphi_1"] \arrow[dr, "\varphi_2"] & H_1\cong G/\ker\left(
+\varphi_1\right) \arrow[d, dashed, "\exists ! \psi"] \\
+&  H_2
+\end{tikzcd}
+\end{proof}
+Now we are ready to prove the theorem.
+\begin{proof}[Proof of Theorem]
+Take $G:=\F_X/N\left(R\right)$, consider the following diagram: \\
+\begin{tikzcd}[sep = huge]
+X \arrow[r, hook] \arrow[dr, "f"] & \F_X \arrow[d, "\tilde f"] \arrow[r, 
+twoheadrightarrow, "p"] & \F_X/N\left(R\right) \arrow[dl, dashed, "\exists !
+\varphi"] \\
+& H
+\end{tikzcd} \\
+where $\left(H,f\right)$ satisfies $R$. What we need to show is two things:
+1). $G$ satisfies $R$, and 2). there exists a unique homomorphism from
+$G$ to $H$. For the first part, notice that $R\subseteq N\left(R\right)$, if we
+let $\iota$ denote the embedding of $X$ into $\F_X$, then $p\circ \iota$ will
+satisfy $R$. For the second part, 
+we apply Lemma~\ref{kernelContain} to $\F_X-\F_X/N\left(R\right)-H$, where we
+need to check that $p$ is surjective, and $\ker\left(p\right)\subseteq 
+\ker\left(\tilde f\right)$. The first part is clear, since $p$ is the quotient map,
+for the second part, notice $\ker\left(p\right)=N\left(R\right)$. By our 
+assumption, $\left(H,f\right)$ satisfies $R$, so $R\subseteq \ker\left(\tilde f
+\right)$, and due to Corollary~\ref{normalKernel}, $\ker\left(\tilde f\right)$ is normal,
+so $N\left(R\right)\subseteq \ker\left(\tilde f\right)$. Thus, by
+Lemma~\ref{kernelContain}, there exists a unique homomorphism $\varphi:\F_X/N
+\left(R\right)\rightarrow H$ \added{with $\varphi\circ p=\tilde f$, so
+$\varphi\circ \left(p\circ \iota\right)=\tilde f\circ \iota=f$. To see uniqueness,
+if $\varphi'\circ p\circ \iota=f$, then $\varphi'\circ p$ and $\tilde f$ are
+homomorphisms $\F_X\rightarrow H$ that agree on $X$, so $\varphi'\circ p=\tilde f$
+by the uniqueness for free groups, then $\varphi'=\varphi$ by the uniqueness in
+Lemma~\ref{kernelContain}}, as desired.
+\end{proof}
+\begin{example}
+Coproducts of groups. Let $G_1,G_2$ be groups, say $G_1\cong \left\langle
+X_1\mid R_1\right\rangle,G_2\cong \left\langle X_2\mid R_2\right\rangle$,
+assume $X_1\cap X_2=\emptyset$.
+\begin{proposition}
+\label{freeProduct}
+$\left\langle X_1\cup X_2\mid R_1\cup R_2\right\rangle=G_1*G_2$ is a 
+coproduct of $G_1$ and $G_2$, it is also called the \textit{free product}.
+\end{proposition}
+\begin{proof}
+Consider the following diagram: \\
+\begin{tikzcd}[sep = huge]
+X_1 \arrow[r, hook] \arrow[d] & X_1\cup X_2 \arrow[d] & X_2 \arrow[l, hook]
+\arrow[d] \\
+G_1 \arrow[r] \arrow[dr] & G_1 * G_2 \arrow[d, dashed, "\exists !"] & G_2
+\arrow[l] \arrow[dl] \\
+& H
+\end{tikzcd} \\
+By the observation in Section~\ref{homoPresentation}, $H$ satisfies both $R_1$
+and $R_2$ \added{via the composites $X_k\rightarrow G_k\rightarrow H$}, so there
+exists a unique homomorphism from $G_1*G_2$ to $H$ \added{compatible with these
+maps, and it makes the two lower triangles commute, since each $G_k$ is
+generated by the image of $X_k$, by the exercise in the example above}.
+\end{proof}
+\end{example}
+This has some interesting dynamics: consider $\Z_2*\Z_2$, we can 
+represent the first with $\left\langle x\mid x^2\right\rangle$ and the second
+with $\left\langle y\mid y^2\right\rangle$, by Proposition~\ref{freeProduct}, we have
+$\Z_2*\Z_2=\left\langle x,y\mid x^2,y^2\right\rangle$, this is an infinite group:
+we can repeatedly form $xy,xyxy,xyxyxy,\ldots$, i.e., $\left(xy\right)^*$.
+\begin{example}
+Consider $\left\langle x,y\mid x^n,y^2,x^{-1}y^{-1}x^2y\right\rangle$, where
+the last relation can be interpreted as $x^2y=yx$, by this relation, we can 
+swap all $x$ in front of $y$, so every element can be written $x^my^\ell$,
+for $0\leq m<n,0\leq \ell\leq 1$. The size of this group is thus at most $2n$.
+
+Let's do some more computations. 
+\begin{align*}
+x & = y^2x\\
+& = yx^2y \\
+& = x^2yxy \\
+& = x^4y^2 \\
+& = x^4
+\end{align*}
+So $x^3=e$. If $\gcd\left(n,3\right)=1$, then $x^n=x^3=e\Rightarrow
+x=e$, the group is then $\left\lbrace e,y\right\rbrace\cong \Z_2$. \added{Notice
+$y\neq e$, since $x\mapsto 0,y\mapsto 1$ defines a homomorphism onto $\Z_2$:
+it sends all three relations to $0$.}
+\begin{exercise}
+What if $n$ is divisible by 3?
+\end{exercise}
+\end{example}
+
+\begin{example}
+A famous computational problem, the \textit{word} problem: given a finite
+presentation $\left\langle X\mid R\right\rangle$ and $w\in \F_X$, is $w$ the
+identity in $\left\langle X\mid R\right\rangle$? Though the problem seems
+not so hard to solve, it is in fact \textit{undecidable}.
+\end{example}
+
+Let's try to understand more structures about free groups.
+
+\added{We write $\F_n$ for $\F_X$ with $|X|=n$.}
+$\F_0$ is the trivial group, $\F_1\cong \Z$, $\F_2$ \added{can be pictured as}
+a 2$d$ tree, we
+know that $\F_1\not \cong \F_2$, since $\F_1$ is abelian, but $\F_2$ is not.
+One can prove $\F_3\not \cong \F_2$ via \textit{abelianization} or some 
+counting argument on homomorphisms, but it is not obvious. Moreover,
+$\F_3$ is isomorphic to a subgroup of $\F_2$, making the structure even
+more mysterious. Even more, there exists an injective homomorphism from
+$\F_\infty$ to $\F_2$. Still, something can be said as ``general property'' for
+free groups.
+\begin{theorem}[Nielsen--Schreier]
+\label{subgroupFree}
+Every subgroup of a free group is free.
+\end{theorem}
+The type of argument we are going to use is new to this course, it comes from
+a specific field called \textit{geometric group theory}. One can view it as a
+general type of graphs, where multi-edges and self-loops are allowed, and
+for each edge, we think of it as two arcs with different orientations. We
+formally re-define the notion of graph we are going to use.
+
+\begin{definition}
+A graph $G$ consists of the following:
+\begin{itemize}
+\item a set $V$ of vertices
+\item a set $E$ of edges
+\item a pair of functions, $start,end:E\rightarrow V$
+\item a bijection $flip:E\rightarrow E$, such that
+\begin{itemize}
+\item $flip\left(flip\left(e\right)\right)=e$
+\item \added{$flip\left(e\right)\neq e$}
+\item $start\left(flip\left(e\right)\right)=end\left(e\right)$
+\item $end\left(flip\left(e\right)\right)=start\left(e\right)$
+\end{itemize}
+\end{itemize}
+\end{definition}
+
+\begin{definition}
+For $x,y\in V$, an \textit{$xy$-walk} is a sequence of edges $e_ke_{k-1}\ldots
+e_2e_1$ (possibly empty), where:
+\begin{itemize}
+\item $start\left(e_{i+1}\right)=end\left(e_i\right)$
+\item $start\left(e_1\right)=x,end\left(e_k\right)=y$
+\end{itemize}
+\end{definition}
+
+Given a graph $G$, we form a subset $E^+\subseteq E$ by picking an 
+arbitrary edge from each pair $\left\lbrace e,flip\left(e\right)\right\rbrace$.
+Let $E^-:=E\setminus E^+$.
+
+For an $xy$-walk $p$ and a $yz$-walk $q$, one can define an $xz$-walk
+$qp$ by concatenating the sequences, this gives rise to a category:
+\begin{itemize}
+\item Objects are vertices
+\item Morphisms from $x$ to $y$: $xy$-walks
+\item Composition: concatenation of walks
+\end{itemize}
+\begin{definition}
+A walk $e_ke_{k-1}\ldots e_1$ is \textit{reduced} if there is no $i$ such that
+$e_{i+1}=flip\left(e_i\right)$.
+\end{definition}
+For every $xy$-walk $p$, if $p$ is \textit{not} reduced, say there exists 
+some $i$ with $e_{i+1}=flip\left(e_i\right)$, then we can apply a reduction
+operation to $p$, by removing both $e_i$ and $e_{i+1}$ from the sequence.
+After finitely many reductions, we have a reduced walk, denoted by 
+$Red\left(p\right)$. Define an operation on reduced walk $p$ from $x$ to
+$y$, reduced walk $q$ from $y$ to $z$, by $qp:=Red\left(\text{concat}
+\left(qp\right)\right)$.
+
+\begin{proposition}
+\begin{enumerate}
+\item Reduced walk $Red\left(p\right)$ does not depend on the order of
+reductions taken.
+\item If $p$ is a reduced $xy$-walk, $q$ is a reduced $yz$-walk, $r$ is
+a reduced $zw$-walk, then $\left(rq\right)p=r\left(qp\right)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Consider the free group $\F_{E^+}$. Notice walks are directly related to
+words over $E^+\cup E^-$, and reduced walks are essentially a subset of
+reduced words. Concatenation with reduction of reduced walks coincides
+with multiplication in $\F_{E^+}$. By using the property of $\F_{E^+}$, we 
+have completed the proof of the proposition.
+\end{proof}
+
+This gives rise to a new category:
+\begin{itemize}
+\item Objects are vertices
+\item Morphisms from $x$ to $y$: reduced $xy$-walks
+\item Composition: free group multiplication
+\end{itemize}
+In this category, every morphism has an inverse: let $p$ be a walk from
+$x$ to $y$, then flipping all edges along $p$ \added{and reversing their order}
+gives $p^{-1}$, a walk from $y$ to
+$x$.
+
+For $x\in V$, let $\pi\left(x,G\right)$ be the group of all reduced $xx$-walks.
+Notice $\pi\left(x,G\right)\leq \F_{E^+}$.
+\begin{proposition}
+If $G$ is connected, then $\pi\left(x,G\right)\cong \pi\left(y,G\right)$, for
+any $x,y\in V$. So we can write $\pi\left(G\right)$ without mentioning any
+vertex, this group is called the \textit{fundamental group} of $G$.
+\end{proposition}
+\begin{proof}
+Since $G$ is connected, there exists a walk $p$ from $x$ to $y$. Define
+the isomorphism as follows: given an $xx$-walk $q$, maps it to $pqp^{-1}$,
+i.e., first travels from $y$ to $x$, take an $xx$-walk, then travel back to
+$y$. To see this is a homomorphism, observe that $pq_1q_2p^{-1}=pq_1
+p^{-1}pq_2p^{-1}$, and the inverse of this mapping is, given a $yy$-walk
+$o$, map it to $p^{-1}op$.
+\end{proof}
+
+\begin{theorem}
+\label{subgroupIsoGraph}
+Let $X$ be a set, $\F_X$ be the free group on $X$, and $H\leq \F_X$, then
+$H\cong \pi\left(G\right)$ for some \added{connected} graph $G$.
+\end{theorem}
+\begin{proof}
+Look at $\F_X/H$. Let $\alpha:\F_X\curvearrowright \F_X/H$ be the left 
+multiplication action. Define a graph $G$ as follows: $V=\F_X/H, E=\left
+\lbrace \left(C,x\right):C\in \F_X/H,x\in X\cup X^{-1}\right\rbrace$, i.e., vertices are
+the left cosets of $H$, and edges comprise two bits of information: the start
+of the edge, $C$, and the end point $xC$. So $flip\left(C,x\right)=\left(xC,
+x^{-1}\right)$, 
+$flip\left(C,x^{-1}\right)=\left(x^{-1}C,x\right)$, $start\left(C,x\right)=
+C,end\left(C,x\right)=xC$. Now our goal is to show $\pi\left(G\right)\cong H
+$. \added{The graph $G$ is connected: if $g=x_k\ldots x_1$ with $x_i\in X\cup
+X^{-1}$, then the edges $\left(x_{i-1}\ldots x_1H,x_i\right)$, $i=1,\ldots,k$,
+form a walk from $H$ to $gH$.} First, $\pi\left(G\right)\cong \pi\left(H,G\right)$,
+what are elements of
+$\pi\left(H,G\right)$? That's all reduced $HH$-walks, i.e., sequences 
+$\left(C_k,x_k\right)\ldots \left(C_2,x_2\right)\left(C_1,x_1\right)$, where
+$x_1,\ldots,x_k\in X\cup X^{-1}$, $C_1=H$, $x_kC_k=H$, and $C_{i+1}=x_iC_i$, so
+we can write the sequence as $x_kx_{k-1}\ldots x_2x_1H=H\Rightarrow 
+x_k\ldots x_2x_1\in H$, a.k.a., each reduced word \added{in $H$} corresponds to exactly one
+reduced walk in $\pi\left(H,G\right)$\added{, since a walk is reduced exactly when
+its word is: $\left(C_{i+1},x_{i+1}\right)=flip\left(C_i,x_i\right)$ if and only
+if $x_{i+1}=x_i^{-1}$. This correspondence turns concatenation followed by
+reduction into multiplication in $\F_X$, so it is an isomorphism
+$\pi\left(H,G\right)\cong H$.} This completes the proof.
+\end{proof}
+
+\begin{definition}
+Let $G$ be a graph, $e=\left\lbrace u,v\right\rbrace$ be an edge, the 
+\textit{edge contraction of e} is the operation that removes $e$
+\added{and $flip\left(e\right)$} from $E$,
+and makes one super vertex $w$, connecting all neighbors of $u$ and $v$ to
+$w$. Notice edge contraction might yield a graph with self-loops, if the
+original graph admits multi-edges. We use
+$G/e$ as a notation for $G$ contracting edge $e$.
+\end{definition}
+
+\begin{proposition}
+If $e\in E\left(G\right)$ and $e$ is not a self-loop, then $\pi\left(G\right)
+\cong \pi\left(G/e\right)$.
+\end{proposition}
+\begin{proof}
+Let $e=\left\lbrace u,v\right\rbrace$, and let $w$ be the super vertex of $u$
+and $v$, after contraction. We will show $\pi\left(u,G\right)\cong \pi\left(w,G/e\right)$. We classify $uu$-walks as follows:
+\begin{enumerate}[{Type} 1]
+\item Walks that do not use edge $e$. For this kind of walk, we simply map
+it to the same sequence of edges in $G/e$, with all $u$ and $v$ substituted
+by $w$.
+\item Walks that use edge $e$. This means at some time of the walk, it 
+takes edge $e$ to go from $u$ to $v$, since this is essentially a $uu$-walk,
+it then must take some walk $p$ to go from $v$ to $u$, so it is safe to
+simply remove all occurrences of edge $e$ in the original walk, the result is
+still a $ww$-walk, and it is not hard to see that this mapping is bijective.
+\end{enumerate}
+Thus, $\pi\left(u,G\right)\cong \pi\left(w,G/e\right)$.
+\end{proof}
+
+\begin{definition}
+A \textit{spanning tree} in a connected graph $G$ is a set $T\subseteq E$
+such that
+\begin{enumerate}
+\item for all $e\in T$, $flip\left(e\right)\in T$
+\item for all $x,y\in V$, there is an $xy$-walk with edges in $T$
+\item there are no non-trivial reduced closed walks in $T$, i.e., $T$ does
+not contain cycles
+\end{enumerate}
+\end{definition}
+\begin{proposition}
+If $G$ is a connected graph, then $G$ has a spanning tree.
+\end{proposition}
+
+\begin{proof}
+A simple procedure will work: keep adding edges that do not form a cycle,
+until all vertices have been covered. \added{This works when $G$ is finite, but
+we need infinite graphs below, since $\F_X/H$ may be infinite. In general, apply
+Zorn's lemma (Lemma~\ref{zorn}) to the sets of edges that are closed under
+$flip$ and contain no non-trivial reduced closed walks, ordered by inclusion.
+The union of a chain is again such a set, since a closed walk uses only finitely
+many edges, and a maximal such set connects all vertices, otherwise we could add
+an edge of $G$ joining two of its components.}
+\end{proof}
+\begin{exercise}
+\label{treeWalk}
+If $T\subseteq E$ is a spanning tree in $G$, then for all $x,y\in V$, there is a
+unique reduced $xy$-walk in $T$.
+\end{exercise}
+\begin{proof}
+\added{Existence: by condition 2, there is an $xy$-walk in $T$, and reducing it
+gives a reduced $xy$-walk in $T$.} For uniqueness, suppose there are at least
+two reduced $xy$-walks \added{$q_1\neq q_2$} in
+$T$, then one can use the first walk to travel from $x$ to $y$, and use the
+second to travel back from $y$ to $x$: this is doable since by definition of
+spanning tree, both $e$ and $flip\left(e\right)$ are in $T$. This gives us a
+closed walk \added{$q_2^{-1}q_1$ in $T$, whose reduction is non-trivial, since
+reduction is multiplication in $\F_{E^+}$ and $q_1\neq q_2$}, contradicts the
+definition of spanning tree.
+\end{proof}
+\begin{theorem}
+\label{graphFree}
+For every connected graph $G$, $\pi\left(G\right)$ is a free group.
+\end{theorem}
+\begin{proof}
+Pick a vertex $x\in V$, let $T\subseteq E$ be a spanning tree in $G$. We 
+claim that $\pi\left(G\right)\cong \F_{E^+\setminus T}$, where we interpret
+$flip\left(e\right)$ as $e^{-1}$. First of all, it is clear that $\pi\left(x,G\right)
+\subseteq \F_{E^+}$, define a homomorphism $\varphi:\F_{E^+}\rightarrow
+\F_{E^+\setminus T}$, by $e\mapsto \begin{cases}
+e, & \text{if $e\not \in T$} \\
+\id, & \text{otherwise}
+\end{cases}$ The goal is to show $\varphi|\pi\left(x,G\right)$ is an 
+isomorphism from $\pi\left(x,G\right)$ to $\F_{E^+\setminus T}$, i.e., for
+every $e_k\ldots e_2e_1\in \F_{E^+\setminus T}$, there is a unique $p\in
+\pi\left(x,G\right)$ such that $\varphi\left(p\right)=e_k\ldots e_1$. Let's say
+we write $p=p_ke_kp_{k-1}e_{k-1}\ldots p_2e_2p_1e_1p_0$, where $p_0,p_1,
+\ldots, p_k$ are walks using tree edges from $T$. Notice that $p_0$ is a
+$\left(x,start\left(e_1\right)\right)$-walk, for each $1\leq i<k$, $p_i$ is a
+$\left(end\left(e_i\right),start\left(e_{i+1}\right)\right)$-walk, and $p_k$ is a 
+$\left(end\left(e_k\right),x\right)$-walk. These are all walks using purely
+$T$ edges, so by Exercise~\ref{treeWalk}, these are all unique. \added{For existence,
+taking $p_0,\ldots,p_k$ to be these reduced walks in $T$ gives a reduced walk
+$p\in \pi\left(x,G\right)$ with $\varphi\left(p\right)=e_k\ldots e_1$: no
+reduction can happen next to $e_i$, since $flip\left(e_i\right)\not\in T$ and
+$e_k\ldots e_1$ is reduced.} This proves
+$\varphi|\pi\left(x,G\right)$ is a bijection, and therefore, $\pi\left(G\right)
+\cong \F_{E^+\setminus T}$, $\pi\left(G\right)$ is a free group.
+\end{proof}
+
+With all these in hand, we are ready to prove Theorem~\ref{subgroupFree}.
+\begin{proof}[Proof of Nielsen--Schreier]
+Let $H\leq \F_X$, then by Theorem~\ref{subgroupIsoGraph}, $H\cong \pi\left(G\right)$
+for some \added{connected} graph $G$, and by Theorem~\ref{graphFree}, $\pi\left(G\right)$ is a free
+group, therefore, $H$ is also a free group, as desired.
+\end{proof}
+
+\newpage
+
+\subsection{Structure of finite groups}
+Groups have a simple definition but complicated internal dynamics, so many
+people try to look at finite simple groups, and classify them based on certain
+criteria. In this section, we will try to do so.
+
+\begin{theorem}[Cauchy]
+\label{Cauchy}
+If $G$ is a finite group, $p$ is a prime number such that $p\mid |G|$, then
+$G$ has an element of order $p$.
+\end{theorem}
+\begin{proof}
+Consider the following set $S:=\left\lbrace \left(a_1,a_2,\ldots,a_p\right)\in
+G^p:a_1a_2\ldots a_p=e\right\rbrace$. What is the cardinality of $S$? The
+claim is $|S|=|G|^{p-1}$, the idea is we can freely pick $p-1$ elements of
+the sequence, while the last element is fixed as $\left(a_1a_2\ldots a_{p-1}
+\right)^{-1}$. The sequence $a_1a_2\ldots a_p$ exhibits \textit{rotational
+invariance:} $a_1a_2\ldots a_p=e\Rightarrow a_1^{-1}a_1a_2\ldots a_pa_1=
+a_1^{-1}a_1=e\Rightarrow a_2\ldots a_pa_1=e$, so let's define an action
+$\alpha:\Z_p\curvearrowright S$ by $\alpha\left(1\right)\left(a_1,\ldots,a_p
+\right):=\left(a_2,\ldots,a_p,a_1\right)$, and
+\[
+\alpha\left(m\right)\left(a_1,\ldots,a_p\right):=\left(a_{m+1},\ldots,a_p,a_1,
+a_2,\ldots,a_m\right),
+\]
+i.e., shifts the sequence to the left by $m$. By orbit-stabilizer, $\Z_p/\Stab\left(
+s\right)\cong \Z_p\cdot s$, since $|\Z_p|=p$ and $\Stab\left(s\right)
+\leq \Z_p$, $|\Z_p/\Stab\left(s\right)|$ is either 1 or $p$, which also
+indicates every orbit of $\alpha$ has size either 1 or $p$. Since orbits
+partition $S$, we can classify $S$ into fixed points, i.e., elements with orbit
+size $1$, let $Z$ be the set of these points. Since $\left(e,e,\ldots,e\right)
+\in Z$, $|Z|\geq 1$. Moreover, \added{$|S|=|Z|+kp$, where $k$ is the number of orbits of size
+$p$}, taking modulo
+$p$, we have $|S|=|Z|\text{ mod $p$}$, since $|S|=|G|^{p-1}$ and $p\mid
+|G|$, $|Z|=0\text{ mod $p$}$, so $|Z|\geq p\geq 2$. So let $\left(a_1,\ldots,
+a_p\right)\in Z$ with $\left(a_1,\ldots,a_p\right)\neq \left(e,e,\ldots,e\right)$,
+and by definition of fixed points,
+$\left(a_1,a_2,\ldots,a_p\right)=\left(a_2,a_3,\ldots,a_p,a_1\right)\Rightarrow
+a_1=a_2=a_3=\ldots=a_p=a\neq e\Rightarrow a^p=e$\added{, so $a$ has order $p$,
+since its order divides the prime $p$ and is not $1$}, as desired.
+\end{proof}
+
+\begin{exercise}
+\label{numberSubgroup}
+Let $G$ be a finite group, $p$ is a prime number such that $p\mid |G|$, 
+then number of cyclic subgroups of $G$, of order $p$, equals 1 mod $p$.
+\end{exercise}
+
+\begin{proof}
+We make use of the fixed points set $Z$ in Theorem~\ref{Cauchy}. Since $|Z|=0
+\text{ mod $p$}$, we can write $|Z|=kp$ for some positive integer $k$, get
+rid of $\left(e,e,\ldots,e\right)$, there are $kp-1$ sequences remaining.
+\added{Recall from the proof of Theorem~\ref{Cauchy} that $Z$ consists of the
+sequences $\left(a,a,\ldots,a\right)$ with $a^p=e$, so these $kp-1$ sequences
+are one for each element of order $p$. Each subgroup of order $p$ contains
+exactly $p-1$ elements of order $p$, every element of order $p$ generates such
+a subgroup, and two distinct ones meet only in $e$, so the number of subgroups
+of order $p$ is $N=\frac{kp-1}{p-1}$. Since $N\left(p-1\right)=kp-1$, we get
+$-N=-1\text{ mod $p$}$, i.e., $N=1\text{ mod $p$}$.}
+\end{proof}
+\begin{proposition}
+If $G$ is a finite group, $|G|=mp$ where $p$ is a prime number and $1<m
+<p$, then $G$ is not simple.
+\end{proposition}
+\begin{proof}
+The claim is $G$ has a normal subgroup of order $p$, suppose 
+this is not the case, then $G$ has $\geq 2$ subgroups of order $p$\added{: by
+Theorem~\ref{Cauchy}, $G$ has a subgroup of order $p$, and if it were the only
+one, it would be normal, since its conjugates are also subgroups of order $p$}.
+By Exercise~\ref{numberSubgroup}, the number of subgroups of order $p$ is 1 mod $p$,
+so the number must be $\geq p+1$. Note that if both $H_1,H_2\leq G$ with
+$|H_1|=|H_2|=p$, $H_1\neq H_2\Rightarrow H_1\cap H_2=\left\lbrace e\right
+\rbrace$, so $|G|\geq 1+\left(p+1\right)\left(p-1\right)=p^2$, contradicts
+$|G|=mp<p^2$.
+\end{proof}
+\begin{example}
+Suppose we have a group $G$ with $|G|=2019$, notice $2019=673\times 3
+$, and 673 is a prime, so there are no simple groups of order 2019.
+\end{example}
+\begin{theorem}[Sylow's First Theorem]
+\label{firstSylow}
+Let $G$ be a finite group, $p$ be a prime number, and $k\in \N$. If $p^k\mid
+|G|$, then $G$ has a subgroup of order $p^k$.
+\end{theorem}
+\begin{proof}
+By induction on $|G|$. If $k=0$, then it's trivial. Assume $k\geq 1$, in
+particular, $p\mid |G|$. If $G$ has a subgroup $H$ such that $H\neq G$
+and $p^k\mid |H|$, then by induction hypothesis, we are done. Suppose $G$
+has no such subgroups, we claim that $G$ has a normal subgroup of order
+$p$. We will make use of the \textit{class formula} of $G$: 
+\[
+|G|=|Z\left(G\right)|+\sum_{a\in A}|G:Z\left(a\right)|
+\]
+where $Z\left(G\right)$ is the \textit{center} of $G$, all elements in 
+$Z\left(G\right)$ can commute with any elements in $G$, and $Z\left(a\right)
+$ is the \textit{centralizer} of element $a$, which contains elements that can
+commute with $a$. Finally, $A$ is a subset of $G$ formed by picking an
+element from each non-trivial conjugacy class. To give a short proof of class 
+formula, consider the conjugation action $\alpha_{conj}:G\curvearrowright G
+$, notice the stabilizer of $a$ is exactly $Z\left(a\right)$, and by 
+orbit-stabilizer, each orbit has size $|G:Z\left(a\right)|$. Since orbits 
+partition $G$, we get the class formula.
+
+Notice that each $Z\left(a\right)$ is a subgroup of $G$ \added{other than $G$,
+since $a$ is not in the center}, so by our assumption,
+$p^k\nmid |Z\left(a\right)|$, which means $p\mid |G|/|Z\left(a\right)|
+\Rightarrow p\mid |G:Z\left(a\right)|$, so we can rewrite class formula as
+\[
+mp^k=|Z\left(G\right)|+p\sum_{a\in A}C_a
+\]
+where we write $|G:Z\left(a\right)|$ as $C_ap$. Taking modulo $p$ on both
+sides, we get $0=|Z\left(G\right)|+0\text{ mod $p$}$, so $|Z\left(G\right)|=0
+\text{ mod $p$}$. Moreover, $e\in Z\left(G\right)$, so $|Z\left(G\right)|\geq 
+1\Rightarrow p\mid |Z\left(G\right)|$. By Theorem~\ref{Cauchy}, there exists a
+subgroup of $Z\left(G\right)$ with order $p$, which is also normal: this
+comes from the fact that $Z\left(G\right)$ is the center, so any subgroup
+of $Z\left(G\right)$ is normal.
+
+Let $N\unlhd G$ be the normal subgroup of $G$ with order $p$, consider
+$G/N$. Notice that $p^{k-1}\mid |G/N|$, so there is a subgroup $P\leq G/N$
+of order $p^{k-1}$, by induction hypothesis. Let $Q$ be the preimage of 
+$P$, under the quotient map $G\twoheadrightarrow G/N$, one can verify
+that $Q$ is a subgroup of $G$ which contains $N$, so $N\unlhd Q$, we
+can write $P\cong Q/N\Rightarrow |Q|=|P||N|=p^{k-1}p=p^k$, and we get
+our desired subgroup.
+\end{proof}
+\begin{definition}
+A \textit{p-group} is a group of size equal to a power of $p$. A \textit{Sylow
+p-subgroup} of a finite group $G$ is a subgroup $P\leq G$ such that 
+$|P|=\text{the largest power of $p$ dividing $|G|$}$.
+\end{definition}
+\begin{remark}
+One can interpret Theorem~\ref{firstSylow} as saying that every finite group $G$ has
+a Sylow $p$-subgroup, if $p\mid |G|$.
+\end{remark}
+\begin{theorem}[Sylow's Second Theorem]
+\label{secondSylow}
+Let $G$ be a finite group, $p$ be a prime number, $H\leq G$ be a 
+$p$-group and $P\leq G$ be a Sylow $p$-subgroup, then $H$ is contained
+in a conjugate of $P$, i.e., there exists $g\in G$ such that $H\subseteq 
+gPg^{-1}$.
+\end{theorem}
+Before proving the theorem, let's first prove a handy Lemma.
+\begin{lemma}
+\label{fixedPointNum}
+Let $G$ be a $p$-group, $S$ be a finite set, and $Z$ denote the set of 
+fixed points under any action $G\curvearrowright S$, then $|Z|=|S|\text{ 
+mod $p$}$.
+\end{lemma}
+\begin{proof}
+Given an element $s\in S$, let $O_s$ denote the orbit contains $s$, by
+orbit-stabilizer, $|O_s|=|G/\Stab\left(s\right)|=|G|/|\Stab\left(s
+\right)|\Rightarrow |O_s|\mid |G|$, since $G$ is a $p$-group, let $p^k:=
+|G|$, so $|O_s|\mid p^k$. Since orbits partition $S$, we can write 
+$|S|=|Z|+\sum_{s\in A}|O_s|$, where $A$ is a subset of $S$ formed by
+picking an element from each non-trivial orbit. For each non-trivial orbit,
+$|O_s|\geq 2\Rightarrow p\mid |O_s|$, so if we take modulo $p$ on both
+sides, we get $|Z|=|S|\text{ mod $p$}$, as desired.
+\end{proof}
+\begin{proof}[Proof of Sylow's Second Theorem]
+Let $H\curvearrowright G/P$ by left multiplication, by orbit-stabilizer, 
+every orbit has size equal to $|H/\Stab\left(gP\right)|$, so every orbit
+has size a divisor of $|H|$, hence a power of $p$. But $|G/P|=|G|/|P|\neq 0
+\text{ mod $p$}$, since $P$ is Sylow $p$-subgroup, so at least one orbit
+has size $p^0=1$, which means there is some $g\in G$, such that for any
+$h\in H$, $hgP=gP\Rightarrow g^{-1}hgP=P\Rightarrow g^{-1}hg\in P
+\Rightarrow H\subseteq gPg^{-1}$. 
+\end{proof}
+\begin{theorem}[Sylow's Third Theorem]
+\label{thirdSylow}
+Let $G$ be a finite group with $|G|=mp^k$, $m\neq 0\text{ mod $p$}$,
+where $p$ is a prime number. Then number of Sylow $p$-subgroups of 
+$G$ divides $m$, and is 1 mod $p$.
+\end{theorem}
+\begin{definition}
+Let $H\leq G$, the \textit{normalizer} of $H$ in $G$ is $N_G\left(H\right):=
+\left\lbrace g\in G: gHg^{-1}=H\right\rbrace$, i.e., the stabilizer of $H$ under
+conjugation action $G\curvearrowright \text{Sub}\left(G\right)$, several
+properties of $N_G\left(H\right)$:
+\begin{itemize}
+\item $N_G\left(H\right)\leq G$
+\item $H\unlhd N_G\left(H\right)$
+\item Orbit-stabilizer: number of subgroups of $G$ that are conjugate to
+$H$, i.e., size of orbit containing $H$, is equal to $|G:N_G\left(H\right)|$
+\end{itemize}
+\end{definition}
+\begin{proof}[Proof of Sylow's Third Theorem]
+We first prove the number of Sylow $p$-subgroups of $G$ divides $m$. 
+Let $P$ be any Sylow $p$-subgroup of $G$, we use $n_P:=\text{number of
+subgroups conjugate to $P$}=|G:N_G\left(P\right)|=|G|/|N_G\left(P\right)|$.
+\added{By Theorem~\ref{secondSylow}, every Sylow $p$-subgroup $Q$ satisfies
+$Q\subseteq gPg^{-1}$ for some $g\in G$, so $Q=gPg^{-1}$, since both have $p^k$
+elements. Thus $n_P$ is the number of all Sylow $p$-subgroups of $G$.}
+Notice $|G|=mp^k$, and $|N_G\left(P\right)|$ is divisible by $|P|=p^k$, 
+suppose $|N_G\left(P\right)|=\ell p^k$, then $n_P=\frac{mp^k}{\ell p^k}=
+\frac{m}{\ell} \Rightarrow n_P\ell=m, n_P\mid m$.
+
+Next, we prove $n_P=1\text{ mod $p$}$. Consider the following:
+\begin{align*}
+m & = |G:P| \\
+& = |G:N_G\left(P\right)||N_G\left(P\right):P| \\
+& = n_P|N_G\left(P\right):P|
+\end{align*}
+\begin{lemma}
+Let $G$ be a finite group, $p$ be a prime number, $H\leq G$ be a 
+$p$-group, then $|N_G\left(H\right):H|=|G:H|\text{ mod $p$}$.
+\end{lemma}
+\begin{proof}[Proof of Lemma]
+Consider the action $H\curvearrowright G/H$ by left multiplication. Orbits
+have sizes which are powers of $p$. By Lemma~\ref{fixedPointNum}, $|G:H|=|G/H|
+=\text{(number of fixed points of this action)}\text{ mod $p$}$, so it suffices
+to show $|N_G\left(H\right):H|$ equals the number of fixed points,
+modulo $p$. Consider the following chain of logical equivalence: 
+\begin{align*}
+gH \text{ is a fixed point} & \Leftrightarrow \forall h\in H, hgH=gH \\
+& \Leftrightarrow g^{-1}hgH=H \\
+& \Leftrightarrow g^{-1}hg\in H \\
+& \Leftrightarrow H=gHg^{-1} && \added{\text{since $g^{-1}Hg\subseteq H$ and both have $|H|$ elements}} \\
+& \Leftrightarrow g\in N_G\left(H\right)
+\end{align*}
+So $gH$ is a fixed point if and only if $g\in N_G\left(H\right)$, i.e., it 
+corresponds to a coset of $N_G\left(H\right)/H$. Thus, we have the identity.
+\end{proof}
+By Lemma, our original equation becomes $m=|G:P|=|N_G\left(P\right):P|
+\text{ mod $p$}$, i.e., $n_P|N_G\left(P\right):P|=|N_G\left(P\right):P|\text{ mod
+$p$}$, since $P$ is Sylow $p$-subgroup, $|N_G\left(P\right):P|$ is not
+divisible by $p$, so we must have $n_P=1\text{ mod $p$}$, as desired.
+\end{proof}
+\begin{proposition}
+There are no simple groups of order 12.
+\end{proposition}
+\begin{proof}
+$12=2^2\times 3$. Number of Sylow 2-subgroups: 1 or 3, number of Sylow
+3-subgroups: 1 or 4. Assume for a contradiction that there is a simple
+group of order 12, then there must be 3 Sylow 2-subgroups and 4 Sylow
+3-subgroups. \added{Why? A unique Sylow $p$-subgroup would be normal, since its
+conjugates are Sylow $p$-subgroups too.} So there are 3 subgroups of order 4,
+4 subgroups of order
+3. How many elements are there of order 3? \added{Exactly} $2\times 4=8$
+elements\added{, since each subgroup of order 3 contains two elements of order
+3, each element of order 3 generates a subgroup of order 3, and two distinct
+subgroups of order 3 meet only in $e$}. So there remain $12-8=4$ elements, and
+we cannot fit 3 subgroups of order 4 into 4 elements.
+\end{proof}
+\begin{proposition}
+There are no simple groups of order 24.
+\end{proposition}
+\begin{proof}
+$24=2^3\times 3$. Number of Sylow 3-subgroups: 1 or 4, number of Sylow
+2-subgroups: 1 or 3, again assume for a contradiction that there is a 
+simple group of order 24, so number of Sylow 3-subgroups is 4, and number
+of Sylow 2-subgroups is 3. Let $G\curvearrowright \left\lbrace \text{Sylow
+2-subgroups}\right\rbrace$ by conjugation, we can view it as 
+$\alpha:G\rightarrow \Sym\left(\left\lbrace 1,2,3\right\rbrace\right)$. Now
+let's examine $\ker\left(\alpha\right)$, since $|G|=24,|\Sym\left(\left\lbrace
+1,2,3\right\rbrace\right)|=6$, $\alpha$ is not injective, so $\ker\left(\alpha
+\right)\neq \left\lbrace e\right\rbrace$. On the other hand, since
+$\alpha$ is conjugation, clearly $\ker\left(\alpha\right)\neq G$\added{: there are
+3 Sylow 2-subgroups and they are all conjugate to each other by
+Theorem~\ref{secondSylow}, so the action is not trivial}. Thus, we have found a non-trivial normal subgroup of $G$, which is
+$\ker\left(\alpha\right)$.
+\end{proof}

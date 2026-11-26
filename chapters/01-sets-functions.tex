@@ -1,0 +1,333 @@
+\section{Sets, Functions and Equivalence Relations}
+\subsection{Basic definitions}
+We start these notes by reminding readers of some basic definitions of sets,
+functions and equivalence relations, which, though fundamental, are critical
+in the study of various algebraic structures. Given two sets $A,B$, except for
+the standard notation $A\cup B,A\cap B, A\setminus B,A\subseteq B, A
+\subset B$, we introduce the \textit{symmetric difference} of two sets.
+\begin{definition}
+The \textit{symmetric difference} of two sets $A,B$, denoted by 
+$A\triangle B$, is defined as $\left(A\setminus B\right)\cup \left(B\setminus
+A\right)$.
+\end{definition}
+\begin{definition}
+The set of all functions $f:A\rightarrow B$ is denoted as $B^A$.
+\end{definition}
+
+\begin{exercise}
+If both $A,B$ are finite, show that $\left|B^A\right|=\left|B\right|^{|A|}$.
+\end{exercise}
+
+\begin{proof}
+To count all functions from $A$ to $B$, it is useful to think of it in a 
+\textit{bucket-item} manner: each element of $A$ can be viewed as a 
+\textit{bucket}, while each element of $B$ is an \textit{item}. Counting the number
+of functions is just counting the number of ways to put \added{exactly one item
+into each bucket}.
+For each bucket, there are $|B|$ items we can put into it. Moreover, these
+items can be put into as many buckets as we want, so there are
+$\underbrace{|B||B|\ldots |B|}_{|A|\text{ times}}=|B|^{|A|}$ functions in total.
+\end{proof}
+
+\begin{definition}
+Let $f:A\rightarrow B$ be a function.
+\begin{itemize}
+\item $f$ is \textit{injective}, if for $a_1,a_2\in A$, $a_1\neq a_2\Rightarrow
+f\left(a_1\right)\neq f\left(a_2\right)$.
+\item $f$ is \textit{surjective}, if for any $b\in B$, $b\in \im\left(f\right)$, or
+equivalently, $B=\im\left(f\right)$.
+\item $f$ is \textit{bijective} if it is both injective and surjective.
+\end{itemize}
+\end{definition}
+
+\begin{definition}
+Two functions $f,g$ are \textit{equal}, if $\dom\left(f\right)=\dom\left(g
+\right)$, and for any $x\in \dom\left(f\right)$, $f\left(x\right)=g\left(x\right)$.
+\end{definition}
+
+\begin{example}
+\begin{enumerate}
+\item Let $A$ be a set, $\left\lbrace 0\right\rbrace$ be a 1-element set, 
+what is $A^{\left\lbrace 0\right\rbrace}$? It's the set of all functions from
+$\left\lbrace 0\right\rbrace$ to $A$. It is clear that there is a bijection between
+$A^{\left\lbrace 0\right\rbrace}$ and $A$ by $f\mapsto f\left(0\right)$. In
+such a scenario, we say $A$ is \textit{isomorphic} to $A^{\left\lbrace 0\right
+\rbrace}$.
+\begin{definition}
+Given two sets $A,B$, we say $A$ is \textit{isomorphic} to $B$, denoted by
+$A\cong B$, if there exists a bijection from $A$ to $B$.
+\end{definition}
+\item $A^{\left\lbrace 0,1\right\rbrace}\cong A\times A$, the bijection is given
+by $f\mapsto \left(f\left(0\right),f\left(1\right)\right)$.
+\item What are $A^\emptyset,\emptyset^A$? They are different as long as 
+$A\neq \emptyset$.
+\item $\left\lbrace 0,1\right\rbrace^A\cong \power\left(A\right)$, the bijection
+is $f\mapsto \left\lbrace a\in A:f\left(a\right)=1\right\rbrace$.
+\end{enumerate}
+\end{example}
+
+\begin{definition}
+Given three sets $A,B,C$, two functions $f:B\rightarrow C,g:A\rightarrow B$,
+define the \textit{composition} of functions $f,g$, denoted by $f\circ g$,
+as follows:
+\begin{itemize}
+\item $\dom\left(f\circ g\right)=\left\lbrace x\in \dom\left(g\right):g\left(x
+\right) \in \dom\left(f\right)\right\rbrace$.
+\item For $x\in \dom\left(f\circ g\right)$, define $\left(f\circ g\right)\left(x
+\right)=f\left(g\left(x\right)\right)$.
+\end{itemize}
+\begin{tikzcd}[sep = huge]
+A \arrow[r, "g"] \arrow[rd, bend right, "f \circ g"]  & B \arrow[d, "f"]  \\
+& C 
+\end{tikzcd}
+\end{definition}
+
+\begin{exercise}[Important]
+\label{compositionAssociative}
+Verify function composition is associative, i.e., given $f,g,h$ three functions
+with well-behaved domains \& codomains, verify $f\circ \left(g\circ h\right)=
+\left(f\circ g\right)\circ h$.
+\end{exercise}
+
+\begin{example}
+Applying a function to an element can be ``encoded'' as a composition 
+operation: let $f:A\rightarrow B$ be our function, consider $f\left(a\right)$,
+we can replace $a$ by the function $g:\left\lbrace 0\right\rbrace\rightarrow A$
+by $0\mapsto a$, then $f\circ g:\left\lbrace 0\right\rbrace\rightarrow B:
+0\mapsto f\left(a\right)$.
+\end{example}
+
+\begin{definition}
+Given a set $A$, the \textit{identity function} on $A$, denoted by
+$\id_A:A\rightarrow A$, is the function $a\mapsto a$.
+\end{definition}
+
+\begin{exercise}
+Let $f:A\rightarrow B$, then $f\circ \id_A=\id_B\circ f=f$.
+\end{exercise}
+
+\begin{definition}
+Let $f:A\rightarrow B,g:B\rightarrow A$, if $f\circ g=\id_B$, then $f$ is a 
+\textit{left inverse} of $g$ and $g$ is a \textit{right inverse} of $f$. If $f$ is
+both a left and a right inverse of $g$, then $f$ is a \textit{two-sided inverse} of
+$g$.
+\end{definition}
+
+\begin{exercise}
+Give an example such that $f$ is a left inverse, but not a right inverse of $g$.
+\end{exercise}
+
+\begin{exercise}
+Let $A\neq \emptyset, B$ be two sets and $f:A\rightarrow B$. Prove the
+following:
+\begin{enumerate}
+\item $f$ has a left inverse $g:B\rightarrow A$ if and only if $f$ is injective.
+\item $f$ has a right inverse $g:B\rightarrow A$ if and only if $f$ is surjective.
+\end{enumerate}
+\end{exercise}
+The proof is not hard, for the first part, one simply chooses $g$ to send
+\added{each element of $\im\left(f\right)$ to its unique preimage under $f$,
+and everything else to some fixed element of $A$, this is where we need
+$A\neq\emptyset$}. For the second part, $g$ can simply
+send each element to one of its preimages under $f$.
+
+\begin{definition}
+Given $f:A\rightarrow B$, the following are equivalent:
+\begin{enumerate}
+\item $f$ is bijective.
+\item $f$ has a right and left inverse.
+\item $f$ has a two-sided inverse.
+\end{enumerate}
+In this case, we denote the (two-sided) inverse of $f$ as $f^{-1}$. Also, $f^{-1}$
+is a bijection from $B$ to $A$ and $\left(f^{-1}\right)^{-1}=f$.
+\end{definition}
+
+\begin{exercise}
+Suppose $f:A\rightarrow B,g:B\rightarrow A$ are both bijective, then 
+$\left(g\circ f\right)^{-1}=f^{-1}\circ g^{-1}$.
+\end{exercise}
+
+\newpage
+
+\subsection{Higher-order functions}
+In this section, we study \textit{higher-order functions}, which take functions
+as inputs and spit out functions. This idea has been heavily exploited in
+functional programming and the study of programming languages. We
+motivate with an example.
+\begin{example}
+Let $X,Y,A$ be sets, then we claim $A^{X\times Y}\cong \left(A^X\right)^Y$.
+
+Given $f\in A^{X\times Y}$, i.e., $f:X\times Y\rightarrow A$, we associate
+$f$ to the function $F:Y\rightarrow A^X$ as follows: for any $y\in Y,x\in X$,
+$\left(F\left(y\right)\right)\left(x\right):=f\left(x,y\right)$. This is called
+\textit{function currying}.
+
+The inverse of this operation is as follows: to each $F\in \left(A^X\right)^Y$,
+assign $f:X\times Y\rightarrow A$ by $f\left(x,y\right):=\left(F\left(y\right)
+\right)\left(x\right)$.
+\end{example}
+
+\begin{definition}
+Let $X,Y,A$ be sets, to each function $f:X\rightarrow Y$ corresponds a
+function $f^A:X^A\rightarrow Y^A$, given by $f^A\left(g\right):=f\circ g$.\\
+\begin{tikzcd}[sep = huge]
+A \arrow[r, "g"] \arrow[rd, "f^A\left(g\right)" near start, "=", "f\circ g" near 
+end] & X \arrow[d, "f"] \\
+& Y
+\end{tikzcd}
+\end{definition}
+
+\begin{proposition}
+\label{raisepowerComposition}
+Let $X,Y,Z$ be sets and $f:X\rightarrow Y,g:Y\rightarrow Z$, then
+$\left(g\circ f\right)^A=g^A\circ f^A$.
+\end{proposition}
+
+\begin{proof}
+First, let's compare the domains.
+\begin{itemize}
+\item $g\circ f:X\rightarrow Z$, so $\left(g\circ f\right)^A:X^A\rightarrow Z^A$
+\item $g^A:Y^A\rightarrow Z^A,f^A:X^A\rightarrow Y^A$, so $g^A\circ f^A:X^A
+\rightarrow Z^A$
+\end{itemize}
+Take any $h\in X^A$, let's do some computations.
+\begin{itemize}
+\item $\left(g\circ f\right)^A\left(h\right)=\left(g\circ f\right)\circ h$
+\item $g^A\circ f^A\left(h\right)=g^A\left(f\circ h\right)=g\circ \left(f\circ h
+\right)$
+\end{itemize}
+By Exercise~\ref{compositionAssociative}, we know that function composition is 
+associative, therefore, they are equal.
+\end{proof}
+
+\begin{definition}
+Let $X,Y,A$ be sets, to each function $f:X\rightarrow Y$ corresponds a
+function $A^f:A^Y\rightarrow A^X$ by $\left(A^f\right)\left(g\right)=g\circ
+f$. \\
+\begin{tikzcd}[sep = huge]
+X \arrow[r, "f"]  \arrow[dr, "A^f\left(g\right)"] & Y \arrow[d, "g"] \\
+& A
+\end{tikzcd}
+\end{definition}
+
+\begin{exercise}
+Let $X,Y,Z$ be sets and $f:X\rightarrow Y,g:Y\rightarrow Z$, then 
+$A^{g\circ f}=A^f\circ A^g$.
+\end{exercise}
+\newpage
+
+\subsection{Equivalence relations \& quotients}
+\begin{definition}
+A \textit{(binary) relation} on a set $X$ is a subset $R\subseteq X\times X$,
+usually, we write $xRy$ instead of $\left(x,y\right)\in R$.
+\end{definition}
+
+\begin{definition}
+An \textit{equivalence relation} $E$ on a set $X$ is a relation such that 
+\begin{enumerate}
+\item $E$ is reflexive.
+\item $E$ is symmetric.
+\item $E$ is transitive.
+\end{enumerate}
+\end{definition}
+
+\begin{example}
+Consider the following relations on \added{$\R$}:
+\begin{itemize}
+\item $xEy\Leftrightarrow x-y\in \Z$, this \textit{is} an equivalence relation.
+\item $xEy\Leftrightarrow x+y\in \Z$, this is \textit{not} an equivalence 
+relation, transitivity does not hold.
+\end{itemize}
+\end{example}
+
+\begin{definition}
+\label{equivkernel}
+Given a function $f:X\rightarrow Y$, the \textit{equivalence kernel} of $f$ is
+the relation $E_f$ on $X$, given by $xE_fy\Leftrightarrow f\left(x\right)=
+f\left(y\right)$, this $E_f$ is an equivalence relation.
+
+Conversely, given an equivalence relation $E$ on $X$, for $x\in X$, let
+$\left[x\right]_E:=\left\lbrace y\in X: xEy\right\rbrace$, defined as the
+\textit{equivalence class} of $x$.
+
+Let $X/E:=\left\lbrace \left[x\right]_E:x\in X\right\rbrace$ be the 
+\textit{quotient} of $X$ by $E$, the map $p_E:X\rightarrow X/E: x\mapsto	
+\left[x\right]_E$ is called the \textit{quotient map}.
+\end{definition}
+
+\begin{proposition}
+Let $E$ be an equivalence relation on $X$, then $p_E:X\rightarrow X/E$ is
+a surjection, with equivalence kernel $E$.
+\end{proposition}
+
+\begin{proof}
+The first part is clear: any equivalence class $\left[x\right]_E$ has at least one
+canonical representative, namely $x$ in it, since $E$ is reflexive.
+To see the second part, consider the following chain of equivalences:
+$xEy\Leftrightarrow \left[x\right]_E=\left[y\right]_E\Leftrightarrow p_E\left(x
+\right)=p_E\left(y\right)$. \added{Why is the first equivalence true? If $xEy$,
+then by symmetry and transitivity, $xEz\Leftrightarrow yEz$ for any $z\in X$,
+so $[x]_E=[y]_E$. On the other hand, if $[x]_E=[y]_E$, then $y\in[y]_E=[x]_E$
+by reflexivity, i.e., $xEy$.}
+\end{proof}
+
+\begin{definition}
+Let $E$ be an equivalence relation on a set $X$, a function $f:X\rightarrow Y$
+is \textit{$E$-invariant} if $xEy\Rightarrow f\left(x\right)=f\left(y\right)$, i.e.,
+$f$ is constant on equivalence classes.
+\end{definition}
+
+\begin{theorem}
+\label{Eequivalent}
+Let $E$ be an equivalence relation on $X$, if $f:X\rightarrow Y$ is
+$E$-invariant, then there is a unique function $g:X/E\rightarrow Y$ such that
+$f=g\circ p_E$.
+\end{theorem}
+
+\begin{proof}
+The theorem is equivalent to the following diagram: \\
+\begin{tikzcd}[sep = huge]
+X \arrow[r, "p_E"] \arrow[dr, "f"] & X/E \arrow[d, dashed, "\exists !g"] \\
+& Y
+\end{tikzcd}\\
+Define a function $g$ as follows: for each $C\in X/E$, let $g\left(C\right):=
+f\left(x\right)$, for any $x\in C$. Since $f$ is $E$-invariant, this does not
+depend on the choice of $x\in C$, so $g$ is well-defined.
+
+Moreover, $\left(g\circ p_E\right)\left(x\right)=g\left(p_E\left(x\right)\right)=
+g\left(\left[x\right]_E\right)=f\left(x\right)$, this proves the existence of such
+a $g$.
+
+To see uniqueness, if $f=g\circ p_E$, then for any $x$, $\left(g\circ p_E
+\right)\left(x\right)=g\left(\left[x\right]_E\right)=f\left(x\right)$\added{,
+and every $C\in X/E$ is of the form $[x]_E$}, therefore, it's unique.
+\end{proof}
+
+\begin{exercise}
+Based on the construction of $g$ above, prove the following:
+\begin{enumerate}
+\item $g$ is injective if and only if the equivalence kernel of $f$ is $E$.
+\item $g$ is surjective if and only if $f$ is surjective.
+\item If $E_f=E$ and $\im\left(f\right)=Y$, then $g$ is a bijection.
+\end{enumerate}
+\end{exercise}
+
+\begin{corollary}[Canonical decomposition theorem]
+\label{canonicalDecomposition}
+Let $f:X\rightarrow Y$, then $f$ can be decomposed as follows:
+\begin{tikzcd}
+X\arrow[r, twoheadrightarrow, "p"] \arrow[dr, bend right, "f"] & X/E_f 
+\arrow[r, twoheadrightarrow, hook, "b"] & \im\left(f\right)
+\arrow[dl, hook, "i"] \\
+& Y
+\end{tikzcd} \\
+where:
+\begin{itemize}
+\item $p$ is the quotient map $p_{E_f}$, which is surjective.
+\item $i$ is the inclusion map, which is injective.
+\item $b$ is a bijective map, which is $g$ from Theorem~\ref{Eequivalent}
+\added{applied with $E=E_f$ to $f$ regarded as a map $X\rightarrow\im(f)$, so
+$b$ is bijective by the exercise above}.
+\end{itemize}
+\end{corollary}
+

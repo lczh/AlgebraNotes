@@ -1,0 +1,24 @@
+% Figure 3 (chapters/03-groups.tex, the rotation g in D_{2n}; scan: figures/scans/3.jpg).
+% The n-cycle of Figure 2. Next to each drawn vertex i, an arrow labeled g points from
+% its label i to the label i+1 (0 -> 1, 1 -> 2, 2 -> 3, 3 -> 4, n-1 -> 0, n-2 -> n-1,
+% n-3 -> n-2), exactly the seven arrows of the scan, so g(i) = i+1 (mod n). Layout
+% changes only: the scan writes each name i outside next to its vertex and its arrows
+% point in mixed directions; here the names sit inside the cycle and the arrows point
+% radially outward to the images, so names and arrows do not collide.
+\begin{tikzpicture}[
+  x=1cm, y=1cm, font=\small, line cap=round,
+  vtx/.style={circle, fill, inner sep=0pt, minimum size=3.6pt},
+  edge/.style={line width=0.7pt},
+  map/.style={line width=0.6pt, -{Stealth[length=4.5pt,width=3.6pt]}},
+]
+  \def\rad{1.6}
+  \draw[edge] (150:\rad) -- (190:\rad) -- (230:\rad) -- (270:\rad) -- (310:\rad) -- (350:\rad) -- (30:\rad);
+  \draw[edge, dotted] (150:\rad) arc[start angle=150, end angle=30, radius=\rad];
+  % Each vertex: its name i inside the cycle, and an arrow labeled g from the vertex
+  % to the image i+1 outside.
+  \foreach \a/\old/\new in {270/0/1, 230/1/2, 190/2/3, 150/3/4, 310/n-1/0, 350/n-2/n-1, 30/n-3/n-2} {
+    \node[vtx, label={[label distance=1pt]\a+180:{$\old$}}] at (\a:\rad) {};
+    \draw[map] (\a:\rad+0.14) -- node[auto, inner sep=1.5pt] {$g$} (\a:\rad+0.82);
+    \node[anchor=\a+180, inner sep=1.5pt] at (\a:\rad+0.84) {$\new$};
+  }
+\end{tikzpicture}%

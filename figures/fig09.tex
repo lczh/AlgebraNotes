@@ -1,0 +1,74 @@
+% Figure 9 (chapters/03-groups.tex, conjugating h by g^k in D_{2n}; scan: figures/scans/9.jpg).
+% Four pictures of the n-cycle, read in order (arrows as in the scan; the arrows carry
+% no labels in the scan and none are added). Positions are numbered clockwise from the
+% bottom, as in Figure 2; each label names the vertex now sitting at that position.
+%   (1) the starting cycle: 0 at the bottom, 1, 2, 3 up the left, n-1, n-2, n-3 up the right;
+%   (2) after rotating 0 to k: 0 at the k-th position (n-1, n-2, n-3 below it),
+%       n-k at the 0-th position (n-k-1 next to it), k at the 2k-th position;
+%   (3) after the flip that fixes the 0-th position: n-k still at the bottom, 0 at the
+%       (n-k)-th position; the unlabeled dot is the k-th position (unlabeled in the scan);
+%   (4) after rotating back by k: n-2k at the 0-th position, n-k at the (n-k)-th
+%       position, 0 at the (n-2k)-th position.
+% The steps apply g^k first and g^{-k} last (as the paragraph before the figure does),
+% so the pictures show g^{-k} h g^k: the flip that fixes the (n-k)-th position.
+% Layout: the scan places positions freehand (not consistently between panels); here
+% pictures 2-4 use one consistent placement (one step = 20 degrees, k steps = 100
+% degrees, i.e. n is about 3.6k), and picture 1 is Figure 2 at a smaller size.
+\begin{tikzpicture}[
+  x=1cm, y=1cm, font=\small, line cap=round,
+  vtx/.style={circle, fill, inner sep=0pt, minimum size=3.6pt},
+  edge/.style={line width=0.7pt},
+  rest/.style={line width=0.7pt, dotted},
+  ann/.style={font=\footnotesize, inner sep=1pt, align=left},
+  lab/.style={label distance=1pt},
+  next/.style={line width=0.6pt, -{Stealth[length=5pt,width=4pt]}},
+]
+  % (1) the starting cycle (Figure 2, smaller)
+  \def\rad{1.2}
+  \begin{scope}
+    \draw[edge] (150:\rad) -- (190:\rad) -- (230:\rad) -- (270:\rad) -- (310:\rad) -- (350:\rad) -- (30:\rad);
+    \draw[rest] (150:\rad) arc[start angle=150, end angle=30, radius=\rad];
+    \foreach \a/\lab in {270/0, 230/1, 190/2, 150/3, 310/n-1, 350/n-2, 30/n-3}
+      \node[vtx, label={[lab]\a:{$\lab$}}] at (\a:\rad) {};
+  \end{scope}
+  \draw[next] (2.3,0) -- (3.8,0);
+  % Pictures 2-4: position p is drawn at angle 270 - 20p degrees, with k steps = 100
+  % degrees: 0th at 270, 1st at 250, (n-1)th at 290, kth at 170, (k-1)th, (k-2)th,
+  % (k-3)th at 190, 210, 230, 2kth at 70, (n-k)th at 10, (n-2k)th at 110.
+  \def\rad{1.4}
+  % (2) after rotating 0 to the k-th position
+  \begin{scope}[shift={(7.5,0)}]
+    \draw[edge] (170:\rad) -- (190:\rad) -- (210:\rad) -- (230:\rad);
+    \draw[edge] (270:\rad) -- (290:\rad);
+    \draw[rest] (230:\rad) arc[start angle=230, end angle=270, radius=\rad];
+    \draw[rest] (290:\rad) arc[start angle=290, end angle=430, radius=\rad];
+    \draw[rest] (70:\rad) arc[start angle=70, end angle=170, radius=\rad];
+    \foreach \a/\lab in {170/0, 190/n-1, 210/n-2, 230/n-3, 270/n-k, 290/n-k-1, 70/k}
+      \node[vtx, label={[lab]\a:{$\lab$}}] at (\a:\rad) {};
+    \node[ann, anchor=south east] at ([shift={(-0.12,0.44)}]170:\rad) {$k$th position};
+    \node[ann, anchor=north] at (270:\rad+0.5) {$0$th position};
+    \node[ann, anchor=south] at ([shift={(0.12,0.42)}]70:\rad) {$2k$th position};
+  \end{scope}
+  % (3) after the flip that fixes the 0-th position
+  \draw[next] (-2.75,-5) -- (-1.75,-5);
+  \begin{scope}[shift={(0,-5)}]
+    \draw[edge] (250:\rad) -- (270:\rad) -- (290:\rad);
+    \draw[rest] (290:\rad) arc[start angle=290, end angle=530, radius=\rad];
+    \draw[rest] (170:\rad) arc[start angle=170, end angle=250, radius=\rad];
+    \foreach \a in {250, 290, 170} \node[vtx] at (\a:\rad) {};
+    \node[vtx, label={[lab]270:{$n-k$}}] at (270:\rad) {};
+    \node[vtx, label={[lab]10:{$0$}}] at (10:\rad) {};
+    \node[ann, anchor=north west] at ([shift={(0.06,-0.2)}]10:\rad) {$(n-k)$th\\ position};
+  \end{scope}
+  \draw[next] (3.5,-5) -- (5.1,-5);
+  % (4) after rotating back by k
+  \begin{scope}[shift={(7.5,-5)}]
+    \draw[rest] (0,0) circle[radius=\rad];
+    \node[vtx, label={[lab]270:{$n-2k$}}] at (270:\rad) {};
+    \node[vtx, label={[lab]10:{$n-k$}}] at (10:\rad) {};
+    \node[vtx, label={[lab]110:{$0$}}] at (110:\rad) {};
+    \node[ann, anchor=north] at (270:\rad+0.5) {$0$th position};
+    \node[ann, anchor=north west] at ([shift={(0.06,-0.2)}]10:\rad) {$(n-k)$th\\ position};
+    \node[ann, anchor=south] at ([shift={(-0.12,0.42)}]110:\rad) {$(n-2k)$th position};
+  \end{scope}
+\end{tikzpicture}%

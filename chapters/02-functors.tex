@@ -1,0 +1,295 @@
+\newpage
+\section{Functors}
+In this section, we study the first algebraic structure in this course, which 
+operates on sets and functions.
+\subsection{Covariant functors}
+\begin{definition}
+A \textit{functor} (on sets to sets) is a rule $\func$ that assigns each set
+$S$ a set $\func\left(S\right)$ and to each function $f:S\rightarrow T$ a 
+function $\func\left(f\right):\func\left(S\right)\rightarrow \func\left(T\right)$
+such that
+\begin{enumerate}
+\item For each set $S$, $\func\left(\id_S\right)=\id_{\func\left(S\right)}$.
+\item For any $f:S\rightarrow T$, $g:R\rightarrow S$, we have
+$\func\left(f\circ g\right)=\func\left(f\right)\circ \func\left(g\right)$.
+\end{enumerate}
+\end{definition}
+
+One can think of a functor $\func$ as consisting of
+\begin{itemize}
+\item an ``object map'': $\func_O:\text{sets}\rightarrow \text{sets}$.
+\item a ``mapping map'': $\func_M: \text{functions}\rightarrow 
+\text{functions}$.
+\end{itemize}
+
+Let's look at some examples of functors to form a better sense of the 
+definition.
+
+\begin{example}
+\begin{enumerate}
+\item The identity functor, given by $\text{Id}\left(S\right)=S,\text{Id}\left(f
+\right)=f$.
+\item Fix a set $A$, let $\func\left(S\right):=A$ for any set $S$, and let
+$\func\left(f\right):=\id_A$, for any $f$.
+\begin{exercise}
+Are there any other functors with $\func\left(S\right)\added{=A}$, for any set $S$?
+\end{exercise}
+\item The powerset functor, given by $\func\left(S\right)=\power\left(S\right)
+$, and for function $f:S\rightarrow T$, we need to have $\func\left(f\right):
+\power\left(S\right)\rightarrow \power\left(T\right)$. For any subset $A
+\subseteq S$, let $\left(\func\left(f\right)\right)\left(A\right):=\left\lbrace
+f\left(a\right):a\in A\right\rbrace$, i.e., the image of $A$ under $f$, or
+$f\left(A\right)$. Let's verify it's a functor.
+\begin{proof}
+Notice $\func\left(\id_S\right)\left(A\right)=\id_S\left(A\right)=A$, and
+$\id_{\func\left(S\right)}\left(A\right)=A$, so they are equal. For composition,
+we use $f_*$ as a shorthand notation for $\func\left(f\right)$, then
+\begin{itemize}
+\item $\left(f\circ g\right)_*\left(A\right)=\left\lbrace \left(f\circ g\right)\left(a
+\right):a\in A\right\rbrace=\left(f\circ g\right)\left(A\right)=f\left(g\left(A
+\right)\right)$
+\item $f_*\circ g_*\left(A\right)=f_*\left(g_*\left(A\right)\right)=f_*\left(g\left(
+A\right)\right)=f\left(g\left(A\right)\right)$
+\end{itemize}
+Again, the composition is preserved.
+\end{proof}
+\item Fix a set $A$, define the functor to raise sets and functions to the 
+power of $A$: $S\mapsto S^A,f\mapsto f^A$. This defines a functor, since
+in Proposition~\ref{raisepowerComposition}, we have shown that $\left(f\circ g\right)^A
+=f^A\circ g^A$. Identity is easy to verify.
+\item For each set $S$, let $\left[ S\right]^{<\infty}$ be the set
+of all \textit{finite} subsets of $S$, define a functor as follows: for each
+set $S$, $\func\left(S\right):=\left[S\right]^{<\infty}$, and for each function
+$f:S\rightarrow T$, $\func\left(f\right):\func\left(S\right)\rightarrow 
+\func\left(T\right)$, given by $\left(\func\left(f\right)\right)\left(A\right):=
+\left\lbrace f\left(a\right):a\in A\right\rbrace$. Since the input subset $A$ is
+finite, the output is also finite, so this functor is well-defined.
+\end{enumerate}
+\end{example}
+
+\begin{definition}
+A functor $\G$ is called a \textit{subfunctor} of $\func$ if for any set $S$,
+$\G\left(S\right)\subseteq \func\left(S\right)$, and for any $f:S\rightarrow T$,
+$\G\left(f\right)=\left(\func\left(f\right)\right)|_{\G\left(S\right)}$.
+\end{definition}
+
+A quick observation: suppose $\func$ is a functor and let $\G_0$ be a 
+mapping that assigns each set $S$ a subset $\G_0\left(S\right)\subseteq 
+\func\left(S\right)$, then there is a unique subfunctor $\G$ of $\func$ whose
+object map is $\G_0$ if and only if $\im\left(\func\left(f\right)|_{\G_0
+\left(S\right)}\right)\subseteq \G_0\left(T\right)$, for any $f:S\rightarrow T$.
+
+\begin{example}
+Fix a set $A$, let $\func$ be the functor given by $\func\left(S\right):=S^A$,
+and for each $f:S\rightarrow T$, define $\func\left(f\right):=f^A$. Let $E$
+be an equivalence relation on $A$, let $\G_0\left(S\right)$ be the set of
+all $E$-invariant functions $f:A\rightarrow S$. This gives
+rise to a subfunctor of $\func$: first, it's clear that for any set $S$, we have
+$\G_0\left(S\right)\subseteq S^A$, our goal is to show that $f^A|_{\G_0\left(
+S\right)}:\G_0\left(S\right)\rightarrow \G_0\left(T\right)$ is well-defined and
+well-behaved, i.e., $f^A|_{\G_0\left(S\right)}\left(g\right)=f\circ g$, is this
+function $E$-invariant? Notice that by definition, $g$ is $E$-invariant, so
+$a_1Ea_2\Rightarrow g\left(a_1\right)=g\left(a_2\right)\Rightarrow
+f\left(g\left(a_1\right)\right)=f\left(g\left(a_2\right)\right)$.
+\end{example}
+\newpage
+
+\subsection{Universal elements}
+\begin{definition}
+A \textit{universal element} for a functor $\func$ is a pair $\left(R,u\right)$,
+where $R$ is a set, $u\in \func\left(R\right)$ such that for any set $S$ and
+each $s\in \func\left(S\right)$, there exists a unique function $h:R\rightarrow
+S$, satisfying $\left(\func\left(h\right)\right)\left(u\right)=s$.
+\end{definition}
+
+\begin{example}
+Fix a set $A$ and an equivalence relation $E$, we have a functor $\func$
+that maps $S$ to $\func\left(S\right)=\left\lbrace \text{$E$-invariant
+functions $g:A\rightarrow S$}\right \rbrace$, and each $f:S\rightarrow T$
+to $\func\left(f\right)$ by $g\mapsto f\circ g$.
+
+What is the universal element of this functor? We need a set $R$, and
+$u\in \func\left(R\right)$, where $u$ is an $E$-invariant function from $A$
+to $R$, our goal is to satisfy the \textit{universal property}, i.e., for all sets
+$S$ and $s:A\rightarrow S$ which is $E$-invariant, there is a unique function
+$h:R\rightarrow S$ such that $\func\left(h\right)\left(u\right)=h\circ u=s$.
+
+Let's set $R=A/E$, and $u=p_E$, set $h\left(\left[x\right]_E\right)=s\left(x
+\right)$. Given such $u$, $h$ \added{is well-defined and} must be unique
+\added{by Theorem~\ref{Eequivalent}}, so $\left(A/E,p_E\right)$ is
+a universal element of the functor $\func$.
+\end{example}
+\begin{example}
+\label{disjointUnion}
+Fix sets $A,B$, define $\func\left(S\right)=S^A\times S^B$, given $f:S
+\rightarrow T$, define $\func\left(f\right)$ by $\left(g,h\right)\mapsto\left(f\circ g,
+f\circ h\right)$.
+\begin{exercise}
+Prove it's a functor.
+\end{exercise}
+What is the universal element? It's called the \textit{disjoint union} of $A$ and
+$B$. Let $R$ be our target set, $u=\left(i,j\right)\in \func\left(R\right)=R^A\times R^B$,
+for a set $S$ and $s=\left(g,h\right)\in \func\left(S\right)$,
+there is a unique function $f:R\rightarrow S$ such that $\func\left(f\right)
+\left(i,j\right)=\left(g,h\right)=\left(f\circ i,f\circ j\right)$. \\
+\begin{tikzcd}[sep = huge]
+A \arrow[r, "i"] \arrow[rd, "g"] & R \arrow[d, dashed, "\exists !f"] & B \arrow[l, 
+"j"] \arrow[dl, "h"] \\
+& S
+\end{tikzcd} \\
+If $A\cap B=\emptyset$, then we can simply set $R=A\cup B$ and let $i,j$ be the
+inclusion maps. Set
+\[f\left(x\right)=\begin{cases}
+g\left(x\right), & \text{if $x\in A$} \\
+h\left(x\right), & \text{if $x\in B$}
+\end{cases}
+\]
+On the other hand, if $A\cap B\neq \emptyset$, then let $A',B'$ be
+$A':=A\times \left\lbrace 0\right\rbrace,B'=B\times \left\lbrace 1\right\rbrace
+$, \added{let $R:=A'\cup B'$,} and $i,j$ map each element with an extra bit.
+By this bit, $f$ has the ability to decode the input. Set
+\[
+f\left(x\right)=\begin{cases}
+g\left(i^{-1}\left(x\right)\right), & \text{if $x\in A'$} \\
+h\left(j^{-1}\left(x\right)\right), & \text{if $x\in B'$}
+\end{cases}
+\]
+\added{In both cases, this $f$ is the only possible choice: $f\circ i=g$ and
+$f\circ j=h$ fix the value of $f$ at every element of $R=i(A)\cup j(B)$.}
+This construction is referred to as the \textit{disjoint union} of $A$ and $B$.
+\end{example}
+
+\begin{proposition}
+Let $\left(R,u\right)$ be a universal element of $\func$, suppose $b:R
+\rightarrow R'$ is a bijection, then $\left(R',u'\right)$ is also a universal 
+element, where $u'=\func\left(b\right)\left(u\right)$.
+\end{proposition}
+
+\begin{proof}
+Take any set $S$ and $s\in \func\left(S\right)$, we need to show that there
+exists a unique $h':R'\rightarrow S$ such that $\func\left(h'\right)\left(u'
+\right)=s$. We separately show the existence and uniqueness.
+
+\textbf{Existence}: since $\left(R,u\right)$ is universal, there exists a unique
+$h:R\rightarrow S$ with $\func\left(h\right)\left(u\right)=s$. Define $h'=h
+\circ b^{-1}$, then
+\begin{align*}
+\func\left(h'\right)\left(u'\right) & = \func\left(h'\right)\left(\func\left(b\right)
+\left(u\right)\right) \\
+& = \func\left(h'\right) \circ \func\left(b\right)\left(u\right) \\
+& = \func\left(h'\circ b\right)\left(u\right) \\
+& = \func\left(h\circ b^{-1} \circ b\right)\left(u\right) \\
+& = \func\left(h\right)\left(u\right) \\
+& = s
+\end{align*}
+\textbf{Uniqueness}: Notice that \added{for any $h'$ with
+$\func(h')(u')=s$,} we must have $\func\left(h'\circ b\right)
+\left(u\right)=\func\left(h\right)\left(u\right)$\added{: the first three
+lines of the computation above give $\func(h'\circ b)(u)=\func(h')(u')=s=
+\func(h)(u)$}. By uniqueness of $h$, we
+must have $h'\circ b=h$, so the only choice for $h'$ is $h\circ b^{-1}$.
+\end{proof}
+
+The next theorem is the converse of the above proposition.
+
+\begin{theorem}[Uniqueness of universal element]
+Let $\func$ be a functor, if $\left(R,u\right),\left(R',u'\right)$ are universal for
+$\func$, then there exists a unique \added{bijection} $b:R\rightarrow R'$ such that $u'=
+\func\left(b\right)\left(u\right)$.
+\end{theorem}
+
+\begin{proof}
+Since $\left(R,u\right)$ is universal, there exists a unique $b:R\rightarrow R'$
+such that $\func\left(b\right)\left(u\right)=u'$. Similarly, $\left(R',u'\right)$
+is universal, so there exists a unique $b'$ such that $\func\left(b'\right)
+\left(u'\right)=u$. It suffices to show $b$ is a bijection, and $b'$ is its inverse,
+i.e., $b\circ b'=\id_{R'},b'\circ b=\id_R$.
+\begin{align*}
+\func\left(b'\circ b\right)\left(u\right) & = \func\left(b'\right)\circ \func\left(b
+\right)\left(u\right) \\
+& = \func\left(b'\right)\left(u'\right) \\
+& = u
+\end{align*}
+Apply the universal property to $u$ itself, there exists a unique $h:R\rightarrow
+R$ such that $\func\left(h\right)\left(u\right)=u$. First observe that
+$\id_{\func\left(R\right)}\left(u\right)=u$, and $\func\left(\id_R\right)=\id_{
+\func\left(R\right)}$, so $h$ must be $\id_R$. On the other hand, $\func\left(b'
+\circ b\right)\left(u\right)=u$, which implies $b'\circ b=h=\id_R$. The
+other identity is similar.
+\end{proof}
+
+\newpage
+
+\subsection{Contravariant functors}
+\begin{definition}
+A \textit{contravariant functor} $\C$ assigns to each set $S$ a set $\C\left(S
+\right)$ and to each $f:S\rightarrow T$ a function $\C\left(f\right):\C\left(
+T\right)\rightarrow \C\left(S\right)$ such that 
+\begin{itemize}
+\item $\C\left(\id_S\right)=\id_{\C\left(S\right)}$
+\item If $f:S\rightarrow T,g:R\rightarrow S$, then $\C\left(f\circ g\right)=
+\C\left(g\right)\circ \C\left(f\right)$
+\end{itemize}
+\end{definition}
+
+\begin{example}[Contravariant powerset functor]
+Define $\C$ as follows: $S\mapsto \power\left(S\right)$, $f\mapsto f_*$ by
+$f_*:\power\left(T\right)\rightarrow \power\left(S\right)$, for each set 
+$B\subseteq T$, $f_*\left(B\right)=\left\lbrace a\in S: f\left(a\right)\in B
+\right\rbrace$, i.e., the \textit{preimage} of $B$ under $f$.
+\begin{exercise}
+Check it's a contravariant functor.
+\end{exercise}
+\end{example}
+
+\begin{example}
+Fix a set $A$, the following is contravariant: $S\mapsto A^S,f\mapsto 
+A^f$, i.e., $f:S\rightarrow T,A^f:A^T\rightarrow A^S$, and $A^f\left(g\right)=
+g\circ f$.
+\end{example}
+
+\begin{definition}
+Let $\C$ be a contravariant functor, a \textit{universal element} for $\C$ is
+a pair $\left(R,u\right)$, where $R$ is a set and $u\in \C\left(R\right)$, such
+that for any $S$ and $s\in \C\left(S\right)$, there exists a unique $h:S
+\rightarrow R$ such that $\C\left(h\right)\left(u\right)=s$.
+\end{definition}
+
+Universal elements for contravariant functors are very similar to universal
+elements for covariant functors, except for the function $h$, now its domain
+is $S$ and codomain is $R$.
+
+\begin{example}
+Fix sets $A,B$, define a contravariant functor $\C$ as follows: 
+$\C\left(S\right):=A^S\times B^S$, for $f:S\rightarrow T$, define $\C\left(f
+\right):\C\left(T\right)\rightarrow \C\left(S\right)$ by $\C\left(f\right)\left(g,
+h\right):=\left(g\circ f,h\circ f\right)$.
+
+What is the universal element? We want $\left(R,u\right)$, $u\in \C\left(R
+\right)$, so $u=\left(p,q\right)\in A^R\times B^R$, for any $S$ and $s=\left(
+g,h\right)\in \C\left(S\right)$, there exists a unique $f:S\rightarrow R$ such that 
+$s=\C\left(f\right)\left(p,q\right)=\left(p\circ f,q\circ f\right)=\left(g,h\right)$.
+Set $R=A\times B$, $p\left(a,b\right)=a,q\left(a,b\right)=b$, and 
+$f\left(x\right)=\left(g\left(x\right),h\left(x\right)\right)$. It's not hard to 
+check this is a universal element.
+\end{example}
+
+Similar to covariant functors, contravariant functors also have a uniqueness
+theorem for universal elements.
+
+\begin{theorem}
+If $\left(R,u\right),\left(R',u'\right)$ are universal elements for a contravariant
+functor $\C$, then there exists a unique bijection $b':R'\rightarrow R$ such
+that $u'=\C\left(b'\right)\left(u\right)$.
+\end{theorem}
+
+\begin{proof}
+\added{Similar to the covariant case, since $(R,u)$ and $(R',u')$ are universal,
+there exist a unique $b':R'\rightarrow R$ with $\C(b')(u)=u'$ and a unique
+$b:R\rightarrow R'$ with $\C(b)(u')=u$. Then
+$\C(b'\circ b)(u)=\C(b)(\C(b')(u))=u=\C(\id_R)(u)$, so $b'\circ b=\id_R$ by the
+uniqueness in the universal property of $(R,u)$. The other identity
+$b\circ b'=\id_{R'}$ is similar, so $b'$ is a bijection.}
+\end{proof}
+
+

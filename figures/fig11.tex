@@ -1,0 +1,30 @@
+% Figure 11 (chapters/03-groups.tex, necklaces up to rotation; scan: figures/scans/11.jpg).
+% n = 4 gems of k = 2 kinds: the 6 necklaces up to rotation, numbered as in the scan:
+% (1) no triangles, (2) one triangle, (3) three triangles, (4) two adjacent triangles,
+% (5) two opposite triangles, (6) four triangles. Gems sit at the corners of a square,
+% in cyclic order top left, top right, bottom right, bottom left; the thin gray circle
+% (the string) is added only to show that cyclic order.
+% The scan draws the second kind of gem as round, sloppy shapes; the text says
+% "all squares or all triangles", so they are drawn as squares here. To draw circles
+% instead, change the "sq" pic below to: \draw[gem] (0,0) circle[radius=0.1];
+\begin{tikzpicture}[
+  x=1cm, y=1cm, font=\small, line cap=round, line join=round,
+  gem/.style={line width=0.7pt, fill=white},
+  num/.style={draw, circle, line width=0.5pt, inner sep=1pt, minimum size=11pt},
+  sq/.pic={\draw[gem] (-0.105,-0.105) rectangle (0.105,0.105);},
+  tri/.pic={\draw[gem] (-0.135,-0.085) -- (0.135,-0.085) -- (0,0.15) -- cycle;},
+]
+  \node[anchor=west] at (-0.2,0) {$n=4,\ k=2$:};
+  % number / top left, top right, bottom right, bottom left
+  \foreach \n/\tl/\tr/\br/\bl [count=\i] in {1/sq/sq/sq/sq, 2/sq/tri/sq/sq, 3/tri/sq/tri/tri,
+                                             4/sq/sq/tri/tri, 5/tri/sq/tri/sq, 6/tri/tri/tri/tri} {
+    \begin{scope}[shift={({1.85+1.75*\i},0)}]
+      \node[num] at (-0.84,0) {\n};
+      \draw[black!35, line width=0.4pt] (0,0) circle[radius=0.42];
+      \pic at (135:0.42) {\tl};
+      \pic at (45:0.42) {\tr};
+      \pic at (-45:0.42) {\br};
+      \pic at (-135:0.42) {\bl};
+    \end{scope}
+  }
+\end{tikzpicture}%

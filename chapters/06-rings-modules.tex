@@ -1,0 +1,1251 @@
+\newpage
+\section{Rings and Modules}
+\subsection{Basic definitions}
+Rings and modules are built upon groups, they are less ``abstract'', in the
+sense that they allow more operations, so there are real-life examples and
+applications of these concepts.
+\begin{definition}
+Let $A$ be an abelian group. An \textit{endomorphism} of $A$ is a 
+homomorphism $f:A\rightarrow A$.
+\end{definition}
+\begin{example}
+Some examples of endomorphisms:
+\begin{itemize}
+\item identity map, $\mathbf{1}$
+\item zero map, i.e., map all elements to 0, $\mathbf{0}$
+\item inverse map: $a\mapsto -a$, denoted by $\mathbf{-1}$, this uses that $A$ is
+abelian: $\mathbf{-1}\left(a+b\right)=-b-a=-a-b=\mathbf{-1}\left(a\right)+
+\mathbf{-1}\left(b\right)$
+\end{itemize}
+\end{example}
+\begin{definition}
+Let $\End\left(A\right):=\left\lbrace \text{all endomorphisms of $A$}\right
+\rbrace$, besides the standard function composition, we also equip 
+$\End\left(A\right)$ with pointwise addition: for $f,g\in \End\left(A\right)$,
+define $f+g:A\rightarrow A$ by $\left(f+g\right)\left(a\right)=f\left(a\right)+
+g\left(a\right)$.
+\end{definition}
+\begin{proposition}
+$f+g$ is an endomorphism.
+\end{proposition}
+\begin{proof}
+\begin{align*}
+\left(f+g\right)\left(a+b\right) & = f\left(a+b\right)+g\left(a+b\right)\\
+& = f\left(a\right)+f\left(b\right)+g\left(a\right)+g\left(b\right) \\
+& = f\left(a\right)+g\left(a\right)+f\left(b\right)+g\left(b\right) \\
+& = \left(f+g\right)\left(a\right)+\left(f+g\right)\left(b\right) \qedhere
+\end{align*}
+\end{proof}
+\begin{exercise}
+Check that $\left(\End\left(A\right),+\right)$ is abelian.
+\end{exercise}
+\begin{definition}
+A \textit{concrete ring} is a subgroup $R\leq \left(\End\left(A\right),+\right)$,
+such that for all $f,g\in R$, $f\circ g\in R$. If $\id_A=\mathbf{1}\in R$, then
+$R$ is called a \textit{unital} ring.
+\end{definition}
+\begin{example}
+\begin{enumerate}
+\item $\End\left(A\right)$, analogous to $\Sym\left(A\right)$, called the
+\textit{endomorphism ring} of $A$.
+\item $\left\lbrace \mathbf{0}\right\rbrace \leq \End\left(A\right)$ is a ring.
+\item What is $\End\left(\Z\right)$? For $f\in \End\left(\Z\right)$, all its values
+are determined by $f\left(1\right)$, for each $n\in \Z$, $\exists !f\in \End\left(
+\Z\right)$ with $f\left(1\right)=n,f\left(m\right)=nm$. Let $f_n$ denote the
+function that $f\left(1\right)=n$, so $\End\left(\Z\right)=\left\lbrace f_n:
+n\in \Z\right\rbrace$, and $f_n+f_k=f_{n+k},f_n\circ f_k=f_{nk}$, so
+$\left(\End\left(\Z\right),+,\circ\right)\cong \left(\Z,+,\cdot\right)$.
+\item $\left\lbrace f_r:r\in \R\right\rbrace \subseteq \End\left(\R\right)$, for
+each $r\in \R$, $f_r:\R\rightarrow \R$ is given by $f_r\left(s\right)=rs$, then
+$f_r\in \End\left(\R\right)$, $f_r+f_s=f_{r+s},f_r\circ f_s=f_{rs}$, so $\left
+\lbrace f_r:r\in \R\right\rbrace$ is a concrete ring on $\R$, and it is isomorphic
+to $\left(\R,+,\cdot\right)$. However, it is not the entire $\End\left(\R\right)$:
+there exists $f\in \End\left(\R\right)$ such that $f\left(1\right)=\pi,f\left(\sqrt
+2\right)=e$. 
+\end{enumerate}
+\end{example}
+\begin{definition}
+An \textit{(abstract) ring} is a set $R$ with two binary operations $+,\cdot$,
+such that $\left(R,+\right)$ is an abelian group with identity $0\in R$. $\cdot$
+is associative and for all $a,b,c\in R$, $a\cdot\left(b+c\right)=a\cdot b+a\cdot
+c$ \added{and $\left(a+b\right)\cdot c=a\cdot c+b\cdot c$}. If $\cdot$ has an identity element 1, then $R$ is called \textit{unital}. If
+$\cdot$ is commutative, then $R$ is called a \textit{commutative ring}.
+\end{definition}
+
+Analogous to concrete group and group, if $R\subseteq \End\left(A\right)$ is
+a concrete ring, $f,g,h\in R$, then 
+\begin{align*}
+\left(f\circ \left(g+h\right)\right)\left(a\right)& = f\circ \left(g+h\right)\left(a
+\right) \\
+& =f\left(g\left(a\right)+h\left(a\right)\right) \\
+& =f\left(g\left(a\right)\right)+f\left(h\left(a\right)\right) \\
+& = f\circ g\left(a\right)+f\circ h\left(a\right)
+\end{align*}
+\added{The other distributive law, $\left(\left(g+h\right)\circ f\right)\left(a\right)
+=g\left(f\left(a\right)\right)+h\left(f\left(a\right)\right)$, holds by the
+definition of $+$.}
+\begin{theorem}
+Let $\left(R,+,\cdot\right)$ be a \added{unital} ring, for each $r\in R$, let $f_r:R\rightarrow R:
+a\mapsto ra$, then $f_r\in \End\left(R,+\right)$, $\tilde R:=\left\lbrace f_r:
+r\in R\right\rbrace$ is a concrete ring on $\left(R,+\right)$ and the map 
+$R\rightarrow \tilde R:r\mapsto f_r$ is an isomorphism from $\left(R,+,
+\cdot\right)$ to $\left(\tilde R,+,\circ\right)$.
+\end{theorem}
+\begin{proof}
+One can easily duplicate the argument from Theorem~\ref{cayley}. We won't repeat it
+here.
+\end{proof}
+\begin{example}
+$\End\left(\Z^2\right)$. Let $f:\Z^2\rightarrow \Z^2$ be an endomorphism,
+suppose $f\left(1,0\right)=\left(a,b\right)$, $f\left(0,1\right)=\left(c,d\right)$,
+then $f\left(x,y\right)=xf\left(1,0\right)+yf\left(0,1\right)=\left(xa,xb\right)+
+\left(yc,yd\right)=\left(xa+yc,xb+yd\right)$. It is best to write it in matrix 
+notation:
+\[
+f\left(x,y\right)=\begin{bmatrix}
+a & c \\
+b & d
+\end{bmatrix}
+\begin{bmatrix}
+x \\
+y
+\end{bmatrix}
+\]
+So $\End\left(\Z^2\right)$ is all $2\times 2$ integer matrices.
+\end{example}
+\begin{exercise}
+Verify that in $\End\left(\Z^2\right)$, ring addition is matrix addition, and 
+function composition is matrix multiplication. It's worth noticing that this
+ring is not commutative.
+\end{exercise}
+\begin{definition}
+Let $R,S$ be rings, a \textit{homomorphism} from $R$ to $S$ is a function
+$f:R\rightarrow S$ such that 
+\begin{itemize}
+\item $f$ is a homomorphism of abelian groups $\left(R,+_R\right),\left(S,
++_S\right)$
+\item $\forall a,b\in R$, $f\left(ab\right)=f\left(a\right)f\left(b\right)$
+\end{itemize}
+If $R,S$ are unital, then a homomorphism $f:R\rightarrow S$ is called 
+\textit{unital} if $f\left(1_R\right)=1_S$.
+\end{definition}
+\begin{definition}
+An \textit{R-module} or a \textit{module over R} is an abelian group $M$, with
+a homomorphism $\alpha:R\rightarrow \End\left(M\right)$. If $R$ is unital, 
+then $R$-module $\alpha:R\rightarrow \End\left(M\right)$ is unital, if
+$\alpha\left(1_R\right)=\id_M$. Often, we say ``$M$ is an $R$-module'' and
+write $ra$ for $\alpha\left(r\right)\left(a\right)$.
+\end{definition}
+\begin{example}
+\begin{enumerate}
+\item Let $R$ be a ring, then $R\rightarrow \End\left(R\right):r\mapsto
+\left(a\mapsto ra\right)$ is a homomorphism, so $R$ is a module over itself.
+\item Let $R$ be a ring, $M$ be any abelian group, the trivial homomorphism
+$R\rightarrow \End\left(M\right):r\mapsto \mathbf{0}$.
+\item $\Z$-module: Let $M$ be an abelian group, consider the following
+homomorphism: $\Z\rightarrow \End\left(M\right):0\mapsto \mathbf{0}, 
+1\mapsto \id_M,n\mapsto n\cdot \id_M=\underbrace{\id_M+\id_M
++\ldots+\id_M}_n$, i.e., $\left(n\id_M\right)\left(a\right)=\underbrace{a+a+
+\ldots+a}_n=na$, $\forall n\in \Z,a\in M$.
+\begin{exercise}
+Show that this is a ring homomorphism, i.e., it preserves multiplication.
+\end{exercise}
+\begin{remark}
+This establishes a relation: unital $\Z$-modules correspond to abelian 
+groups.
+\end{remark}
+\item Let $R$ be a ring, $R^n$(as abelian group) can be equipped with an
+$R$-module structure as follows: $r\left(a_1,a_2,\ldots,a_n\right)=\left(ra_1,
+\ldots,ra_n\right)$.
+\end{enumerate}
+\end{example}
+\newpage
+\subsection{Free modules, independent, spanning, and basis}
+\begin{definition}
+Let $R$ be a unital ring and $X$ be a set, a \textit{free R-module over} $X$
+is a (unital) $R$-module $M_X$, together with the function $\iota:X
+\rightarrow M_X$, such that for all (unital) $R$-modules $M$ and functions
+$f:X\rightarrow M$, there exists a unique $R$-module homomorphism
+$\varphi:M_X\rightarrow M$, such that $\varphi\circ \iota=f$.
+\end{definition}
+\begin{remark}
+This is almost the same diagram as free group: \\
+\begin{tikzcd}[sep = huge]
+X \arrow[r, "\iota"] \arrow[dr, "f"] & M_X \arrow[d, dashed, "\exists !\varphi"] \\
+& M
+\end{tikzcd}
+\end{remark}
+\begin{definition}
+Let $M,M'$ be $R$-modules, a function $\varphi:M\rightarrow M'$ is an
+\textit{R-module homomorphism} if it is a group homomorphism and for all
+$r\in R$, $a\in M$, $\varphi\left(ra\right)=r\varphi\left(a\right)$.
+\end{definition}
+Let's now discover the structure of $M_X$. If $X$ is finite, then $M_X\cong
+R^n$, where $n=|X|$. The idea is to think of the embedding function
+$\iota$ as mapping each element of $X$ to an indicator vector, or more formally,
+define $M_X=\left\lbrace \omega:X\rightarrow R\right\rbrace$ and $\iota:
+X\rightarrow M_X:x\mapsto \omega_x$, where $\omega_x\left(y\right)=
+\begin{cases}
+1_R, & \text{if $y=x$} \\
+0_R, & \text{otherwise}
+\end{cases}$
+On the other hand, if $X$ is infinite, we just change the definition of $M_X$
+a little bit: $M_X=\left\lbrace \omega:X\rightarrow R: \text{there are finitely
+many $x\in X$ such that $\omega\left(x\right)\neq 0_R$}\right\rbrace$.
+
+For each $r\in R,\omega\in M_X$, define $r\cdot \omega\in M_X$ by 
+$\left(r\cdot \omega\right)\left(y\right)=r\left(\omega\left(y\right)\right)$.
+Then the definition of $\varphi$ becomes obvious, let's first write elements of
+$M_X$ as $\sum_{x\in X}a_x\omega_x$, where $a_x\in R$, so
+$\varphi\left(\omega\right):=\varphi\left(\sum_{x\in X}a_x\omega_x\right)=
+\sum_{x\in X}a_xf\left(x\right)$.
+\begin{exercise}
+Check this is a homomorphism, and it is unique.
+\end{exercise}
+We will extend on $\varphi$ in free modules, to introduce some concepts 
+the reader might recall from linear algebra.
+\begin{definition}
+Let $X\subseteq M$\added{, and let $\varphi:M_X\rightarrow M$ be the $R$-module
+homomorphism given by the inclusion $X\hookrightarrow M$}.
+\begin{itemize}
+\item $X$ is \textit{independent} if $\varphi$ is injective: $\varphi$ is 
+injective $\rightarrow$ $\ker\left(\varphi\right)=\left\lbrace 0\right\rbrace
+\rightarrow $ for any coefficients $a_x$, $\sum_{x\in X}a_x\cdot x=0$ implies 
+$a_x=0,\forall x\in X$.
+\item $X$ is \textit{spanning} if $\varphi$ is surjective: $\varphi$ is surjective
+$\rightarrow$ $\forall m\in M, \exists$ coefficients $a_x,x\in X$, only finitely
+many of which are non-zero, such that $\sum_{x\in X}a_x\cdot x=m$. We
+write $\Span\left(X\right)$ for the span of $X$.
+\item $X$ is a \textit{basis}, if $\varphi$ is bijective. In this case, $M$ is a
+\textit{free R-module}.
+\end{itemize}
+\end{definition}
+Before looking at free modules, let's first check out some examples on 
+non-free modules.
+\begin{definition}
+Let $G$ be a group, $G$ is \textit{torsion-free}, if every $g\in G$ \added{with $g\neq e$} has
+infinite order, i.e., for $k\in \Z\setminus \left\lbrace 0\right\rbrace$,
+$g^k\neq e$.
+\end{definition}
+\begin{example}
+\begin{enumerate}
+\item $\Z_n$ \added{($n\geq 2$)} is a $\Z$-module that has no basis, there are no non-empty
+independent sets. $\forall x\in \Z_n$, $n\cdot x=0\Rightarrow \left\lbrace x
+\right\rbrace$ is not independent. Note that $\left(\Z_n,+,\cdot\right)$ is a
+ring, and as a $\Z_n$-module, $\Z_n$ is free, since $\left\lbrace 1\right\rbrace
+$ is a basis. Observe that any free $\Z$-module is \textit{torsion-free}, i.e.,
+any element in module $M$ has infinite order: $\forall r\in \Z\setminus \left
+\lbrace 0\right\rbrace$ and $x\in M\setminus \left\lbrace 0\right\rbrace$,
+$r\cdot x\neq 0$. \added{Let $B$ be a basis of $M$.} For basis elements, this is trivially true, so
+suppose $x$ is not a basis element, we can write it as
+$\sum_{b\in B}a_b\cdot b$, so $r\cdot x=\sum_{b\in
+B}ra_b \cdot b$. \added{Since $x\neq 0$, some $a_b$ is non-zero, then
+$ra_b\neq 0$, since $r\neq 0$ and $\Z$ has no zero divisors, so $r\cdot x\neq 0$
+by the independence of $B$.}
+\item $\left(\Q,+\right)$ is a torsion-free abelian group. As a $\Z$-module, it
+has no basis: suppose $X\subseteq \Q$ is a basis for $\Q$ as a $\Z$-module,
+pick $x\in X,x\neq 0$, then $\frac{1}{2}x=\sum_{y\in X}c_y\cdot y$, with only
+finitely many non-zero $\Rightarrow 1\cdot x=\sum_{y\in X}\left(2c_y\right)
+\cdot y$, the coefficient of $x$ is odd, but coefficients on RHS are even, so
+$X$ cannot be a basis.
+
+\textbf{Fact:} If $X$ is a basis and $\sum_{x\in X}a_x\cdot x=\sum_{x\in X}
+b_x\cdot x$, then $a_x=b_x,\forall x\in X$. 
+\item If $X$ is infinite, then $\Z^X$ is not a free $\Z$-module.
+\end{enumerate}
+\end{example}
+\begin{definition}
+A \textit{division ring} is a unital ring $R$ in which every non-zero element
+has multiplicative inverse. A non-zero commutative division ring is called a
+\textit{field}.
+\end{definition}
+\begin{example}
+$\R,\Q,\mathbb{C},\Z_p$ where $p$ is a prime number, $\left\lbrace a+b
+\sqrt 2:a,b\in \Q\right\rbrace\subset \R$. Let's verify the last one for the 
+multiplicative inverse part: $\frac{1}{a+b\sqrt 2}=\frac{a-b\sqrt 2}{a^2-2b^2}
+=\frac{a}{a^2-2b^2}-\frac{b}{a^2-2b^2}\sqrt 2$\added{, notice $a^2-2b^2\neq 0$
+for $\left(a,b\right)\neq \left(0,0\right)$, since $\sqrt 2$ is irrational}.
+\end{example}
+In the next part, we will try to prove that every module over a division ring is
+free. \added{From now on, modules over a unital ring are unital, i.e.,
+$1\cdot x=x$. We need this: if $M\neq \left\lbrace 0\right\rbrace$ and
+$r\cdot x=0$ for all $r$ and $x$, then $\Span\left(X\right)=\left\lbrace
+0\right\rbrace$ for all $X\subseteq M$, so $M$ has no basis.}
+\begin{exercise}
+If every $R$-module is free, then $R$ is a division ring.
+\end{exercise}
+\begin{lemma}
+\label{maximalBasis}
+Let $R$ be a division ring, $M$ be an $R$-module, if $I\subseteq M$ is an 
+inclusion maximal independent set, i.e., if $I\subseteq J$ and $J$ is
+independent, then $I=J$. Then $I$ is a basis.
+\end{lemma}
+\begin{proof}
+We need to show $\Span\left(I\right)=M$. Take $x\in M\setminus I$, we want
+$x\in \Span\left(I\right)$. Notice by definition of $I$, $I\cup \left\lbrace x
+\right\rbrace$ is not independent, so for some $\left(c_y:y\in I\cup \left\lbrace
+x\right\rbrace\right)\in R^{I\cup \left\lbrace x\right\rbrace}$, only finitely
+many \added{(but at least one)} are non-zero, we have $\sum_{y\in I\cup \left\lbrace x\right\rbrace}
+c_y\cdot y=0\Rightarrow c_x\cdot x+\sum_{y\in I}c_y\cdot y=0$, since $I$
+is independent, $c_x\neq 0$, so $c_x\cdot x=\sum_{y\in I}-c_y\cdot y
+\Rightarrow x=\sum_{y\in I}-\left(c_x^{-1}c_y\right)\cdot y$.
+\end{proof}
+\begin{definition}
+Let $P$ be a set, $\preceq$ be a binary relation on $P$, we say that 
+$\preceq$ is a \textit{partially-ordered relation} if 
+\begin{itemize}
+\item $\preceq$ is reflexive
+\item $\preceq$ is antisymmetric, i.e., for $x,y\in P$, if $x\preceq y$ and
+$y\preceq x\Rightarrow x=y$
+\item $\preceq$ is transitive
+\end{itemize}
+We say $\left(P,\preceq\right)$ is a \textit{partially-ordered set}, or 
+\textit{poset} for short.
+\end{definition}
+\begin{definition}
+Let $\left(P,\preceq\right)$ be a poset, a subset $C\subseteq P$ is a 
+\textit{chain} if for every $x,y\in C$, $x\preceq y$ or $y\preceq x$. An
+\textit{upper bound} for $C$ is an element $x\in P$ such that $\forall y\in C$,
+$y\preceq x$.
+\end{definition}
+\begin{lemma}[Zorn]
+\label{zorn}
+If $\left(P,\preceq\right)$ is a poset such that every chain has an upper 
+bound, then $P$ has a maximal element.
+\end{lemma}
+\begin{proof}
+We refer readers to any online resource for the proof, since it is out of the
+scope of this course.
+\end{proof}
+\begin{proposition}
+Let $R$ be a ring, and $R$ be a module over itself by left multiplication\added{,
+i.e., $\alpha:R\rightarrow \End\left(R\right)$, $\alpha\left(r\right)\left(a\right)
+=ra$}. If $R$ is unital, then $\alpha$ is injective.
+\end{proposition}
+\begin{proof}
+Let $r,s\in R$ with $r\neq s$, then $\alpha\left(r\right)\left(1\right)=r\cdot 1
+=r,\alpha\left(s\right)\left(1\right)=s\cdot 1=s$, so $\alpha\left(r\right)\neq 
+\alpha\left(s\right)$.
+\end{proof}
+\begin{theorem}
+All modules over a division ring are free.
+\end{theorem}
+\begin{proof}
+Let $R$ be a division ring, $M$ be an $R$-module, let $P=\left\lbrace I
+\subseteq M:I\text{ is independent}\right\rbrace$, consider the poset
+$\left(P,\subseteq\right)$, if $\left(P,\subseteq\right)$ has a maximal 
+element, then by Lemma~\ref{maximalBasis}, $M$ has a basis. Let $C\subseteq P$
+be a chain, we want to show that $C$ has an upper bound, the claim is 
+$\bigcup C=\bigcup_{I\in C} I$ is the upper bound we want, we need to show
+that $\bigcup C$ is independent. Suppose not, then $\sum_{x\in \bigcup C}
+c_x\cdot x=0$ is a nontrivial linear combination, we write it as $c_1\cdot x_1+
+c_2\cdot x_2+\ldots+c_k\cdot x_k=0$, let $x_i\in I_i\in C$, reorder 
+them as $I_1\subseteq I_2\subseteq \ldots \subseteq I_k$, then $x_1,\ldots,
+x_k\in I_k$, but $I_k$ is independent, a contradiction.
+
+By Lemma~\ref{zorn}, $\left(P,\subseteq\right)$ has a maximal element.
+\end{proof}
+Next, we want to define $\rank\left(R^n\right)$ to be $n$, but what if 
+$R^n\cong R^m$ for $n\neq m$?
+\begin{definition}
+A unital ring $R$ has the \textit{Invariant Basis Number}, or \textit{IBN} for
+short, if for all $n,m\in \N^+,R^n\cong R^m\Rightarrow n=m$.
+\end{definition}
+\begin{theorem}
+\label{divisionIBN}
+Every \added{non-zero} division ring has IBN.
+\end{theorem}
+\begin{lemma}[Exchange property]
+Let $R$ be a division ring, let $M$ be an $R$-module, let $I\subseteq M$
+be independent, $B\subseteq M$ a basis. Then for all $x\in I\setminus B$,
+there exists $y\in B\setminus I$ such that $\left(I\setminus \left\lbrace x\right
+\rbrace\right)\cup \left\lbrace y\right\rbrace$ is independent.
+\end{lemma}
+\begin{proof}[Proof of Exchange property]
+Suppose no such $y$, this means for any $y\in B\setminus I$, $\left(I
+\setminus \left\lbrace x\right\rbrace\right)\cup \left\lbrace y\right\rbrace$ is
+not independent, i.e., $\sum_{a\in \left(I
+\setminus \left\lbrace x\right\rbrace\right)\cup \left\lbrace y\right\rbrace}
+c_a\cdot a=0$, for \added{some} coefficients $c_a$\added{, not all zero}. By an
+argument analogous to Lemma~\ref{maximalBasis}, we have $y\in \Span\left(I\setminus \left\lbrace x
+\right\rbrace\right)$, so 
+$B\setminus I\subseteq \Span\left(I
+\setminus \left\lbrace x\right\rbrace\right)$, also $B\cap I \subseteq I
+\setminus \left\lbrace x\right\rbrace\subseteq \Span\left(I\setminus \left
+\lbrace x\right\rbrace\right)$, so $B\subseteq \Span\left(I\setminus \left
+\lbrace x\right\rbrace\right)$, since $\Span\left(B\right)=M$, so $I\setminus 
+\left
+\lbrace x\right\rbrace$ spans $M$. However, $x\in \Span\left(I\setminus 
+\left\lbrace x\right\rbrace\right)$, contradicts $I$ is independent.
+\end{proof}
+\begin{proof}[Proof of Theorem]
+Suppose for a contradiction that $R^n\cong R^m$ but $n\neq m$, without
+loss of generality, assume $n<m$. Let $B_n$ be a basis for $R^n$, and 
+$B_m$ be a basis for $R^m$, so $|B_n|=n,|B_m|=m$. \added{An isomorphism
+$\varphi:R^m\rightarrow R^n$ carries $B_m$ to a basis $\varphi\left(B_m\right)$
+of $R^n$ with $m$ elements, so both bases now lie in the same module $R^n$. We
+then apply the exchange property with $I=\varphi\left(B_m\right)$ and $B=B_n$,
+to ``swap'' elements of $I\setminus B$ out and replace them with elements of
+$B\setminus I$. Each swap keeps $I$ independent with $m$ elements and puts one
+more element of $B$ into $I$, so after at most $m$ swaps, $I\subseteq B$. Then
+$m=|I|\leq |B|=n$, contradicting $n<m$.}
+\end{proof}
+\newpage
+
+\subsection{Commutative rings and IBN}
+In this section, we will prove an important theorem.
+\begin{theorem}
+\label{commIBN}
+Every \added{non-zero} commutative unital ring $R$ has IBN.
+\end{theorem}
+\begin{example}
+$\Z$ has the IBN. However, as a $\Z$-module, it has maximal independent
+set, say $\left\lbrace 2\right\rbrace$, but it is not a basis. So the idea is to
+choose a correct module. We provide two proofs. 
+\begin{proof}[Proof \#1]
+\label{proof1}
+\added{Suppose $\Z^n\cong \Z^m$ with $n<m$.}
+Notice $\Z\subseteq \Q$, and $\Q$ is a field. Let $B_n:= \left\lbrace x_1,
+\ldots,x_n\right\rbrace$ be a basis of $\Z^m$ of size $n$, so $\Span_{\Z}\left(
+B_n\right)=\Z^m$, and $\Span_{\Q}\left(B_n\right)=\Q^m$. Let's show this.
+Let $y=\left(\frac{p_1}{q_1},\ldots,\frac{p_m}{q_m}\right)\in \Q^m$, let
+$\tilde y=\left(q_1\ldots q_m\right)y\in \Z^m$, so $\tilde y=c_1x_1+\ldots+c_n
+x_n\Rightarrow y=\frac{c_1}{q_1\ldots q_m}x_1+\ldots+\frac{c_n}{q_1\ldots 
+q_m}x_n$. However, since $\Q$ is a division ring, by Theorem~\ref{divisionIBN},
+$\rank\left(\Q^m\right)=m$, contradicts $\Q^m$ can be spanned by $B_n$\added{: a
+maximal independent subset $J$ of $B_n$ is a basis of $\Q^m$, since every
+element of $B_n$ lies in $\Span\left(J\right)$ as in the proof of
+Lemma~\ref{maximalBasis}, so $\Q^m\cong \Q^{|J|}$ with $|J|\leq n<m$}.
+\end{proof}
+\begin{proof}[Proof \#2]
+\label{proof2}
+Let $p$ be a prime number, $\pi_p:\Z\rightarrow \Z_p:k\mapsto k \text{ mod
+$p$}$, again let $B_n=\left\lbrace x_1,\ldots,x_n\right\rbrace$ be a basis
+of $\Z^m$ with $n$ elements, define
+\[
+\pi_p^m:\Z^m\rightarrow \Z_p^m:
+\left(a_1,a_2,\ldots,a_m\right)\mapsto \left(\pi_p\left(a_1\right),\pi_p\left(a_2
+\right),\ldots,\pi_p\left(a_m\right)\right),
+\]
+so $\Span\left(\pi_p^m\left(B_n
+\right)\right)=\Z_p^m$ (here we overload $\pi_p^m$ to apply on each 
+element of $B_n$): take $y\in \Z_p^m$, let $\tilde y\in \Z^m$ be the
+element such that $\pi_p^m\left(\tilde y\right)=y$, write $\tilde y=c_1x_1+
+\ldots+c_nx_n$, so $y=\pi_p\left(c_1\right)\pi_p^m\left(x_1\right)+\ldots+
+\pi_p\left(c_n\right)\pi_p^m\left(x_n\right)$, however, $\Z_p$ is a field, so
+this contradicts $\Z_p$ has IBN\added{, as at the end of Proof \#1}.
+\end{proof}
+\end{example}
+We can extend from $\Z^n$ to show something about $\F_n$, the free
+group.
+\begin{corollary}
+Let $n,m\in \N$, then $\F_n\cong \F_m\Rightarrow n=m$.
+\end{corollary}
+\begin{proof}
+The \textit{abelianization} of $\F_n$ is $\Z^n$, then $\F_n\cong \F_m
+\Rightarrow \Z^n\cong \Z^m\Rightarrow n=m$.
+\end{proof}
+For the definition and properties of abelianization, we refer the reader to
+any online resource.
+
+Let $R$ be a non-zero, commutative, unital ring. For Proof \#1 in Example~\ref{proof1} to work, we
+need to embed $R$ into a field, but this might not work: for example, 
+$\Z_6$ cannot be embedded into a field, since $2\times 3=0\text{ mod $6$}
+$, suppose we can embed $\Z_6$ into some field $K$, then in $K$, 3 has
+inverse $3^{-1}$, so $2\times 3\times 3^{-1}=2\times \left(3\times 3^{-1}
+\right)=2=\left(2\times 3\right)\times 3^{-1}=0$, which is not possible. For this
+to work, one requires additional structure on $R$.
+\begin{definition}
+A commutative, non-zero, unital ring $R$ is called \textit{integral domain} if
+$\forall a,b\in R,a\cdot b=0\Rightarrow a=0\lor b=0$.
+\end{definition}
+\begin{theorem}
+A commutative, non-zero, unital ring $R$ can be embedded into a field if and
+only if $R$ is integral domain.
+\end{theorem}
+\begin{proof}
+$\left(\Rightarrow\right)$: We have already shown the contrapositive\added{: the
+argument for $\Z_6$ works whenever $ab=0$ with $a,b\neq 0$, since in a field,
+$a=abb^{-1}=0$}.
+
+$\left(\Leftarrow\right)$: Given an integral domain $R$, we shall construct
+a field $\Frac\left(R\right)$, called the \textit{field of fractions} of $R$.
+Every element of $\Frac\left(R\right)$ is a fraction of the form 
+$\frac{a}{b},a,b\in R,b\neq 0$.
+
+Idea: we want $\frac{a}{b}+\frac{c}{d}=\frac{ad+bc}{bd},\frac{a}{c}\cdot
+\frac{b}{d}=\frac{ab}{cd}$. Let's try to do so. Define $\tilde +,\tilde \cdot$ be
+binary operations on $R\times \left(R\setminus \left\lbrace 0\right\rbrace
+\right)$ via $\left(a,b\right)\tilde +\left(c,d\right)=\left(ad+bc,bd\right),
+\left(a,b\right)\tilde \cdot \left(c,d\right)=\left(ac,bd\right)$.
+\begin{itemize}
+\item $\tilde +,\tilde \cdot$ are commutative, by definition of $R$
+\item $\tilde +,\tilde \cdot$ are associative: 
+\begin{align*}
+\left[\left(a,b\right)\tilde +\left(c,d\right)\right]\tilde +\left(e,f\right) & = 
+\left(ad+bc,bd\right)\tilde +\left(e,f\right) \\
+& = \left(adf+bcf+bde,bdf\right) \\
+\left(a,b\right)\tilde +\left[\left(c,d\right)\tilde +\left(e,f\right)\right] & = 
+\left(a,b\right)\tilde +\left(cf+de,df\right) \\
+& = \left(adf+bcf+bde,bdf\right)
+\end{align*}
+One can follow the same strategy to show $\tilde \cdot$ is associative.
+\item identity for $\tilde +:\left(0,1\right)$, for $\tilde \cdot:\left(1,1\right)$
+\item distributivity, however, does not hold: 
+\begin{align*}
+\left(a,b\right)\tilde \cdot\left[\left(c,d\right)\tilde +\left(e,f\right)\right] & = 
+\left(a,b\right)\tilde \cdot \left(cf+de,df\right) \\
+& = \left(acf+ade,bdf\right) \\
+\left[\left(a,b\right)\tilde \cdot \left(c,d\right)\right]\tilde +\left[\left(a,b\right)
+\tilde \cdot\left(e,f\right)\right] & = \left(ac,bd\right)\tilde +\left(ae,bf\right) \\
+& = \left(acbf+aebd,b^2df\right)
+\end{align*}
+\end{itemize}
+The problem is different pairs may represent the same fraction, i.e., 
+$\frac{a}{b}=\frac{c}{d}\Leftrightarrow ad=bc$. Define a binary relation
+$\sim$ on $R\times \left(R\setminus \left\lbrace 0\right\rbrace\right)$ via
+$\left(a,b\right)\sim\left(c,d\right)\Leftrightarrow ad=bc$.
+\begin{proposition}
+$\sim$ is an equivalence relation.
+\end{proposition}
+\begin{proof}
+Reflexive and symmetric are obvious, let's focus on transitivity. Suppose
+$\left(a,b\right)\sim\left(c,d\right)$ and $\left(c,d\right)\sim\left(e,f\right)$, then
+$ad=bc, cf=de$, we want to show: $af=be$.
+\begin{align*}
+ad & = bc \\
+adef & = bcef \\
+afde & = becf \\
+afde & = bede \\
+afde-bede & = 0 \\
+\left(af-be\right)de & = 0
+\end{align*}
+Since $R$ is an integral domain, either $af-be$ is 0 or $de$ is 0. In the 
+former case, we are done, so let's check for the latter case. If $de$ is 0,
+then $e$ must be 0, since $cf=de$, $c$ must also be 0, and again, since
+$ad=bc$, $a$ must be 0, so $af=0=be$, as desired.
+\end{proof}
+Let's now formally define $\Frac\left(R\right):=R\times \left(R\setminus
+\left\lbrace 0\right\rbrace\right)/\sim$, notation: we write $\frac{a}{b}$ for
+the $\sim$ class of the pair $\left(a,b\right)$.
+
+Define $\frac{a}{b}+\frac{c}{d}=\frac{ad+bc}{bd},\frac{a}{b}\cdot \frac{c}{d}
+=\frac{ac}{bd}$, one can verify this is well-defined. Now $+,\cdot$ on 
+$\Frac\left(R\right)$ are associative, commutative, distributive, and
+have identities:
+\begin{itemize}
+\item Additive inverse: $-\frac{a}{b}=\frac{-a}{b}:\frac{a}{b}+\frac{-a}{b}=
+\frac{0}{1},\frac{ab+b\left(-a\right)}{b^2}=\frac{0}{b^2}$, but $0\cdot 1=0
+\cdot b^2$, so $\frac{0}{b^2}=\frac{0}{1}$.
+\item Multiplicative inverse: $\left(\frac{a}{b}\right)^{-1}=\frac{b}{a}$ \added{for
+$\frac{a}{b}\neq \frac{0}{1}$, i.e., $a\neq 0$}, the
+multiplicative identity is $\frac{1}{1}$, $\frac{1}{1}\neq \frac{0}{1}$ since
+$0\neq 1$ in $R$.
+\end{itemize}
+So $\Frac\left(R\right)$ is a field. Define $\iota:R\rightarrow \Frac
+\left(R\right):a\mapsto \frac{a}{1}$, this is an injective unital ring 
+homomorphism.
+\end{proof}
+\begin{remark}
+$\Frac\left(R\right)$ is the smallest field containing $R$, we always
+have the following diagram: \\
+\begin{tikzcd}[sep = huge]
+R \arrow[r, "\iota"] \arrow[dr, "f"] & \Frac\left(R\right) \arrow[d, dashed,
+"\exists !\text{ embedding}"] \\
+& K
+\end{tikzcd} \\
+where $f$ is a unital embedding, $K$ is a field. The embedding from
+$\Frac\left(R\right)$ to $K$ is given by $\frac{a}{b}\mapsto 
+f\left(a\right)f\left(b\right)^{-1}$.
+\end{remark}
+\begin{corollary}
+Integral domains have IBN.
+\end{corollary}
+\begin{proof}
+Repeat Proof \#1 for $\Z$, with the embedding $\Z\hookrightarrow \Q$ replaced
+by the embedding of the integral domain into its field of fractions.
+\end{proof}
+To achieve our goal, i.e., prove commutative rings have IBN, we need to adapt
+the idea in $\Z\twoheadrightarrow \Z_p$, i.e., find a surjective homomorphism
+$R\twoheadrightarrow F$, where $F$ is a field.
+
+Let $R$ be a ring, $M,N$ be $R$-modules, $\varphi:M\rightarrow N$ be an
+$R$-module homomorphism, we have the following diagram: \\
+\begin{tikzcd}
+M\arrow[r, twoheadrightarrow] & M/\ker\left(\varphi\right) \arrow[r, "\cong"] 
+& \im\left(\varphi\right) \arrow[r, hook] & N
+\end{tikzcd} \\
+This is called the \textit{isomorphism theorem for R-modules}. In fact,
+$\im\left(\varphi\right),\ker\left(\varphi\right)$ and $M/\ker\left(\varphi\right)
+$ are all $R$-modules.
+\begin{itemize}
+\item $\im\left(\varphi\right)$ is a submodule of $N$: if $x\in \im\left(\varphi
+\right), r\in R$, then there exists some $y\in M$ with $x=\varphi\left(y\right)$,
+so $r\cdot x=\varphi\left(r\cdot y\right)\in \im\left(\varphi\right)$.
+\item $\ker\left(\varphi\right)$ is a submodule of $M$: if $x\in \ker\left(
+\varphi\right), r\in R$, then $\varphi\left(x\right)=0,\varphi\left(r\cdot x\right)=
+r\cdot \varphi\left(x\right)=r\cdot 0=0$, so $r\cdot x\in \ker\left(\varphi\right)
+$.
+\end{itemize}
+Generally speaking, if $M'\subseteq M$ is a submodule, then $M/M'$ 
+becomes an $R$-module under $r\cdot \left(x+M'\right):=\left(r\cdot x\right)
++M'$. This is well-defined: if $x+M'=y+M'\Rightarrow x-y\in M'\Rightarrow
+r\cdot \left(x-y\right)\in M'\Rightarrow r\cdot \left(x-y\right)+M'=M'
+\Rightarrow \left(r\cdot x\right)+M'=\left(r\cdot y\right)+M'$.
+
+\begin{exercise}
+Check this makes $M/M'$ an $R$-module.
+\end{exercise}
+\begin{remark}
+If $R$ is a unital ring, $M,N$ be \textit{unital} $R$-modules, i.e., $1\cdot x
+=x$, $\varphi:M\rightarrow N$ be a module homomorphism, then 
+$M\twoheadrightarrow M/\ker\left(\varphi\right)\cong \im\left(\varphi\right)
+\hookrightarrow N$, all intermediate modules are also unital.
+\end{remark}
+\begin{definition}
+Let $R$ be a ring, $R$ is an $R$-module under left multiplication, 
+submodules of $R$, viewed as an $R$-module, are called \textit{(left) ideals}.
+In other words, $I\subseteq R$ is a (left) ideal if
+\begin{enumerate}
+\item $I$ is a subgroup of $\left(R,+\right)$
+\item for all $x\in I, r\in R$, we have $r\cdot x\in I$
+\end{enumerate}
+Note that an ideal is a subring.
+\end{definition}
+\begin{example}
+\begin{itemize}
+\item For every ring $R$: $R,\left\lbrace 0\right\rbrace$.
+\item $\Z$: $\left\lbrace 0\right\rbrace, \Z,n\Z$, i.e., every subgroup of 
+$\Z$ is an ideal, but not necessarily unital, for example, $2\Z$ is not unital.
+\end{itemize}
+\end{example}
+\begin{proposition}
+\label{fieldIdeal}
+Let $K$ be a field, the only ideals in $K$ are $\left\lbrace 0\right\rbrace,K$.
+\end{proposition}
+\begin{proof}
+Suppose $I\subseteq K$ is an ideal, $\left\lbrace 0\right\rbrace \subset I
+\subset K$, take any $x\in I\setminus \left\lbrace 0\right\rbrace$, then for
+all $y\in K$, $y=\left(yx^{-1}\right)x\in I$, so $I=K$.
+\end{proof}
+\begin{proposition}
+Let $R$ be a non-zero commutative, unital ring. $R$ is a field if and only if
+the only ideals are $R$ and $\left\lbrace 0\right\rbrace$.
+\end{proposition}
+\begin{proof}
+$\left(\Rightarrow\right)$: Proposition~\ref{fieldIdeal}.
+
+$\left(\Leftarrow\right)$: Suppose $R$ is not a field, take $x\neq 0$ with
+no multiplicative inverse, consider $I:=\left\lbrace rx:r\in R\right\rbrace$, 
+$I\neq R$, since $1\not \in I$, and it is also non-zero, since $x\in I$. Let's
+check $I$ is an ideal:
+\begin{enumerate}
+\item $0\in I$, $rx+sx=\left(r+s\right)x\in I,-\left(rx\right)=\left(-r\right)x
+\in I$.
+\item $s\cdot rx=\left(sr\right)x\in I$.
+\end{enumerate}
+\end{proof}
+\begin{proposition}
+Let $I$ be an ideal in a unital ring $R$, then $I\neq R$ if and only if 
+$1\not \in I$, i.e., $I$ is a proper ideal.
+\end{proposition}
+\begin{proof}
+$\left(\Rightarrow\right):$ \added{Let's do the contrapositive:} if $1\in I$, then for any $r\in R, r\cdot 1=r\in I$\added{,
+so $I=R$}.
+
+$\left(\Leftarrow\right):$ Clear\added{, since $1\in R$}.
+\end{proof}
+Let $R,Q$ be rings, $\varphi:R\rightarrow Q$ be a ring homomorphism, 
+consider the diagram: \\
+\begin{tikzcd}
+R \arrow[r, twoheadrightarrow] & R/\ker\left(\varphi\right) \arrow[r, "\cong"]
+& \im\left(\varphi\right) \arrow[r, hook] & Q
+\end{tikzcd} \\
+where $\ker\left(\varphi\right)$ is an ideal of $R$: it's a subgroup, and for
+$x\in \ker\left(\varphi\right),\varphi\left(x\right)=0\Rightarrow \varphi\left(
+rx\right)=\varphi\left(r\right)\varphi\left(x\right)=\varphi\left(r\right)\cdot 0=0$,
+so $rx\in \ker\left(\varphi\right)$.
+$\im\left(\varphi\right)$ is a subring of $Q$: for $x,y\in \im\left(\varphi\right),
+\varphi\left(a\right)=x,\varphi\left(b\right)=y\Rightarrow \varphi\left(ab\right)=
+xy$, so $xy\in \im\left(\varphi\right)$.
+
+Remember the group situation: $\varphi:G\rightarrow H$, then \\
+\begin{tikzcd}
+G \arrow[r, twoheadrightarrow] & G/\ker\left(\varphi\right) \arrow[r, "\cong"]
+& \im\left(\varphi\right) \arrow[r, hook] & H
+\end{tikzcd}
+where $\ker\left(\varphi\right)$ is normal, so $G/\ker\left(\varphi\right)$ is a
+group, and $\im\left(\varphi\right)$ is a subgroup of $H$. In our ring analogy,
+$\ker\left(\varphi\right)$ is not only a left ideal, but also a right ideal: for $x
+\in \ker\left(\varphi\right),r\in R$, $xr\in \ker\left(\varphi\right)$. In fact, $\ker\left(\varphi\right)$ is a \textit{two-sided} 
+ideal, both left and right ideal.
+
+Let $R$ be a ring, $I\subseteq R$ be a two-sided ideal, then $R/I$ becomes
+a ring under multiplication: $\left(x+I\right)\left(y+I\right):=\left(xy\right)+I$,
+let's check it's well-defined: suppose $x+I=x'+I,y+I=y'+I$, want to show that
+$\left(xy\right)+I=\left(x'y'\right)+I$. Notice $x-x',y-y'\in I$, so $\left(x-x'
+\right)y=xy-x'y\in I,x'\left(y-y'\right)=x'y-x'y'\in I\Rightarrow xy-x'y+x'y-x'y'=
+xy-x'y'\in I\Rightarrow \left(xy\right)+I=\left(x'y'\right)+I$.
+\begin{exercise}
+Check $R/I$ is a ring.
+\end{exercise}
+\begin{theorem}
+\label{surjEmbed}
+Let $R$ be a non-zero, commutative, unital ring, then there exists a surjective
+homomorphism $R\twoheadrightarrow K$, where $K$ is a field.
+\end{theorem}
+For what ideals $I\subseteq R$ is $R/I$ a field? 
+\begin{example}
+$R=\Z$, then $\Z/I$ is a field for $I=p\Z$, where $p$ is a prime number.
+$R/I\neq \left\lbrace 0\right\rbrace \Leftrightarrow I\neq R$, so $I$ is a proper
+ideal. 
+\end{example}
+\begin{lemma}
+\label{quotientIdeal}
+Let $R$ be a commutative, unital ring, $I\subseteq R$ be an ideal, then 
+there is a one-to-one correspondence between $\left\lbrace J\subseteq 
+R/I, \text{an ideal}\right\rbrace$ and $\left\lbrace I'\subseteq R, \text{an 
+ideal}, I\subseteq I'\right\rbrace$, the bijective mapping is given by
+$J\mapsto \left\lbrace x\in R:x+I\in J\right\rbrace=\bigcup J$, and the
+inverse is $I'\mapsto \left\lbrace x+I:x\in I'\right\rbrace$.
+\end{lemma}
+\begin{proof}
+We'll verify the direction $I'\mapsto \left\lbrace x+I:x\in I'\right\rbrace$, let
+$I\subseteq I'\subseteq R$, and $J:=\left\lbrace x+I:x\in I'\right\rbrace$, we
+need to check that $J$ is an ideal of $R/I$. This is the case, since $J$ is the
+image of $I'$ under quotient map $R\rightarrow R/I$, so $J$ is a subgroup
+of $R/I$. To see it's an ideal, take $x+I\in J,x\in I'$, and $y+I\in R/I$, then
+$\left(y+I\right)\left(x+I\right)=\left(yx\right)+I\in J$, since $yx\in I'$.
+
+Now let's consider the inverse, let $I''=\left\lbrace y\in R:y+I\in J\right\rbrace
+$, the goal is to show $I'=I''$. Since $x\in I'\Rightarrow x+I\in J$, so $x\in
+I''\Rightarrow I'\subseteq I''$.
+
+For the other inclusion, suppose $y+I\in J$, then there exists $x\in I'$ such
+that $x+I=y+I\Rightarrow x-y\in I\subseteq I'$, so $y\in I'\Rightarrow I''
+\subseteq I'$. Thus, this is a valid bijection.
+
+The other direction is left as an exercise to the reader.
+\end{proof}
+Let $I\subseteq R$ be a proper ideal, consider the following chain of 
+logical equivalence:
+\begin{align*}
+R/I \text{ is a field} & \Leftrightarrow \text{the only ideals in $R/I$ are 
+$\left\lbrace 0\right\rbrace,R/I$} \\
+&\Leftrightarrow \text{the only ideals in $R$ containing $I$ are $I$ and $R$}\\
+&\Leftrightarrow \text{the only proper ideal containing $I$ is $I$} \\
+&\Leftrightarrow \text{$I$ is inclusion maximal among all proper ideals}
+\end{align*}
+\begin{theorem}[Krull]
+\label{krull}
+Let $R$ be a commutative, unital, non-zero ring, then $R$ has a maximal 
+proper ideal.
+\end{theorem}
+\begin{proof}
+We will use Lemma~\ref{zorn}. Let $P:=\left\lbrace I\subset R:\text{$I$ is a proper 
+ideal}\right\rbrace$, consider the poset $\left(P,\subseteq\right)$, we want
+to show every chain has an upper bound in this poset. Take $C\subseteq P$
+be a chain, if $C=\emptyset$, then $\left\lbrace 0\right\rbrace$ is an upper
+bound, otherwise, $C\neq \emptyset$, then $\bigcup C$ is an upper bound
+for $C$. Let's check $\bigcup C$ is an ideal, take $x\in \bigcup C,r\in R$,
+suppose $x\in I_i$, then $r\cdot x\in I_i\subseteq \bigcup C$. Take $x,y
+\in \bigcup C$, $x\in I_1\subseteq \bigcup C,y\in I_2$, so $I_2\subseteq 
+I_1$ or $I_1\subseteq I_2$, this means $x+y$ belongs to the larger ideal,
+which is a subset of $\bigcup C$. So $\bigcup C$ is an ideal.
+
+Is $\bigcup C$ proper? Notice $1\not \in \bigcup C$, this is true because 
+for any $I\in C,1\not \in I$.
+
+So every chain in $\left(P,\subseteq\right)$ has an upper bound, by Zorn,
+it has a maximal element.
+\end{proof}
+\begin{corollary}
+If $I$ is a proper ideal, then there is a maximal ideal $I'$ containing $I$,
+i.e., $I\subseteq I'$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{krull} to $R/I$\added{, which is non-zero since $I$ is
+proper}, obtaining a maximal proper ideal in $R/I$, call it
+$J$. Using the bijective mapping from \added{the ideals of} $R/I$ to \added{the
+ideals of $R$ containing} $I$ in Lemma~\ref{quotientIdeal},
+map $J$ to $\bigcup J$, clearly, $I\subseteq \bigcup J$, so it suffices to
+show $\bigcup J$ is a maximal proper ideal in $R$. Suppose it is not
+maximal, \added{i.e., $\bigcup J\subsetneq I''\subsetneq R$ for some ideal
+$I''$. The mapping in Lemma~\ref{quotientIdeal} and its inverse preserve
+inclusions, so the ideal $\left\lbrace x+I:x\in I''\right\rbrace$ of $R/I$ lies
+strictly between $J$ and $R/I$, which contradicts $J$ is maximal.}
+$\bigcup J$ is proper since $J$ is proper.
+\end{proof}
+Let's now prove Theorem~\ref{surjEmbed}.
+\begin{proof}
+Use Theorem~\ref{krull} to get a maximal proper ideal $I\subset R$, consider
+$R/I$, it is a field by our above reasoning. The surjective homomorphism:
+$R\twoheadrightarrow R/I$ is then given by the quotient map.
+\end{proof}
+Now we have enough tools to prove Theorem~\ref{commIBN}.
+\begin{proof}
+Suppose for a contradiction that $R^m\cong R^n$ but $n<m$, take a basis
+$x_1,\ldots,x_n\in R^m$, fix a surjective homomorphism $\pi:R
+\twoheadrightarrow K$ with $K$ a field, set $\pi^m:R^m\rightarrow K^m:
+\left(a_1,a_2,\ldots,a_m\right)\mapsto \left(\pi\left(a_1\right),\pi\left(a_2\right),
+\ldots,\pi\left(a_m\right)\right)$, then the set $\left\lbrace \pi^m\left(x_1\right),
+\ldots,\pi^m\left(x_n\right)\right\rbrace$ spans $K^m$, but $n<m$, $K$ is a
+field, so it's impossible\added{, as at the end of Proof \#1 in
+Example~\ref{proof1}}.
+
+For the spanning part, take any $y\in K^m$, $\pi$ is surjective, so $y=
+\pi^m\left(z\right)$ for some $z\in R^m$, where $z=a_1x_1+\ldots+a_nx_n$,
+for some $a_1,\ldots,a_n\in R$, therefore $y=\pi\left(a_1\right)\pi^m\left(x_1
+\right)+\ldots+\pi\left(a_n\right)\pi^m\left(x_n\right)$, so the set is spanning.
+\end{proof}
+\newpage
+
+\subsection{Polynomials}
+We have studied free groups and free modules, so it's time to consider what
+are free (unital, commutative) rings? The diagram always looks similar: \\
+\begin{tikzcd}[sep = huge]
+X \arrow[r, hook, "\iota"] \arrow[dr, "f"] & R\left(X\right) \arrow[d, dashed,
+"\exists !\varphi"] \\
+& Q
+\end{tikzcd} \\
+where $R\left(X\right)$ is a commutative unital ring, $\varphi$ is a unital
+ring homomorphism, and $Q$ is also a commutative unital ring.
+
+Let's first consider $X=\emptyset$, then $R\left(\emptyset\right)\cong \Z$,
+since the only restriction has become $\varphi$ to be a unique unital ring
+homomorphism, and we achieve so by $0\mapsto 0_Q,1\mapsto 1_Q$. 
+What if $X=\left\lbrace x\right\rbrace$? We will show $R\left(\left\lbrace x
+\right\rbrace\right)\cong \Z\left[x\right]$, the \textit{polynomial ring in one
+variable over $\Z$}.
+\begin{definition}
+A \textit{polynomial} over $\Z$ in one variable $x$ is a sequence $p=\left(a_0,
+a_1,\ldots\right)\in \Z^\N$, such that only finitely many $a_i$'s are nonzero,
+usually, we write $a_0+a_1x+a_2x^2+\ldots=\sum_{i=0}^\infty a_ix^i=
+\left(a_0,a_1,\ldots\right)$. 
+\end{definition}
+The set of all such polynomials is denoted by
+$\Z\left[x\right]$. $\Z\left[x\right]$ is an abelian group under $+$, defined by
+$\left(a_0,a_1,\ldots\right)+\left(b_0,b_1,\ldots\right)=\left(a_0+b_0,a_1+b_1,
+\ldots\right)$. As an abelian group, $\Z\left[x\right]\cong \bigoplus_\N \Z$,
+we turn $\Z\left[x\right]$ into a commutative, unital ring by defining a 
+product. For notation, let $[x^n]\left(a_0,a_1,\ldots\right):=a_n$, for example,
+$\left[x^2\right]\left(1+3x-x^2+7x^8\right)=-1$. The product is defined as 
+follows: for $p,q\in \Z\left[x\right]$, $\left[x^n\right]\left(pq\right):=\sum_{i+j
+=n, i,j \in \N} \left[x^i\right]\left(p\right)\cdot
+\left[x^j\right]\left(q\right)$, or we can write it as 
+$\left(\sum_i a_ix^i\right)\left(\sum_j b_jx^j\right)=\sum_n c_nx^n$, where
+$c_n=\sum_{i+j=n}a_ib_j$.
+
+Multiplicative identity: $\left(1,0,0,0,\ldots\right)$, and $x\mapsto \left(0,1,0,
+0,\ldots\right)$. Observe that $\left(0,1,0,0,\ldots\right)^n=\left(0,0,0,\ldots,
+0,\underbrace{1}_n,0,\ldots\right)$.
+\begin{exercise}
+Check $\Z\left[x\right]$ is indeed a commutative ring.
+\end{exercise}
+We can now complete the diagram: \\
+\begin{tikzcd}[sep = huge]
+\left\lbrace x\right\rbrace \arrow[r, "x \mapsto x"] 
+\arrow[dr, "x \mapsto a"] & \Z\left[x\right] \arrow[d, dashed, "\exists !\varphi"] 
+\\
+& Q
+\end{tikzcd} \\
+For $p=\left(c_0,c_1,c_2,\ldots\right)\in \Z\left[x\right]$, define 
+$\varphi\left(p\right)=c_0+c_1a+c_2a^2+\ldots$, with only finitely many 
+$c_i$'s are nonzero. By our definition, $\varphi\left(p\right)$ is essentially
+$p\left(a\right)$, polynomial $p$ evaluates at point $a$.
+
+$\Z\left[x\right]$ is a free abelian group, generated by $\left(1,0,0,\ldots\right),
+\left(0,1,0,\ldots\right),\left(0,0,1,0,\ldots\right),\ldots$.
+
+What if $X=\left\lbrace x,y\right\rbrace$? We can extend to $\Z\left[x,y\right]
+$, \textit{integer polynomials over 2 variables}.
+\begin{definition}
+A \textit{polynomial over $\Z$ in two variables $x,y$} is denoted by
+$\Z\left[x,y\right]$, defined as the set $\left\lbrace \text{functions $c:\N
+\times \N\rightarrow \Z$, such that $\left\lbrace \left(i,j\right)\in \N^2: 
+c\left(i,j\right)\neq 0\right\rbrace$ is finite}\right\rbrace$.
+\end{definition}
+Addition is defined pointwise, so $\Z\left[x,y\right]\cong \bigoplus_{\N\times
+\N} \Z$, and multiplication is defined as follows: for $p,q\in \Z\left[x,y\right]$,
+$\left[x^ny^m\right]\left(pq\right):=\sum_{a,b,c,d\in \N,\left(a,b\right)+
+\left(c,d\right)=\left(n,m\right)} \left[x^ay^b\right]\left(p\right)\cdot
+\left[x^cy^d\right]\left(q\right)$.
+
+Define the \textit{evaluation of $p$ on point $\left(a,b\right)$}, for
+$p\in \Z\left[x,y\right]$ and $a,b\in Q$, by
+\[
+p\left(a,b\right):=\sum_{\left(n,m\right)\in \N^2}\left(\left[x^ny^m
+\right]\left(p\right)\right)a^nb^m.
+\]
+\begin{exercise}
+Check the map $\Z\left[x,y\right]\rightarrow Q:p\mapsto p\left(a,b\right)$ is
+a unital ring homomorphism.
+\end{exercise}
+If $X$ is infinite, say $X=\left\lbrace x_0,x_1,x_2,\ldots\right\rbrace$, then we
+can characterize the monomials as $x_0^{t_0}x_1^{t_1}x_2^{t_2}\ldots$, where
+$t_0,t_1,t_2,\ldots\in \N$, finitely many of them are nonzero.
+\begin{definition}
+Let $R$ be a commutative, unital ring, and $X$ be a set, a \textit{polynomial 
+over R in variable X}, denoted by $R\left[X\right]$, is a polynomial with 
+coefficients in $R$, with variable set $X$, and finitely many coefficients are
+nonzero.
+\end{definition}
+\begin{definition}
+Let $M$ be an $R$-module, where $R$ is a commutative, unital ring. An
+\textit{$R$-endo\-mor\-phism} of $M$ is a homomorphism $f:M\rightarrow M$ of
+$R$-modules, i.e.
+\begin{itemize}
+\item $f$ is a homomorphism of groups $\left(M,+\right)\rightarrow \left(M,
++\right)$.
+\item for all $r\in R,x\in M$, $f\left(r\cdot x\right)=r\cdot f\left(x\right)$.
+\end{itemize}
+\end{definition}
+One can interpret an $R$-endomorphism as a standard endomorphism, with the
+additional constraint that $f$ is linear in $r\cdot x$.
+
+Let $\End_R\left(M\right):=\left\lbrace \text{all $R$-endomorphisms of $M$}
+\right\rbrace \subseteq \End\left(M,+\right)$.
+\begin{itemize}
+\item It is a ring: closed under addition, additive inverses, contains 0, and
+closed under composition.
+\item It is an $R$-module: define for $r\in R$ and $f\in \End_R\left(M\right)$,
+$r\cdot f:M\rightarrow M$ via $\left(r\cdot f\right)\left(x\right)=r\cdot \left(f
+\left(x\right)\right)$. 
+\begin{itemize}
+\item 
+\begin{align*}
+\left(r\cdot f\right)\left(x+y\right) & =r\cdot \left(f\left(x+y\right)\right) \\
+& = r\cdot \left(f\left(x\right)+f\left(y\right)\right) \\
+& = r\cdot f\left(x\right)+r\cdot f\left(y\right) \\
+& = \left(r\cdot f\right)\left(x\right)+\left(r\cdot f\right)\left(y\right)
+\end{align*}
+\item 
+\begin{align*}
+\left(r\cdot f\right)\left(s\cdot x\right) & = r\cdot \left(f\left(s\cdot x\right)
+\right) \\
+& = r\cdot \left(s\cdot f\left(x\right)\right) \\
+& = r\cdot s\cdot f\left(x\right) \\
+& = s\cdot r\cdot f\left(x\right) \\
+& = s\cdot \left(r\cdot f\right)\left(x\right)
+\end{align*}
+\end{itemize}
+\begin{exercise}
+Finish the check that $\End_R\left(M\right)$ is an $R$-module.
+\end{exercise}
+\end{itemize}
+\begin{definition}
+A \textit{concrete R-algebra} is a subset $A\subseteq \End_R\left(M\right)$
+that is both a subring and submodule of $\End_R\left(M\right)$.
+
+An \textit{(abstract) R-algebra} is a set $A$ together with a ring structure
+$\left(A,+,\cdot\right)$ and a (unital) $R$-module structure such that for all
+$r,s\in R,x,y\in A, \left(r\cdot x\right)\cdot \left(s\cdot y\right)=\left(rs\right)
+\cdot \left(xy\right)$.
+\end{definition}
+So $\End_\R\left(\R^2\right)\cong \text{$2\times 2$ real matrices}$, since any
+$f\in \End_\R\left(\R^2\right)$ must preserve linear scaling, we won't have
+something like $f\left(1\right)=\pi,f\left(\sqrt 2\right)=e$. 
+\begin{proposition}
+$\End_{\Z}\left(\R^2\right)=\End_{\Q}\left(\R^2\right)$.
+\end{proposition}
+\begin{proof}
+$\left(\supseteq\right):$ Clear, if $f$ is linear on all rationals, then it must be
+linear on all integers.
+
+$\left(\subseteq\right):$ Take $f\in \End_{\Z}\left(\R^2\right)$, we want to show:
+$f\in \End_{\Q}\left(\R^2\right)$, i.e., for all $q\in \Q,x\in \R^2,f\left(qx\right)=
+qf\left(x\right)$. Write $q=\frac{s}{t}$ for $s,t\in \Z,t\neq 0$, so the question
+is whether $\frac{s}{t}f\left(x\right)=f\left(\frac{s}{t}x\right)$. Notice that 
+$f\left(sx\right)=f\left(\frac{s}{t}tx\right)=sf\left(x\right)$, and $f\left(\frac{s}
+{t}tx\right)=tf\left(\frac{s}{t}x\right)$, so $sf\left(x\right)=tf\left(\frac{s}{t}x
+\right)\Rightarrow \frac{s}{t}f\left(x\right)=f\left(\frac{s}{t}x\right)$.
+\end{proof}
+\begin{exercise}
+Show that $\R$ as a $\Q$-vector space is infinitely dimensional, in fact, each of the
+following infinite subsets of $\R$ is $\Q$-linearly independent:
+\begin{itemize}
+\item (Tricky): $1,\sqrt 2,\sqrt 3,\sqrt 5,\sqrt 7,\ldots$
+\item (Easy): $\ln 2,\ln 3,\ln 5,\ln 7,\ldots$
+\item (Medium): Give an example of an uncountable such set.
+\end{itemize}
+Notice that $\End_\R\left(\R\right)\cong \R$, but $\End_\Q\left(\R\right)$ is
+much bigger.
+\end{exercise}
+Analogous to $\Z\left[X\right]$ as the free ring over set $X$, $R\left[X\right]$
+is a \textit{free} commutative, unital $R$-algebra: \\
+\begin{tikzcd}[sep = huge]
+X \arrow[r, hook, "\iota"] \arrow[dr, "f"] & R\left[X\right] \arrow[d, dashed,
+"\exists !\varphi"] \\
+& A
+\end{tikzcd} \\
+Here $A$ is a \added{commutative, unital} $R$-algebra, and $\varphi$ is a unital $R$-algebra 
+homomorphism.
+
+From now on, we focus on the ring $R\left[x\right]$.
+\begin{definition}
+Let $R$ be a ring, $r\in R$ is called \textit{unit} if it has multiplicative inverse.
+\end{definition}
+\added{If $R$ is an integral domain, then} in $R\left[x\right]$, units are \added{exactly the}
+nonzero constants whose coefficients are units\added{, since
+$\deg\left(fg\right)=\deg\left(f\right)+\deg\left(g\right)$ for nonzero $f,g$.
+This fails in general: in $\Z_4\left[x\right]$, $\left(1+2x\right)\left(1+2x\right)=1$}.
+
+Recall the fundamental theorem of arithmetic: every natural number
+\added{$n\geq 1$} admits a unique prime factorization. In the proof, we first use a strong induction to
+show every natural number \textit{has} a prime factorization, then we use a
+contradicting argument to show it's unique. We remind reader the proof:
+\begin{theorem}[Fundamental Theorem of Arithmetic]
+Every natural number \added{$n\geq 1$} has a unique prime factorization\added{,
+up to the order of the factors}.
+\end{theorem}
+\begin{proof}
+\textbf{Existence:} Induction on $n$. For $n=1$, it's clear. Otherwise, either
+$n$ is a prime number, then we are done, or $n$ is a composite, let $p$ be
+one of its prime divisors, then by induction hypothesis, $n/p$ has a prime
+factorization, plus $p$, we get a prime factorization for $n$.
+
+\textbf{Uniqueness:} Suppose otherwise, \added{and let $n$ be the smallest
+natural number with} two \added{different} prime factorizations:
+$n=p_1\ldots p_s=q_1\ldots q_t$. \added{Then $n>1$, so $s\geq 1$, and}
+$p_1\mid n\Rightarrow p_1\mid q_1\ldots q_t$. Recall
+\textit{Euclid's Lemma}: if $p$ is a prime, $p\mid ab\Rightarrow p\mid a$ or
+$p\mid b$, so $p_1\mid q_1$ or $p_1\mid q_2\ldots q_t$, we iteratively apply this
+argument to the product part, finally we will have $p_1\mid q_j$\added{ for some
+$1\leq j\leq t$, so $p_1=q_j$, since $q_j$ is prime. Cancelling $p_1=q_j$ from
+both factorizations gives two different prime factorizations of $n/p_1<n$,
+contradicting the minimality of $n$}.
+\end{proof}
+To this end, we will adapt the same argument to show that any \added{nonzero} polynomial
+in \added{$F\left[x\right]$, where $F$ is a field,} admits a unique ``prime''
+factorization.
+\begin{definition}
+Let $R$ be a ring, a nonunit $a\in R$ is \textit{irreducible} if it cannot be
+written as $a=bc$, for nonunits $b,c$.
+\end{definition}
+\begin{definition}
+A \added{nonzero} nonunit $a\in R$ is \textit{prime} if $\forall b,c\in R,a\mid bc\Rightarrow
+a\mid b$ or $a\mid c$. 
+\end{definition}
+\begin{definition}
+Let $a,b\in R$, the \textit{greatest common divisors of a,b}, denoted by
+$\gcd\left(a,b\right)$, is the set $\left\lbrace g:g\mid a\wedge g\mid b, \forall h,
+h\mid a\wedge h\mid b\Rightarrow h\mid g\right\rbrace$.
+\end{definition}
+\begin{proposition}
+\added{Let $R$ be an integral domain.} Any two gcd's are related by units.
+\end{proposition}
+\begin{proof}
+Suppose $g_1,g_2\in \gcd\left(a,b\right)$, then $g_1\mid g_2,g_2\mid g_1$, so
+there exists $k,\ell$, $g_1=kg_2,g_2=\ell g_1\Rightarrow g_2=k\ell g_2$. \added{If $g_2=0$, then
+$g_1=kg_2=0=g_2$. Otherwise, we can cancel $g_2\neq 0$, since $R$ is an
+integral domain, which gives} $k\ell =1\Rightarrow k,\ell$ are units.
+\end{proof}
+In our familiar $\Z$, we have $\gcd\left(a,b\right)\neq \emptyset, \gcd\left(a,b
+\right)=\gcd\left(a-kb,b\right),\gcd\left(a,0\right)=\left\lbrace \pm a\right
+\rbrace$. Moreover, for any $n\in \Z$, $n$ is prime $\Leftrightarrow$ $n$ is 
+irreducible. We prove so by using the \textit{B\'ezout identity}.
+\begin{lemma}[B\'ezout identity]
+\label{bezout}
+For any $a,b\in \Z$ \added{and any $g\in \gcd\left(a,b\right)$}, there exist
+$x,y\in \Z$ such that $ax+by=g$.
+\end{lemma}
+\begin{lemma}[Euclid's Lemma]
+In $\Z$, prime and irreducible are equivalent.
+\end{lemma}
+\begin{proof}
+Suppose $p$ is irreducible in $\Z$ and $p\mid ab$, without loss of generality,
+assume $p\nmid a$, then \added{$1\in \gcd\left(a,p\right)$, since the only
+divisors of $p$ are $\pm 1$ and $\pm p$}, so by Lemma~\ref{bezout}, there
+exist $x,y$ such that $px+ay=1\Rightarrow pbx+aby=b$, since $p\mid ab,
+ab=kp$ for some $k$, so $bxp+kyp=b\Rightarrow p\mid b$. \added{For the other
+direction, if $p$ is prime and $p=bc$, then $p\mid b$ or $p\mid c$, say $b=pd$,
+then $p=pdc$, and cancelling $p\neq 0$ gives $dc=1$, so $c$ is a unit, i.e.,
+$p$ is irreducible.}
+\end{proof}
+How to prove the B\'ezout identity? We will make use of \textit{Euclidean algorithm},
+which relies on \textit{division algorithm}, or more concretely, 
+\textit{division with remainders}.
+
+Consider $R=F\left[x\right]$, where $F$ is some field, we need to define
+division with remainders for polynomials. 
+\begin{lemma}[Division algorithm]
+\label{divisionAlg}
+For any $a\left(x\right),b\left(x\right)\in F\left[x\right]$, $b\left(x\right)\neq 0$,
+there exist $q\left(x\right),r\left(x\right)$ such that $a\left(x\right)=q\left(x
+\right)b\left(x\right)+r\left(x\right)$, such that $\deg\left(r\right)<\deg\left(b
+\right)$ or $r=0$.
+\end{lemma}
+\begin{proof}
+\added{If $a=0$, take $q=r=0$. Otherwise,} let $n:=\deg\left(a\right),m:=\deg\left(b\right)$, we prove by induction on
+$n$. Consider two cases.
+\begin{enumerate}[{Case} 1]
+\item $m>n$, then $q\left(x\right)=0,r\left(x\right)=a\left(x\right)$.
+\item $m\leq n$, write $a\left(x\right)=a_0+a_1x+a_2x^2+\ldots+a_nx^n$, with
+$a_n\neq 0$, and $b\left(x\right)=b_0+b_1x+b_2x^2+\ldots+b_mx^m$, consider
+$a'\left(x\right):=a\left(x\right)-\frac{a_n}{b_m}x^{n-m}b\left(x\right)$, so
+$\deg\left(a'\right)<n$ \added{or $a'=0$}, by induction hypothesis \added{or the
+case $a'=0$ above}, $a'\left(x\right)=q'\left(x\right)
+b\left(x\right)+r\left(x\right)$, take $q\left(x\right)=q'\left(x\right)+\frac{a_n}
+{b_m}x^{n-m}$, then $a\left(x\right)=q\left(x\right)b\left(x\right)+r\left(x\right)
+$. 
+\end{enumerate}
+\end{proof}
+The proof also gives an algorithm, which is referred as the \textit{division 
+algorithm}.
+\newpage
+\begin{verbatim}
+Algorithm Division:
+     input: a(x), b(x) != 0;
+     output: q(x), r(x);
+     n = deg(a);
+     m = deg(b);
+     // Base case
+     if n < m: 
+          q(x) = 0;
+          r(x) = a(x);
+     else:
+          a'(x) = a(x) - (a_n / b_m)x^(n-m) b(x);
+          // Degree of a' < a
+          (q'(x), r(x)) = Division(a'(x), b(x));
+          q(x) = q'(x) + (a_n / b_m)x^(n-m);
+     return (q(x), r(x));
+\end{verbatim}
+Let's now prove Euclidean algorithm works in $F\left[x\right]$.
+\begin{lemma}[Euclidean algorithm]
+\label{euclidAlg}
+For any $a\left(x\right),b\left(x\right),q\left(x\right)$,
+\[
+\gcd\left(a\left(x\right),b\left(x\right)\right)=\gcd\left(a\left(x\right)
+-q\left(x\right)b\left(x\right),b\left(x\right)\right).
+\]
+\end{lemma}
+\begin{proof}
+$\left(\subseteq\right):$ Given $g\in \gcd\left(a,b\right)$, $g\mid a,b
+\Rightarrow g\mid qb, \forall q$, so $g\mid a-qb$.
+
+$\left(\supseteq\right):$ $g\mid a-qb,g\mid b\Rightarrow g\mid a$. \added{So the
+pairs $a,b$ and $a-qb,b$ have the same common divisors, thus the same
+greatest common divisors.}
+\end{proof}
+Now we are ready to prove B\'ezout identity for polynomials.
+\begin{lemma}[General B\'ezout identity]
+\label{polyBezout}
+For any $a\left(x\right),b\left(x\right)\in F\left[x\right]$, there exist $w\left(x
+\right),z\left(x\right)$, such that $a\left(x\right)w\left(x\right)+b\left(x\right)
+z\left(x\right)=g\left(x\right)$, where $g\left(x\right)\in \gcd\left(a\left(x\right),
+b\left(x\right)\right)$.
+\end{lemma}
+\begin{proof}
+We will perform induction on \added{the degree of $b$, with $b=0$ as the base
+case: then $a\in \gcd\left(a,0\right)$ and $a=1\cdot a+0\cdot b$. If $b\neq 0$,}
+using Lemma~\ref{divisionAlg}, we write $a\left(x\right)=q\left(x\right)b\left(x\right)+
+r\left(x\right)$ \added{with $r=0$ or $\deg\left(r\right)<\deg\left(b\right)$}, by
+Lemma~\ref{euclidAlg}, $\gcd\left(a\left(x\right),b\left(x\right)\right)=
+\gcd\left(r\left(x\right),b\left(x\right)\right)$, so by induction hypothesis
+\added{applied to the pair $b,r$},
+\begin{align*}
+g\left(x\right) & =w\left(x\right)r\left(x\right)+z\left(x\right)b\left(x\right) \\
+& = w\left(x\right)\left(a\left(x\right)-q\left(x\right)b\left(x\right)\right)+z\left(x
+\right)b\left(x\right) \\
+& = w\left(x\right)a\left(x\right)-w\left(x\right)q\left(x\right)b\left(x\right)+
+z\left(x\right)b\left(x\right) \\
+& = w\left(x\right)a\left(x\right)+\left(z\left(x\right)-w\left(x\right)q\left(x\right)
+\right)b\left(x\right)
+\end{align*}
+\end{proof}
+With B\'ezout in hand, we get a result similar to the one for integers:
+irreducible polynomials are primes, i.e., $p\left(x\right)\mid a\left(x\right)b\left(x\right)\Rightarrow
+p\left(x\right)\mid a\left(x\right)$ or $p\left(x\right)\mid b\left(x\right)$.
+\begin{theorem}
+\label{primeFact}
+Let $F$ be a field, then for any \added{nonzero} $f\left(x\right)\in F\left[x\right]$, $f\left(x
+\right)$ admits a unique prime factorization\added{, up to the order of the
+factors and multiplication by units}.
+\end{theorem}
+In the last part of these notes, we will take a look at \textit{roots} or \textit{zeros}
+of polynomials.
+\begin{theorem}
+\label{polyRoot}
+Let $K$ be a field, $p\in K\left[x\right]$ be a \textit{monic} polynomial of 
+degree $\geq 1$, where monic means the coefficient of highest degree is 1.
+Then there is a field $L$ such that $K\subseteq L$, $p$ has a root in $L$.
+\end{theorem}
+\begin{proof}
+Let's introduce a new variable $t$, and consider $K\left[t\right]$. Let $I$ be
+the ideal in $K\left[t\right]$, generated by $p\left(t\right)$, i.e., $I:=
+\left\lbrace q\left(t\right)p\left(t\right):q\left(t\right)\in K\left[t\right]\right
+\rbrace$. Look at $K\left[t\right]/I$, define $\varphi\left(t\right)=t+I\in 
+K\left[t\right]/I$, so 
+\begin{align*}
+p\left(t+I\right)& =a_0+a_1\varphi\left(t\right)+a_2\varphi
+\left(t\right)^2+\ldots+\varphi\left(t\right)^d \\
+& = a_0+a_1\varphi\left(t\right)+a_2\varphi\left(t^2\right)+\ldots+\varphi\left(t^d
+\right) && \text{since the quotient map is a homomorphism} \\
+& = a_0+\varphi\left(a_1t\right)+\varphi\left(a_2t^2\right)+\ldots+\varphi\left(t^d
+\right) \\
+& = \varphi\left(a_0+a_1t+a_2t^2+\ldots+t^d\right) \\
+& = \varphi\left(p\left(t\right)\right) \\
+& = p\left(t\right)+I \\
+& = I && \text{since $p\left(t\right)\in I$} \\
+& = 0_{K\left[t\right]/I}
+\end{align*}
+\begin{example}
+Consider $p\left(x\right)=x^2+1\in \R\left[x\right]$, then the field we consider is
+$\R\left[t\right]/\left\langle t^2+1\right\rangle$, elements are of the form 
+$q\left(t\right)+I$, and $p\left(t+I\right)=\left(t+I\right)^2+\left(1+I\right)=
+t^2+I+1+I=\left(t^2+1\right)+I=I$.
+\end{example}
+It remains to show $K\left[t\right]/I$ is a field.
+\begin{itemize}
+\item $K\left[t\right]/I$ is nonzero, especially, $1\not \in I$. Notice $\deg(p(t))
+\geq 1$, so for any \added{nonzero} $q\left(t\right)\in K\left[t\right]$,
+$\deg\left(q\left(t\right)p\left(t\right)\right)\geq 1$, but 1 has degree 0, so
+$1\neq q\left(t\right)p\left(t\right)$\added{, also $0\cdot p\left(t\right)=0\neq 1$}. Thus, $1\not \in I$, and $1+I\in K\left[t
+\right]/I$. 
+\item $K\left[t\right]/I$, in fact, might fail to be a field, unless $p\left(x\right)$
+is irreducible. More formally, if $p\left(x\right)$ is an irreducible polynomial with
+degree $\geq 1$, then the ideal in $K\left[t\right]$ generated by 
+$p\left(t\right)$ is maximal. Suppose not, let $J$ be a proper ideal of
+$K\left[t\right]$ such that $\left\langle p\left(t\right)\right\rangle\subset J$,
+take any $q\left(t\right)\in J\setminus \left\langle p\left(t\right)\right\rangle$, 
+let $g\left(t\right)$ be a gcd of $p\left(t\right),q\left(t\right)$ \added{as in
+Lemma~\ref{polyBezout}}, then $g\left(t
+\right)$ \added{is not a unit multiple of} $p\left(t\right)$, since $q\left(t\right)\notin \left\langle p\left(t\right)
+\right\rangle$ \added{and $g\mid q$. Since $g\mid p$ and $p$ is irreducible,
+$g\left(t\right)$ is a unit}, but by Lemma~\ref{polyBezout}, $g\left(t\right)=
+s\left(t\right)p\left(t\right)+f\left(t\right)q\left(t\right)\in \left\langle p\left(t
+\right),q\left(t\right)\right\rangle\subseteq J$, which means $1\in J$, $J$ is
+no longer proper, a contradiction.
+\end{itemize}
+By Theorem~\ref{primeFact}, we factor $p\left(x\right)=p_1\left(x\right)p_2\left(x\right)
+\ldots p_k\left(x\right)$, where all of them are irreducible, then pick one of
+$p_i\left(x\right)$ to generate $\left\langle p_i\left(t\right)\right\rangle$, and 
+take a quotient, we get our desired result.
+\end{proof}
+\begin{exercise}
+Every ideal in $K\left[t\right]$ is generated by one element.
+\end{exercise}
+We can even embed $K$ into $K\left[t\right]/I$. Let $p$ be an irreducible
+polynomial, then $K\left[t\right]/\left\langle p\left(t\right)\right\rangle$ is a 
+field, moreover, the embedding $K\hookrightarrow K\left[t\right]/\left\langle
+p\left(t\right)\right\rangle:a\mapsto \left(a,0,0,\ldots\right)+I$, is injective.
+The injectivity comes from the fact that, except for $0$, all other polynomials
+of degree 0 are not in $\left\langle p\left(t\right)\right\rangle$.
+\begin{theorem}
+Let $K$ be a field, there is a field $L$ with $K\subseteq L$, such that $L$ is
+\textit{algebraically closed}, i.e., every polynomial $p\in L\left[x\right]$ of 
+degree $\geq 1$ has a root in $L$.
+\end{theorem}
+\begin{proof}
+Iteratively apply Theorem~\ref{polyRoot}, until every polynomial has a root.
+\added{This is only a sketch: each new field has new polynomials, so this
+process need not end, and a complete proof needs a construction that handles
+all polynomials at once, e.g., with Zorn's lemma (Lemma~\ref{zorn}).}
+\end{proof}
+Finally, we are ready to state the \textit{Fundamental Theorem of Algebra},
+though it is not \added{that} fundamental, \added{and it is not a theorem of pure
+algebra: every proof uses some analysis, such as the completeness of $\R$. We
+state it without proof.}
+\begin{theorem}[Fundamental Theorem of Algebra]
+$\mathbb{C}$ is algebraically closed.
+\end{theorem}

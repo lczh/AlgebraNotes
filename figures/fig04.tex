@@ -1,0 +1,21 @@
+% Figure 4 (chapters/03-groups.tex, the reflection h in D_{2n}; scan: figures/scans/4.jpg).
+% The n-cycle of Figure 2. Two-headed arrows labeled h join 1 and n-1, 2 and n-2,
+% 3 and n-3: h swaps each pair and fixes 0 (no arrow at 0), as in the scan. With 0 at
+% the bottom, the axis of the flip is the vertical line through 0.
+\begin{tikzpicture}[
+  x=1cm, y=1cm, font=\small, line cap=round,
+  vtx/.style={circle, fill, inner sep=0pt, minimum size=3.6pt},
+  edge/.style={line width=0.7pt},
+  swap/.style={line width=0.6pt, {Stealth[length=4.5pt,width=3.6pt]}-{Stealth[length=4.5pt,width=3.6pt]},
+               shorten <=4pt, shorten >=4pt},
+]
+  \def\rad{1.6}
+  \draw[edge] (150:\rad) -- (190:\rad) -- (230:\rad) -- (270:\rad) -- (310:\rad) -- (350:\rad) -- (30:\rad);
+  \draw[edge, dotted] (150:\rad) arc[start angle=150, end angle=30, radius=\rad];
+  \foreach \a/\lab in {270/0, 230/1, 190/2, 150/3, 310/n-1, 350/n-2, 30/n-3} {
+    \node[vtx, label={[label distance=1pt]\a:{$\lab$}}] at (\a:\rad) {};
+  }
+  \foreach \a in {230, 190, 150} {
+    \draw[swap] (\a:\rad) -- node[above, inner sep=1.5pt] {$h$} (180-\a+360:\rad);
+  }
+\end{tikzpicture}%

@@ -1,0 +1,34 @@
+# LaTeX build artifacts (build in a scratch copy, not here; see STYLE.md)
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+*.dvi
+*.xdv
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.nav
+*.snm
+*.vrb
+*.idx
+*.ilg
+*.ind
+# Build outputs of main.tex and review.tex only. Do not ignore *.pdf:
+# redrawn figures may be committed as PDFs.
+/main.pdf
+/review.pdf
+# latexdiff output
+*-diff.tex
+*-diff.pdf
+# macOS / editor clutter
+.DS_Store
+*~
+*.swp

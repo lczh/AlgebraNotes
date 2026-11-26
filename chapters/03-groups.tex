@@ -1,0 +1,1320 @@
+\newpage
+
+\section{Groups}
+In this section, we study groups, one of the most famous algebraic structures,
+with a simple definition but surprisingly complicated dynamics. 
+\subsection{Concrete groups}
+\begin{definition}
+A \textit{concrete group} on a set $X$ is a set $G$ of bijections $X
+\rightarrow X$, such that
+\begin{enumerate}
+\item $\id_X\in G$
+\item if $f\in G$, then $f^{-1}\in G$
+\item if $f,g\in G$, then $f\circ g\in G$
+\end{enumerate}
+\end{definition}
+
+\begin{example}
+\label{ch3:concreteExamples}
+\begin{enumerate}
+\item The set $\left\lbrace f\in X^X: \text{$f$ is a bijection}\right\rbrace$ is
+a concrete group on $X$, we call it the \textit{symmetric group} on $X$, denoted
+by $\Sym\left(X\right)$. The elements of $\Sym\left(X\right)$ are called
+\textit{permutations}.
+\item $\left\lbrace \id_X\right\rbrace$ is a concrete group.
+\item $I=\left\lbrace f\in \Sym\left(\R\right): \forall x,y\in \R, x<y\Rightarrow
+f\left(x\right)<f\left(y\right)\right\rbrace$ is a concrete group on $\R$.
+\begin{enumerate}
+\item $\id_\R\in I$
+\item $f\in I\Rightarrow f^{-1}\in I$. Take $x,y\in \R$ with $x<y$, our goal is
+to show that $f^{-1}\left(x\right)<f^{-1}\left(y\right)$. Suppose not, then
+\added{since $f^{-1}$ is injective,} $f^{-1}\left(x\right)>f^{-1}\left(y\right)$, but $f$ is increasing, so $f\left(f^{-1}
+\left(x\right)\right)>f\left(f^{-1}\left(y\right)\right)\Rightarrow x>y$,
+contradicts $x<y$.
+\item $f,g\in I\Rightarrow f\circ g\in I$, take $x,y\in \R$ with $x<y$, then 
+$g\left(x\right)<g\left(y\right)$, so $f\left(g\left(x\right)\right)<f\left(g\left(
+y\right)\right)$.
+\end{enumerate}
+\item Let $X\subseteq \R^n$, a bijection $f:X\rightarrow X$ is an 
+\textit{isometry} if for all $x,y\in X$, $\|x-y\|_2=\|f\left(x\right)-f\left(y\right)
+\|_2$. $\text{Iso}\left(X\right):=\left\lbrace f\in \Sym\left(X\right):\text{$f$ is
+an isometry}\right\rbrace$ is a concrete group.
+\item Let $X\subseteq \R^n$, a bijection $f:X\rightarrow X$ is a 
+\textit{homeomorphism} if $f$ and $f^{-1}$ are continuous. $\text{Homeo}
+\left(X\right):=\left\lbrace f\in \Sym\left(X\right):\text{$f$ is a 
+homeomorphism}\right\rbrace$ is a concrete group on $X$.
+\begin{exercise}
+Show that $\left\lbrace f\in \Sym\left(X\right):\text{$f$ is continuous}\right
+\rbrace$ might not be a concrete group.
+\end{exercise}
+\item Graphs: Let $G=\left(V,E\right)$, an \textit{automorphism} of $G$ is a
+bijection $f:V\rightarrow V$, such that for any $x,y\in V$, $\left\lbrace
+x,y\right\rbrace \in E\Leftrightarrow \left\lbrace f\left(x\right),f\left(y\right)
+\right\rbrace \in E$. The set
+\[\Aut\left(G\right):=\left\lbrace f\in \Sym\left(V\right
+): \text{$f$ is an automorphism}\right\rbrace\]
+is a concrete group on $V$.
+Below are several graphs illustrating this idea: \\
+\input{figures/fig01} \\
+The first graph is just a long path, there are only two automorphisms, namely,
+the identity and flipping the entire path. Notice no matter the length of this path,
+there are only these two kinds of automorphisms.
+
+The second graph is a triangle, and $\Aut\left(G\right)=\Sym\left(
+\left\lbrace 0,1,2\right\rbrace \right)$. Why? No matter how we permute the
+three vertices, it remains an automorphism, thus, the automorphisms are
+exactly all permutations.
+
+The last one is a 4-cycle, and $|\Aut\left(G\right)|=8$. To do the 
+counting, we can first put vertex 0: 4 positions to put. Then there are 2 ways
+to put 1. After that, everything is fixed, so in total $4\times 2=8$ 
+automorphisms.
+
+Two quick definitions: $C_n:=\text{cycle of length $n$}$, and $D_{2n}:=
+\added{\Aut(C_n)}$. Perhaps another name for $D_{2n}$ is much
+more famous: it is the \textit{dihedral group} of order $2n$, and
+\added{for $n\geq 3$, $|\Aut(C_n)|=2n$}, we typically use $|D_{2n}|$ to denote
+this number.
+\item \label{auto}
+Let $G$ be a concrete group on a set $X$, a function $f\in \Sym\left(G
+\right)$ is an \textit{automorphism} of $G$ if for any $g,h\in G$, $f\left(g
+\circ h\right)=f\left(g\right)\circ f\left(h\right)$. It is not hard to show that
+if $f$ is an automorphism of $G$, then $f\left(\id_X\right)=\id_X$\added{, and
+$\id_G$, $f^{-1}$ (apply $f^{-1}$ to $f(f^{-1}(g)\circ f^{-1}(h))=g\circ h$) and
+the composite of two automorphisms are automorphisms}, therefore,
+$\Aut\left(G\right):=\left\lbrace f\in \Sym\left(G\right):\text{$f$ is an
+automorphism of $G$}\right\rbrace$ is a concrete group on $G$.
+\item Let $X$ be a set and $f\in \Sym\left(X\right)$, for $n\in \N$, we write
+$f^n:=\underbrace{f\circ f\circ \ldots \circ f}_n$, $f^0:=\id_X$, $f^{n+1}:=
+f\circ f^n$. Also, let $f^{-n}:=\left(f^{-1}\right)^n$.
+\begin{exercise}
+For any $n,m\in \Z$, show that:
+\begin{enumerate}
+\item $f^{-n}=\left(f^n\right)^{-1}$
+\item $\left(f^n\right)^m=f^{nm}$
+\item $f^n \circ f^m=f^{n+m}$
+\end{enumerate}
+\end{exercise}
+From this, it follows that $\left\langle f\right\rangle:=\left\lbrace f^n: n\in 
+\Z\right\rbrace$ is a concrete group on $X$, this group is called the 
+\textit{cyclic group} generated by $f$.
+\end{enumerate}
+\end{example}
+
+Now let's dive deeper into the study of the dihedral group. It is useful to keep
+the following picture of the dihedral group $D_{2n}$ in mind: \\
+\input{figures/fig02} \\
+$D_{2n}$ is just all automorphisms on the cycle of length $n$, and for 
+$n\geq 3$, we have $|D_{2n}|=2n$. Consider the following 2 elements of
+$D_{2n}$:
+\begin{itemize}
+\item $g:=$ \\
+\input{figures/fig03} \\
+i.e., $g$ rotates the cycle to the left, by 1.
+\item $h:=$ \\
+\input{figures/fig04} \\
+i.e., $h$ flips the cycle along the fixed 0 axis.
+\end{itemize}
+
+\begin{proposition}
+Elements of $D_{2n}$ are $\id=g^0,g^1,g^2,\ldots,g^{n-1}$, and $h=g^0
+\circ h,g^1\circ h,g^2\circ h,\ldots, g^{n-1}\circ h$.
+\end{proposition}
+
+\begin{proof}
+Take any $f\in D_{2n}$, let $k:=f\left(0\right)$, we wish to express $f$ either
+as $g^k$ or $g^k\circ h$, let $f':=g^{-k}\circ f$, clearly, $f'\left(0\right)=
+g^{-k}\circ f\left(0\right)=g^{-k}\left(k\right)=0$, so $f'$ is either $\id$ or
+$h$: \added{$f'$ must send $1$, a neighbor of $0$, to a neighbor of $0$, i.e., $1$ or
+$n-1$, and then the images of the other vertices are forced one by one around
+the cycle}. Moreover, we can write $f$ as $g^k\circ f'$, this completes the proof.
+\end{proof}
+
+\begin{exercise}
+For each $k,\ell$, compute $\left(g^k\circ h^\ell\right)\left(0\right)$ and 
+$\left(g^k\circ h^\ell\right)\left(1\right)$, and conclude that the $2n$ functions
+listed in the claim are distinct.
+\end{exercise}
+
+\begin{proof}[Proof Sketch]
+For different $k$, $\left(g^k\circ h^\ell\right)\left(0\right)$ must be different.
+For fixed $k$, $g^k\left(1\right)\neq g^k\circ h\left(1\right)$.
+\end{proof}
+
+Observe that $D_{2n}$ is the smallest group containing $g,h$. Indeed, if 
+$G$ is a group containing $g,h$, then for any $k,\ell$, $g^k\circ h^\ell\in G$,
+so $D_{2n}\subseteq G$. We say that $D_{2n}$ is \textit{generated} by
+$g,h$. 
+
+\begin{lemma}
+\label{intersectionGroup}
+Let $X$ be a set, $\G$ be a set of concrete groups on $X$, define
+\[\bigcap \G:=\left\lbrace f\in \Sym\left(X\right):\forall G\in \G, f\in G\right
+\rbrace.\]
+Then $\bigcap \G$ is also a concrete group.
+\end{lemma}
+
+\begin{proof}
+\begin{enumerate}
+\item $\id_X\in \bigcap \G$, since for any $G$, $\id_X\in G$.
+\item if $f\in \bigcap \G$, then $f^{-1}\in \bigcap \G$, to see this, notice that
+for any $G$, $f\in G$, and $G$ is a concrete group, so for any $G$, 
+$f^{-1}\in G\Rightarrow f^{-1}\in \bigcap \G$.
+\item if $f,g\in \bigcap \G$, then apply the same argument, $f\circ g\in 
+\bigcap \G$. 
+\end{enumerate}
+\end{proof}
+
+\begin{definition}
+If $S\subseteq \Sym\left(X\right)$, then
+\[\left\langle S\right\rangle:=
+\bigcap \left\lbrace G:\text{$G$ is a concrete group on $X$ such that $S
+\subseteq G$}\right\rbrace\]
+is a concrete group by Lemma~\ref{intersectionGroup},
+furthermore, $S\subseteq \left\langle S\right\rangle$, so $\left\langle S\right
+\rangle$ is the smallest group containing $S$ as a subset. $\left\langle S
+\right\rangle$ is called the \textit{group generated by} $S$.
+\end{definition}
+
+For example, if $f\in \Sym\left(X\right)$, then $\left\langle f\right\rangle=
+\left\langle \left\lbrace f\right\rbrace \right\rangle$, and more generally, we
+write $\left\langle \left\lbrace f_1,f_2,\ldots,f_n\right\rbrace \right\rangle$ as
+$\left\langle f_1,f_2,\ldots,f_n\right\rangle$, e.g., with $g,h\in D_{2n}$, we 
+have $D_{2n}=\left\langle g,h\right\rangle$.
+
+The next proposition will show that we can write elements of $\left\langle S
+\right\rangle$ in a more structured way.
+
+\begin{proposition}
+Let $X$ be a set, $S\subseteq \Sym\left(X\right)$, then
+\[\left\langle S
+\right\rangle
+=\left\lbrace g_1^{\epsilon_1}\circ g_2^{\epsilon_2}\circ \ldots 
+\circ g_k^{\epsilon_k}:k\in \N, g_1,\ldots,g_k\in S, \epsilon_1,\ldots,\epsilon_k
+\in \left\lbrace -1,1\right\rbrace\right\rbrace\]
+\end{proposition}
+
+\begin{proof}
+Let $H$ denote the set on RHS, clearly, $H\subseteq \left\langle S\right
+\rangle$, and also, $S\subseteq H$. So to argue for the other inclusion, it 
+suffices to show $H$ is a group, then we will have $\left\langle S\right\rangle
+\subseteq H$ automatically.
+\begin{itemize}
+\item Take $k=0$, \added{we get the empty composition, which is $\id_X$}, so $\id_X\in H$.
+\item Suppose $f=g_1^{\epsilon_1}\circ \cdots\circ g_k^{\epsilon_k}\in H$, then
+$f^{-1}=g_k^{-\epsilon_k}\circ g_{k-1}^{-\epsilon_{k-1}}\circ \cdots\circ g_2^{-
+\epsilon_2}\circ g_1^{-\epsilon_1}\in H$.
+\item If $f,g\in H$, then it's clear $f\circ g\in H$: we just express it by adding
+a $\circ$ between the representation of $f$ and $g$.
+\end{itemize}
+\end{proof}
+
+Let's look at some examples of groups generated by a set of elements.
+\begin{example}
+\begin{enumerate}
+\item Rubik's cube: let $X$ be a set of cardinality 48, and $S:=$ set of 6 
+individual rotations, viewed as permutations on $X$. The Rubik's group is
+$\left\langle S\right\rangle$.
+\item The \textit{lamplighter group} is defined as follows: $X=\left\lbrace 0,1
+\right\rbrace^{\Z}\times \Z$, and there are two functions:
+\begin{itemize}
+\item $g:$ move to the next light, i.e., $g\left(x,n\right):=\left(x,n+1\right)$.
+\item $h:$ switch the light the person is currently standing by, i.e., 
+$h\left(x,n\right):=\left(x',n\right)$, where $x'_i=\begin{cases}
+1-x_i, & \text{if $i=n$} \\
+x_i, & \text{otherwise}
+\end{cases}$
+\end{itemize}
+We use $\left\langle g,h\right\rangle$ to denote the lamplighter group.
+\end{enumerate}
+\end{example}
+
+\newpage
+
+\subsection{Abstract groups}
+\begin{definition}
+A \textit{binary operation} on a set $S$ is a function $\star:S\times S
+\rightarrow S$.
+\end{definition}
+
+\begin{example}
+\begin{enumerate}
+\item If $G$ is a concrete group on $X$, then $\circ:G\times G\rightarrow G$
+is a binary operation, where $\circ\left(f,g\right)=f\circ g$. Note: $\star$ is
+always written as an infix operator.
+\item There are tons of binary operations on $\Z$: $+$ on $\Z$, $*$ on 
+$\Z$, and $\Z\times \Z\rightarrow \Z:\left(n,m\right)\mapsto n$.
+\end{enumerate}
+\end{example}
+
+\begin{definition}
+A binary operation $\star:S\times S\rightarrow S$ is \textit{associative} if 
+$\forall a,b,c\in S: \left(a\star b\right)\star c=a\star\left(b\star c\right)$.
+\end{definition}
+
+\begin{definition}
+Let $\star$ be a binary operation on $S$, then an element $e\in S$ is an 
+\textit{identity} for $\star$ if for all $a\in S$, $a\star e=e\star a=a$.
+\end{definition}
+
+\begin{lemma}
+Let $\star$ be a binary operation on $S$, then $\star$ has at most one
+identity.
+\end{lemma}
+
+\begin{proof}
+Suppose both $e$ and $e'$ are identities for $\star$, then $e\star e'=e=e'$.
+\end{proof}
+
+\begin{definition}
+Let $\star$ be a binary operation with identity element $e$ on $S$, an
+\textit{inverse} of an element $a$ is an element $b\in S$ such that 
+$a\star b=b\star a=e$.
+\end{definition}
+
+\begin{exercise}
+Give an example of a binary operation $\star$ with identity such that there
+is an element with more than one inverse.
+\end{exercise}
+
+You can intentionally assign two elements as inverses to some element, then
+force those two elements to be different from each other.
+
+\begin{lemma}
+If $\star$ is associative, with identity $e$, then for any $a\in S$, if it has
+an inverse, then it has at most one inverse.
+\end{lemma}
+
+\begin{proof}
+Suppose $b,b'$ are inverses of $a$, then compute $b\star a\star b'=
+\left(b\star a\right)\star b'=e\star b'=b'$, on the other hand, $b\star a\star b'=
+b\star \left(a\star b'\right)=b\star e=b$, by associativity, we have $b=b'$.
+\end{proof}
+
+After setting up enough definitions, we are ready to define abstract groups.
+
+\begin{definition}
+An \textit{abstract group}, or \textit{group} for short, is a set $G$ with a 
+binary operation $\star$ such that
+\begin{itemize}
+\item $\star$ is associative.
+\item $\star$ has an identity.
+\item each $a\in G$ has an inverse with respect to $\star$.
+\end{itemize}
+\end{definition}
+
+The main example: if $G$ is a concrete group on $X$, then $\left(G,\circ 
+\right)$ is a group.
+
+Some quick examples: $\left(\N,+\right)$ is not a group, but $\left(\Z,+\right)
+$ is a group. $\left(\R,*\right)$ is not a group, but $\left(\R\setminus \left
+\lbrace 0\right\rbrace,*\right)$ is a group.
+
+\begin{exercise}
+Let $X$ be a set, recall $\triangle$ is the symmetric difference operation on
+two sets, then $\left(\power\left(X\right),\triangle\right)$ is a group.
+\end{exercise}
+
+Some more examples of groups:
+\begin{example}
+\begin{enumerate}
+\item $\Z/n\Z$: let $n\geq 2$ be an integer, and $\Z_n=\left\lbrace 0,1,\ldots,
+n-1\right\rbrace$, $+_n:$ addition modulo $n$, i.e., for $x,y\in \Z_n$, define
+$x+_n y$ to be the remainder of $x+y$ after division by $n$. Then, 
+$\left(\Z_n,+_n\right)$ is a group. Please verify this. The nasty part is to 
+verify that $+_n$ is associative.
+\item Elliptic curves: An elliptic curve is the set of points $\left(x,y\right)\in 
+\R^2$, satisfying an equation of the form $y^2=x^3+ax+b$ \added{with $4a^3+27b^2\neq 0$
+(so that the curve has no cusps or self-intersections)}, for example,
+$y^2=x^3-x+1$. We denote the set by $E$.
+Let's illustrate this with a diagram: \\
+\input{figures/fig05} \\
+Let $*$ be an extra element not in $E$, define an operation $\oplus$ on 
+$E\cup \left\lbrace *\right\rbrace$ as follows: $P\oplus Q\Rightarrow$ take
+\added{the line $PQ$ (the tangent line at $P$ if $P=Q$)}, find its third
+intersection with $E$ \added{(a point of tangency counts twice, or three times
+if it is an inflection point)}, then flip that
+point with respect to the $x$ axis. What if \added{$PQ$ is vertical, so it}
+intersects $E$ only at $P$ and $Q$? For example, consider \\
+\input{figures/fig06} \\
+Then define $P\oplus Q=*$. For all $P\in E$, define $*\oplus P=P\oplus *=P$,
+and $*\oplus *=*$, i.e., $*$ is the identity element. This turns $E\cup \left
+\lbrace *\right\rbrace$ into a group.
+\item Let $G$ be a connected graph, fix a vertex $x\in V\left(G\right)$, 
+define $\Pi_1\left(G,x\right)$, the \textit{homotopy group} of $G$, as follows:
+\[\Pi_1\left(G,x\right):=\left\lbrace \text{all non-backtracking closed walks in
+$G$, starting and ending at $x$}\right\rbrace\]
+Here, non-backtracking just means if you have used edge $\left(u,v\right)$,
+you cannot immediately take the edge $\left(v,u\right)$.
+
+Given two walks $u$ and $w$, $u\cdot w$ is the walk obtained from $u$
+and $w$ by concatenating them and removing all backtrack edges. For 
+example, \\
+\input{figures/fig07} \\
+This defines a group.
+\end{enumerate}
+\end{example}
+
+\begin{theorem}[Cayley]
+\label{cayley}
+Every abstract group is isomorphic to a concrete group, i.e., for all groups
+$\left(G,\star\right)$, there exists a set $X$, a concrete group $H$ on $X$,
+and a bijection $\varphi:G\rightarrow H$, such that for all $f,g\in G$, we 
+have $\varphi\left(f\star g\right)=\varphi\left(f\right)\circ \varphi\left(g\right)
+$.
+\end{theorem}
+
+\begin{proof}
+Take $X=G$. For each $g\in G$, let $\varphi\left(g\right):G\rightarrow G$ be
+the function given by $\varphi\left(g\right)\left(h\right):=g\star h$. We prove
+a sequence of propositions, to show that this $\varphi$ gives us the desired
+result.
+\begin{proposition}[Closure of $\varphi$]
+\label{closurevarphi}
+For all $f,g\in G$, $\varphi\left(f\star g\right)=\varphi\left(f\right)\circ 
+\varphi\left(g\right)$.
+\end{proposition}
+\begin{proof}[Proof of Closure]
+Take $h\in G$. $\varphi\left(f\star g\right)\left(h\right)=\left(f\star g\right)
+\star h$, while $\varphi\left(f\right)\circ \varphi\left(g\right)\left(h\right)=
+\varphi\left(f\right)\left(g\star h\right)=f\star \left(g\star h\right)$. By 
+associativity of $\star$, the identity holds.
+\end{proof}
+The next part will focus on proving $\varphi$ is an isomorphism, i.e., it is a
+bijection. By Proposition~\ref{closurevarphi}, we need to show the following:
+\begin{proposition}
+Let $e$ be the identity of $G$, then $\varphi\left(e\right)=\id_G$.
+\end{proposition}
+\begin{proof}[Proof of identity]
+Take $h\in G$, $\varphi\left(e\right)\left(h\right)=e\star h=h$, for all $h$, so
+$\varphi\left(e\right)=\id_G$.
+\end{proof}
+The next proposition will be useful in finding our concrete group $H$.
+\begin{proposition}
+For all $g\in G$, $\varphi\left(g\right)$ is a bijection.
+\end{proposition}
+\begin{proof}[Proof of $\varphi\left(g\right)$ bijectivity]
+We claim that the inverse of $\varphi\left(g\right)$ is $\varphi\left(g^{-1}
+\right)$:
+\begin{align*}
+\varphi\left(g\right)\circ \varphi\left(g^{-1}\right)&=\varphi\left(g\star g^{-1}
+\right)=\varphi\left(e\right)=\id_G, \\
+\varphi\left(g^{-1}\right)\circ \varphi\left(g\right)&=\varphi\left(g^{-1}\star g
+\right)=\varphi\left(e\right)=\id_G. \qedhere
+\end{align*}
+\end{proof}
+So we can view $\varphi$ as a function from $G$ to $\Sym\left(G\right)$,
+let $H:=\im\left(\varphi\right)=\left\lbrace \varphi\left(g\right):g\in G\right
+\rbrace$. 
+\begin{proposition}
+$H$ is a concrete group on $G$.
+\end{proposition}
+\begin{proof}[Proof of $H$ is a concrete group]
+\begin{itemize}
+\item $\id_G\in H$, since $e\in G$, $\varphi\left(e\right)\in H$.
+\item If $f\in H$, then $f^{-1}\in H$: suppose $f=\varphi\left(g\right)$ for 
+some $g\in G$, then $f^{-1}=\varphi\left(g^{-1}\right)\in H$.
+\item If $f_1,f_2\in H$, then $f_1\circ f_2\in H$: since $\varphi\left(g_1\right)
+\circ \varphi\left(g_2\right)=\varphi\left(g_1\star g_2\right)\in H$.
+\end{itemize}
+\end{proof}
+Finally, we are ready to show $\varphi$ is a bijection.
+\begin{proposition}
+$\varphi:G\rightarrow H$ is a bijection.
+\end{proposition}
+\begin{proof}
+Surjectivity comes from the definition of $H$: it is $\im\left(\varphi\right)$. What
+about injectivity? If $\varphi\left(g_1\right)=\varphi\left(g_2\right)$, then 
+$\varphi\left(g_1\right)\left(e\right)=g_1\star e=g_1=\varphi\left(g_2\right)
+\left(e\right)=g_2\star e=g_2$.
+\end{proof}
+This completes the proof of Cayley's theorem.
+\end{proof}
+
+Let's examine Theorem~\ref{cayley} on the dihedral group. Recall $D_{2n}=\left\langle g,h
+\right\rangle$, where $g$ is the rotation by 1, and $h$ is the flip with respect to the 0
+axis. What is $\varphi\left(g\right)$? If we apply it to other elements, the 
+result will be further shifted by 1. What about $\varphi\left(h\right)$? It will
+flip all elements. 
+
+\newpage
+
+\subsection{Abelian groups, subgroups, homomorphisms}
+In this section, we expand more on structures of abstract groups. We
+introduce three important concepts that will be used across all later sections.
+
+We first introduce some conventions, to simplify the notation. Often, we just
+say ``$G$ is a group'' without mentioning the operation. In such a case, the
+operation is called ``multiplication'' and denoted by $a\cdot b$ or simply,
+$ab$. There's a notable exception, i.e., groups with addition, such as 
+$\left(\Z,+\right)$.
+\begin{definition}
+A binary operation $\star$ on set $S$ is \textit{commutative} if order does
+not matter, i.e., $a\star b=b\star a$, for any $a,b\in S$.
+\end{definition}
+\begin{definition}
+If $\left(G,\star\right)$ is a group and $\star$ is commutative, we say that
+$\left(G,\star\right)$ is an \textit{abelian group}. In this case, often the 
+operation is denoted by ``+''. We write $-x$ for $x^{-1}$, and 0 as the identity.
+Also, $nx$ is used to denote $x^n$.
+\end{definition}
+An exception to the above convention: $\left(\Q\setminus \left\lbrace 0 
+\right\rbrace, \cdot\right)$ is abelian.
+
+\begin{definition}
+Let $\left(G,\star\right)$, $\left(H,\cdot\right)$ be groups, a function
+$\varphi:G\rightarrow H$ is a \textit{homomorphism} if $\varphi\left(g \star
+h\right)=\varphi\left(g\right)\cdot \varphi\left(h\right)$ \added{for all $g,h\in G$}.
+\end{definition}
+
+\begin{exercise}
+If $\varphi:G\rightarrow H$ is a homomorphism, where $G,H$ are groups with
+identities $e_G,e_H$, then $\varphi\left(e_G\right)=e_H$, and for all $g\in G$,
+$\varphi\left(g^{-1}\right)=\left(\varphi\left(g\right)\right)^{-1}$.
+\end{exercise}
+
+It's not hard to see that, for any $g\in G$, $\varphi\left(g\right)=\varphi\left(
+g\cdot e_G\right)=\varphi\left(g\right)\cdot \varphi\left(e_G\right)$, so 
+$\varphi\left(e_G\right)=e_H$. A similar argument can be used to show the
+inverse part.
+
+Given the definition of homomorphism, it is natural to ask: if we have two 
+groups $G,H$, does there exist a homomorphism from $G$ to $H$? The 
+answer is yes. Simply map every element of $G$ to $e_H$, then this is a valid
+homomorphism. Remarkably, one can show that this is the only valid 
+homomorphism between certain groups.
+\begin{exercise}
+Consider $\left(\Z_n,+\right)$ as a group, show that there is no non-trivial
+homomorphism from $\Z_4$ to $\Z_7$.
+\end{exercise}
+We have seen the definition of isomorphism between two sets before, here
+we extend it to groups.
+\begin{definition}
+A bijective homomorphism from $G$ to $H$ is called an \textit{isomorphism}.
+If an isomorphism from $G$ to $H$ exists, we say that $G$ and $H$ are
+\textit{isomorphic}, denoted by $G\cong H$.
+\end{definition}
+\begin{exercise}
+Show that the inverse of an isomorphism from $G$ to $H$ is an isomorphism
+from $H$ to $G$.
+\end{exercise}
+
+Recall that in Theorem~\ref{cayley}, our argument has shown that the map from 
+$G$ to $\Sym\left(G\right)$ by $g\mapsto \left(h\mapsto gh\right)$ is an
+injective homomorphism. We abstract this intuition further.
+
+\begin{definition}
+Let $\left(G,\star\right)$ be a group. Given a subset $S\subseteq G$, define
+$\star_S:S\times S\rightarrow G$ by $a\star_S b=a\star b$. If $\star_S$ is a
+binary operation on $S$, i.e., $\im\left(\star_S\right)\subseteq S$, and
+$\left(S,\star_S\right)$ is a group, then $\left(S,\star_S\right)$ or $S$ is 
+called a \textit{subgroup} of $G$, denoted by $S\leq G$.
+\end{definition}
+\begin{lemma}
+\label{subgroup}
+Let $G$ be a group, $S\subseteq G$, then $S\leq G$ if and only if the 
+following conditions hold:
+\begin{enumerate}
+\item $e\in S$
+\item if $g\in S$, then $g^{-1}\in S$
+\item if $g,h\in S$, then $gh\in S$
+\end{enumerate}
+In particular, a concrete group on set $X$ is the same as a subgroup of
+$\Sym\left(X\right)$.
+\end{lemma}
+\begin{proof}
+$\left(\Leftarrow\right):$ By the three conditions\added{, together with the associativity of the operation
+of $G$}, $S$ is a group, and $S$
+is closed under the group operation, so $S\leq G$.
+
+$\left(\Rightarrow\right):$ Suppose $S\leq G$, condition 3 holds by 
+definition, it suffices to show the other two conditions.
+\begin{enumerate}
+\item We need to show $e_S=e$. The first observation is, for any element
+$g\in G$, if $g^2=g$, then $g=e$. Why? Given $g^2=g$, we can multiply 
+both sides by $g^{-1}$, get $g=e$. Indeed, $e_S^2=e_S$, so $e_S=e$.
+\item We need to show that, if $g\in S$ and $h$ is the inverse of $g$ in
+$S$, then $h=g^{-1}$. Indeed, $gh=hg=e_S=e$, so $h=g^{-1}$ \added{by the uniqueness of inverses}, as desired.
+\qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{proposition}
+Suppose $\varphi:G\rightarrow H$ is a homomorphism, then $\im\left(\varphi
+\right)\leq H$.
+\end{proposition}
+\begin{proof}
+It suffices to check the three conditions in Lemma~\ref{subgroup}. 
+\begin{itemize}
+\item Since $\varphi\left(e_G\right)=e_H$, we have $e_H\in \im\left(\varphi
+\right)$.
+\item Suppose $h\in \im\left(\varphi\right)$, then there exists some $g\in G$
+such that $\varphi\left(g\right)=h$. Since $\left(\varphi\left(g\right)
+\right)^{-1}
+=\varphi\left(g^{-1}\right)$, $h^{-1}\in \im\left(\varphi\right)$.
+\item Suppose $h_1,h_2\in \im\left(\varphi\right)$, then there exist $g_1,g_2
+\in G$ being mapped to them by $\varphi$. Since $\varphi$ is a 
+homomorphism, we have $h_1h_2=\varphi\left(g_1g_2\right)$, so $h_1h_2 \in
+\im\left(\varphi\right)$. \qedhere
+\end{itemize}
+\end{proof}
+
+Observe that if $\varphi$ is injective, then trivially, we have $G\cong 
+\im\left(\varphi\right)$.
+
+\newpage
+
+\subsection{Actions, cosets, orbits}
+Groups are interesting structures with nice properties we can leverage. Can
+we extend them to arbitrary sets? We do so by defining \textit{actions}.
+
+\begin{definition}
+Let $G$ be a group, an \textit{action} on a set $X$ is a homomorphism 
+$\alpha:G\rightarrow \Sym\left(X\right)$.
+\end{definition}
+For notation, we usually denote the domain and codomain of $\alpha$ as 
+$\alpha:G\curvearrowright X$, and often, instead of $\alpha\left(g\right)
+\left(x\right)$, we write $g\cdot_\alpha x$ or $g\cdot x$ if $\alpha$ is clear
+from context.
+\begin{example}
+\begin{enumerate}
+\item Consider $\alpha: G\curvearrowright G$ given by $g\cdot h=gh$, this is
+called the \textit{left multiplication action}.
+\item $\alpha:G\curvearrowright G$ given by $g\cdot h=hg^{-1}$, this is
+called the \textit{right multiplication action}. Let's verify it is an action. 
+Suppose $g_1,g_2,h\in G$, then $\left(g_1g_2\right)\cdot h=h\left(g_1g_2
+\right)^{-1}=hg_2^{-1}g_1^{-1}=g_1\cdot \left(hg_2^{-1}\right)=g_1\cdot \left(g_2
+\cdot h\right)$.
+
+Moreover, the map $G\rightarrow G:h\mapsto hg^{-1}$ is a bijection, we leave
+it to the reader to check this.
+\item The trivial action: $G\curvearrowright X: g\cdot x=x$, for all $g\in G,
+x\in X$.
+\end{enumerate}
+\end{example}
+\begin{definition}
+A \textit{right action} of $G$ on $X$ is a function $\beta:G\rightarrow 
+\Sym\left(X\right)$, such that for all $g_1,g_2\in G$, $\beta\left(g_1g_2\right)=
+\beta\left(g_2\right)\circ \beta\left(g_1\right)$. We usually write it as 
+$\beta:X\curvearrowleft G$, and $x\cdot_\beta g$ or $x\cdot g$ for 
+$\beta\left(g\right)\left(x\right)$. With this notation, the requirement of
+$\beta$ can be written as $\left(x\cdot g_1\right)\cdot g_2=x\cdot \left(g_1
+g_2\right)$.
+\end{definition}
+
+So we can define the \textit{right multiplication action} via $h\cdot g=hg$, also,
+$h\cdot g=g^{-1}h$.
+\begin{definition}
+The \textit{shift action} $\sigma:G\curvearrowright \power\left(G\right)$, 
+defined as $g\cdot S:=gS:=\left\lbrace gh:h\in S\right\rbrace$.
+\end{definition}
+
+Notice that $\power\left(G\right)\cong \left\lbrace 0,1\right\rbrace^G$, so we 
+can view this action as $G\curvearrowright \left\lbrace 0,1\right\rbrace^G$.
+More generally, there is a shift action $G\curvearrowright X^G$ for any set
+$X$: take $g\in G$, $f\in X^G$, then $g\cdot f\in X^G$ is a function $G
+\rightarrow X$, given by $\left(g\cdot f\right)\left(h\right):=f\left(g^{-1}h
+\right)$, for all $h\in G$. It is instructive for the reader to verify this is in
+fact an action.
+
+Even more generally, given any action $G\curvearrowright Y$, we can
+``lift'' it to an action $G\curvearrowright X^Y$: for $f\in X^Y$, define 
+$g\cdot f:y\mapsto f\left(g^{-1}\cdot y\right)$.
+
+An important type of action to study is actions of $\left(\Z,+\right)$. What
+does this kind of action look like? Let $\alpha:\Z\curvearrowright X$, then
+$\alpha\left(0\right)=\id_X$, suppose $\alpha\left(1\right):=f\in \Sym\left(X
+\right)$, then $\alpha\left(n\right)=f^n$, for all $n\in \Z$. This is true, since
+we can view $\Z$ as generated by 1, and since $\alpha$ is a homomorphism, it
+must preserve such a structure. \added{On the other hand, for any $f\in\Sym(X)$,
+$n\mapsto f^n$ is a homomorphism $\Z\rightarrow\Sym(X)$, since $f^n\circ f^m=f^{n+m}$
+by the exercise on powers above.} Thus, there is a natural bijection between
+$\left\lbrace \text{actions of $\Z\curvearrowright X$}\right\rbrace$ and 
+$\Sym\left(X\right)$, given by $\alpha\mapsto \alpha\left(1\right)$.
+\begin{example}
+Consider $\alpha:\Z\curvearrowright \left[6\right]$, given by 
+$\alpha\left(1\right)=\begin{bmatrix}
+3 \\
+4 \\
+5 \\
+2 \\
+1 \\
+6
+\end{bmatrix}$. We write it in a vector form, since essentially, elements of $\Sym\left(
+\left[6\right]\right)$ are permutations, so we just need to specify where
+each number goes. The following diagram illustrates this action: \\
+\input{figures/fig08}
+\end{example}
+
+\begin{definition}
+Let $\alpha:G\curvearrowright X, x\in X$. The \textit{orbit} of $x$ under 
+$\alpha$ is the set $G\cdot_\alpha x=G\cdot x:=\left\lbrace g\cdot x:g\in G
+\right\rbrace$. 
+\end{definition}
+\begin{definition}
+The \textit{orbit equivalence relation}, $E_\alpha$, is the binary relation on
+set $X$, given by $xE_\alpha y\Leftrightarrow y\in G\cdot_\alpha x$.
+\end{definition}
+\begin{exercise}
+Verify this is an equivalence relation.
+\end{exercise}
+\begin{exercise}
+\label{orbitsofZ}
+For actions of $\left(\Z,+\right)$, orbits are of the following types: single
+element orbit, two-element orbit, three-element orbit, etc., and another
+type: a long chain that does not end.
+\end{exercise}
+
+The next example introduces an important type of action, which plays a 
+major role in a bunch of concepts in abstract groups.
+
+\begin{example}
+The \textit{conjugation action}, $\alpha_{conj}:G\curvearrowright G: 
+g\cdot h:=ghg^{-1}$. Let's verify it is a homomorphism: $\alpha_{conj}
+\left(g_1g_2\right)\left(h\right)=g_1g_2h\left(g_1g_2\right)^{-1}=g_1g_2h
+g_2^{-1}g_1^{-1}=g_1\alpha_{conj}\left(g_2\right)\left(h\right)g_1^{-1}=
+\alpha_{conj}\left(g_1\right)\circ \alpha_{conj}\left(g_2\right)\left(h\right)$.
+Recall that $\Aut\left(G\right)=\left\lbrace \text{automorphisms of
+$G$}\right\rbrace \leq \Sym\left(G\right)$, and the definition of automorphism
+can be found in item~\ref{auto} of Example~\ref{ch3:concreteExamples}, i.e., functions that preserve compositions of 
+elements. We can effectively view $\alpha_{conj}:G\rightarrow \Aut
+\left(G\right)$. What we need to argue is: for all $g\in G$, $\alpha_{conj}
+\left(g\right):G\rightarrow G$ is a homomorphism, i.e., for any $h_1,h_2\in
+G$, $\alpha_{conj}\left(g\right)\left(h_1h_2\right)=\alpha_{conj}\left(g\right)
+\left(h_1\right)\alpha_{conj}\left(g\right)\left(h_2\right)$.
+\begin{align*}
+\alpha_{conj}\left(g\right)\left(h_1h_2\right) & = gh_1h_2g^{-1} \\
+& = gh_1g^{-1}gh_2g^{-1} \\
+& = \left(gh_1g^{-1}\right)\left(gh_2g^{-1}\right) \\
+& = \alpha_{conj}\left(g\right)\left(h_1\right)\alpha_{conj}\left(g\right)\left(h_2
+\right)
+\end{align*}
+Let's examine the conjugation action on the dihedral group $D_{2n}$. What is the
+orbit of $h$ under conjugation? Clearly, $hhh=h$, and for any rotation
+$g^k$, $g^{-k}hg^k$ is as follows: first rotate 0 to $k$, and $n-k$ to 0, then
+flip it with respect to the fixed 0 axis, which results in $k$ going to $n-k$,
+which can be viewed as the original 0 going to $n-k$. Finally, $g^{-k}$ rotates
+$n-k$ to $n-2k$ and $k$ to 0. It is a bit abstract to talk in this way, the
+following diagram illustrates the behavior: \\
+\input{figures/fig09} \\
+One can view this as the flip with respect to the $n-k$ axis.
+
+Similar to $E_\alpha$, we use $E_{conj}$ to denote the orbit equivalence
+relation under conjugation action, i.e., $g$ and $h$ are conjugate if and only
+if $gE_{conj}h$.
+\end{example}
+
+A quick observation on abelian groups: $G$ is abelian if and only if the 
+conjugation action is trivial.
+
+For the forward implication, notice that $\alpha\left(g\right)\left(h\right)=ghg^{-1}
+=gg^{-1}h=h$. For the converse, $ghg^{-1}=h\rightarrow gh=hg$.
+\begin{definition}
+Let $\text{Sub}\left(G\right):=\left\lbrace H\subseteq G: H\leq G\right\rbrace
+$, instead of conjugating elements, we can extend the definition by 
+conjugating the entire subgroup, i.e., $\alpha_{conj}:G\curvearrowright 
+\text{Sub}\left(G\right)$ by $g\cdot H=gHg^{-1}:=\left\lbrace ghg^{-1}:h\in 
+H\right\rbrace$. Moreover, $g\cdot H$ is actually a subgroup of $G$, so we
+can further extend $E_{conj}:=$ the orbit equivalence relation on $\text{Sub}
+\left(G\right)$. We say two subgroups $H_1,H_2$ are \textit{conjugate} if
+$H_1 E_{conj}H_2$, i.e., $gH_1g^{-1}=H_2$ for some $g\in G$. This 
+even gives an isomorphism between these two subgroups, the mapping is 
+$h_1\mapsto gh_1g^{-1}$, so $H_1 E_{conj}H_2\Rightarrow H_1\cong H_2$.
+\end{definition}
+
+\begin{definition}
+A subgroup $H\leq G$ is \textit{normal} if $G\cdot_{conj} H=\left\lbrace H
+\right\rbrace$, notation: $H\unlhd G$.
+\end{definition}
+
+\begin{example}
+\begin{enumerate}
+\item $\left\lbrace e\right\rbrace$, the trivial subgroup.
+\item If $G$ is abelian, then every subgroup is normal.
+\item $G=D_{2n}$, the dihedral group. $\left\langle h\right\rangle=\left
+\lbrace h,e\right\rbrace$ is not a normal subgroup of $D_{2n}$, define
+$h_i:=$ flip with respect to axis $i$, then $h$ is conjugate to $h_i$ by 
+$g^i$. So $\left\langle h\right\rangle$ is conjugate to $\left\langle h_i\right
+\rangle$, but they are not equal \added{for $i=1$: $h_1(0)=2\neq 0$ since $n\geq 3$,
+so $h_1\notin\langle h\rangle$}.
+
+On the other hand, $\left\langle g\right\rangle\unlhd D_{2n}$ is a normal 
+subgroup: any $g^k$ acting on it results in the same group, and $h\cdot g^i=
+g^{n-i}$.
+\end{enumerate}
+\end{example}
+\begin{definition}
+Let $\alpha:G\curvearrowright X,\beta:G\curvearrowright Y$, a 
+\textit{homomorphism} from $\alpha$ to $\beta$ is a function $\varphi:
+X\rightarrow Y$ such that for any $g\in G,x\in X$, we have $\varphi\left(g
+\cdot_\alpha x\right)=g\cdot_\beta \varphi\left(x\right)$. Another term to
+describe $\varphi$ is, it is $G$-equivariant. A diagram: \\
+\begin{tikzcd}[sep = huge]
+X \arrow[r, "\alpha\left(g\right)"] \arrow[d, "\varphi"] & X \arrow[d, 
+"\varphi"] \\
+Y \arrow[r, "\beta\left(g\right)"] & Y
+\end{tikzcd} \\
+If $\varphi$ is bijective, then $\varphi$ is an \textit{isomorphism}.
+\end{definition}
+\begin{example}
+Consider the following two $\Z$ actions on $\left[5\right]$, i.e., permutations
+on $\left[5\right]$: 
+$\begin{bmatrix}
+3 \\
+4 \\
+5 \\
+2 \\
+1
+\end{bmatrix}$ and $
+\begin{bmatrix}
+2 \\
+1 \\
+4 \\
+5 \\
+3
+\end{bmatrix}$, these two $\Z$ actions are isomorphic. How to figure it 
+out? Notice in the first action, there are two orbits: $1-3-5$ and $2-4$,
+while in the second action, there are also two orbits: $1-2$ and $3-4-5$, 
+so we can build a bijection between these two orbits. More generally, \added{two $\Z$-actions}
+$\alpha,\beta$ are isomorphic $\Leftrightarrow$ there exists a bijection 
+$b:X/E_\alpha \rightarrow Y/E_\beta$, such that each orbit
+$O\in X/E_\alpha$ has the same type, or size, as $b\left(O\right)$, i.e., 
+$|O|=|b\left(O\right)|$. To generalize this idea further, instead of saying the
+size of the orbit is the same, we formalize it using actions: \added{for any group $G$,
+two actions $\alpha,\beta$ are isomorphic if and only if} there exists a
+bijection $b:X/E_\alpha\rightarrow Y/E_\beta$ such that for each orbit
+$O\in X/E_\alpha$, the induced actions $G\curvearrowright O$ and 
+$G\curvearrowright b\left(O\right)$ are isomorphic.
+
+This helps to reduce the problem to studying actions with just one orbit, and
+such actions are called \textit{transitive}.
+\end{example}
+
+In the next part, it is useful to recall Corollary~\ref{canonicalDecomposition}, the 
+canonical decomposition. Let $\alpha:G\curvearrowright X$ be an action,
+pick $x\in X$, define $f_x:G\rightarrow X:g\mapsto g\cdot x$. Apply
+Corollary~\ref{canonicalDecomposition} to $f_x$, we get the following diagram: \\
+\begin{tikzcd}[sep = huge]
+G\arrow[r, twoheadrightarrow] \arrow[dr, bend right, "f_x"] & G/E_{f_x}
+\arrow[r, twoheadrightarrow, hook, "\cong"] & \im\left(f_x\right) 
+\arrow[dl, hook] \\
+& X
+\end{tikzcd} \\
+Where $E_{f_x}$ is the equivalence kernel of $f_x$: Definition~\ref{equivkernel}, i.e.,
+$g_1E_{f_x}g_2\Leftrightarrow f_x\left(g_1\right)=f_x\left(g_2\right)
+\Leftrightarrow g_1\cdot x=g_2\cdot x\Leftrightarrow \left(g_2^{-1}g_1\right)
+\cdot x=x$. Let's leverage this special structure by defining the stabilizer of $x$.
+\begin{definition}
+The \textit{stabilizer} of $x$ is $\Stab\left(x\right):=\left\lbrace g\in G:
+g\cdot x=x\right\rbrace$.
+\end{definition}
+\begin{proposition}
+$\Stab\left(x\right)\leq G$.
+\end{proposition}
+\begin{proof}
+Let's check the three properties in Lemma~\ref{subgroup}.
+\begin{itemize}
+\item First, $e\cdot x=x$. To see this, notice any action is a homomorphism,
+so $\alpha\left(e\right)=\id_X$, therefore, $e\cdot x=x$.
+\item If $g\cdot x=x$, then by the property of homomorphism,
+\added{$g^{-1}\cdot x=g^{-1}\cdot (g\cdot x)=(g^{-1}g)\cdot x=e\cdot x=x$}, so $g^{-1}\in \Stab
+\left(x\right)$.
+\item If $g,h$ both fix $x$, then $\left(gh\right)\cdot x=g\cdot h\cdot x=
+g\cdot x=x$, so $gh\in \Stab\left(x\right)$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{definition}
+Let $H\leq G$, the \textit{left coset equivalence relation} of $H$, denoted
+by $LC_H$ on $G$, is given by $g_1LC_H g_2\Leftrightarrow g_2^{-1}g_1
+\in H$.
+\end{definition}
+
+$LC_H$ is in fact an equivalence relation, and $LC_H$ is the orbit equivalence
+relation under the right action $G\curvearrowleft H:g\cdot h=gh$. The orbits
+of this action are called \textit{left-cosets}. We say that $g_1\in \text{orbit of } g_2\Leftrightarrow g_2^{-1}g_1\in H\Leftrightarrow g_1\in g_2H$. Consider
+$G/LC_H=\left\lbrace gH:g\in G\right\rbrace$, we use $G/H$ as a shorthand
+notation for $G/LC_H$.
+
+Similarly, \textit{right-cosets} of $H$ are the orbits of the left action $H
+\curvearrowright G$ by $h\cdot g=hg$, notation: $H\backslash G=G/RC_H=
+\left\lbrace Hg:g\in G\right\rbrace$.
+
+With this definition, we can write $G/E_{f_x}$ as $G/\Stab\left(x\right)$.
+The next part in the diagram is $\im\left(f_x\right)$. What is $\im\left(f_x
+\right)$? $\im\left(f_x\right)=\left\lbrace f_x\left(g\right):g\in G\right\rbrace=
+\left\lbrace g\cdot x:g\in G\right\rbrace=G\cdot x$, i.e., orbit of $x$. So we
+can complete the diagram as follows: \\
+\begin{tikzcd}[sep = huge]
+G\arrow[r, twoheadrightarrow] \arrow[dr, bend right, "f_x"] & G/\Stab(x) 
+\arrow[r, twoheadrightarrow, hook, "\cong"] & G\cdot x 
+\arrow[dl, hook] \\
+& X
+\end{tikzcd} \\
+This is the \textit{orbit-stabilizer theorem}.
+
+\newpage
+
+\subsection{Orbit-stabilizer theorem}
+\begin{theorem}[Orbit-Stabilizer Theorem]
+\label{orbitstabilizer}
+Let $G$ be a group, $G\curvearrowright X$ be an action, fix $x\in X$, let
+$f_x:G\rightarrow X:g\mapsto g\cdot x$. The following diagram holds: \\
+\begin{tikzcd}[sep = huge]
+G\arrow[r, twoheadrightarrow] \arrow[dr, bend right, "f_x"] & G/\Stab(x) 
+\arrow[r, twoheadrightarrow, hook, "\cong"] & G\cdot x 
+\arrow[dl, hook] \\
+& X
+\end{tikzcd}
+\end{theorem}
+
+\begin{proof}
+Direct application of the canonical decomposition theorem, with \added{$G/E_{f_x}=
+G/\Stab\left(x\right)$} and $\im\left(f_x\right)=G\cdot x$.
+\end{proof}
+
+Let's further explore this diagram. Suppose our action is transitive, i.e., there
+is only one orbit, then $G\cdot x=X$. By orbit-stabilizer, it is isomorphic to
+$G/\Stab\left(x\right)$, i.e., $G$ quotient a subgroup of $G$. This 
+observation leads to the following theorem:
+
+\begin{theorem}
+\label{transitiveaction}
+Let $\alpha:G\curvearrowright X$ be a transitive action, then $\alpha$ is 
+isomorphic to an action $\beta:G\curvearrowright G/H$, for a subgroup
+$H\leq G$.
+\end{theorem} 
+
+\begin{proof}
+The action we consider is given by $g\mapsto \left(aH\mapsto gaH\right)$, it is
+clearly an action:
+$\left(g_1g_2\right)\cdot_\beta aH=g_1g_2aH=g_1\cdot_\beta \left(g_2aH\right)=g_1\cdot_\beta
+\left(g_2\cdot_\beta aH\right)$.
+
+Let's fix an $x\in X$. Since $\alpha$ is transitive, $G\cdot_\alpha x=X$, and by
+Theorem~\ref{orbitstabilizer}, $G\cdot_\alpha x\cong G/\Stab\left(x\right)$. Set
+$H=\Stab\left(x\right)$, define $\varphi:G/H\rightarrow X: gH
+\mapsto g\cdot_\alpha x$. We will show $\varphi$ is
+an isomorphism by showing it's a homomorphism and a bijection. But first of
+all, let's show $\varphi$ is a well-defined function.
+\begin{itemize}
+\item Suppose $g_1H=g_2H$, we need to show that $g_1\cdot_\alpha x=
+g_2\cdot_\alpha x$. Since $g_1H=g_2H$, we have $g_2^{-1}g_1H=H$, this
+means $g_2^{-1}g_1\in H$. Why? Let's prove a lemma for this.
+\begin{lemma}
+Let $H$ be a subgroup of $G$, and $g\in G$, then $gH=H\Rightarrow g\in 
+H$. 
+\end{lemma}
+\begin{proof}[Proof of Lemma]
+Let's do the contrapositive: if $g\not \in H$, then $gH\neq H$. This is clear:
+since $H$ is a subgroup, $e\in H$, so $ge=g\in gH$, but $g\not \in H$, so
+$gH\neq H$.
+\end{proof}
+So $g_2^{-1}g_1\in H$, recall that $H=\Stab\left(x\right)$, which means
+$\left(g_2^{-1}g_1\right)\cdot_\alpha x=x\Rightarrow g_1\cdot_\alpha x=
+g_2\cdot_\alpha x$. 
+\item Homomorphism: Let $y\in X$, our goal: $\varphi\left(g_1\cdot_\beta 
+g_2H\right)=g_1\cdot_\alpha \varphi\left(g_2H\right)$. LHS is just 
+$\varphi\left(g_1g_2H\right)=\left(g_1g_2\right)\cdot_\alpha x$, while RHS
+is $g_1\cdot_\alpha g_2\cdot_\alpha x$, since $\alpha$ is an action, the
+identity holds.
+\item Bijection: Define $\phi:X\rightarrow G/H$ by $y\mapsto gH$, where $g
+\cdot_\alpha x=y$ \added{(such a $g$ exists since $\alpha$ is transitive)}. This is well-defined, since if $g_1\cdot_\alpha x=g_2
+\cdot_\alpha x=y$, then $g_2^{-1}g_1\cdot_\alpha x=x$, which means 
+$g_2^{-1}g_1\in \Stab\left(x\right)$, so $g_1\in g_2H$. Similarly, 
+$g_2\in g_1H$, this shows the mapping is well-defined. Moreover, it is clear
+that $\phi$ is the inverse of $\varphi$, so $\varphi$ is a bijection. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{theorem}
+\label{conjugacyclass}
+Given 2 subgroups $H_1,H_2\leq G$, the actions $G\curvearrowright 
+G/H_1,G\curvearrowright G/H_2$ given by $g\mapsto \left(aH_i\mapsto gaH_i
+\right)$ are isomorphic, if and only if $H_1,H_2$ are conjugate to each other.
+\end{theorem}
+
+\begin{proof}
+Exercise.
+\end{proof}
+
+Combine Theorem~\ref{transitiveaction} and Theorem~\ref{conjugacyclass}, we obtain a 
+1-to-1 correspondence between \[\left\lbrace \text{isomorphism classes of
+transitive actions of $G$}\right\rbrace\] and \[\left\lbrace \text{conjugacy
+classes of subgroups of $G$}\right\rbrace\]
+
+\begin{example}
+Consider $G=\left(\Z,+\right)$. In Exercise~\ref{orbitsofZ}, we have studied orbits of
+$\left(\Z,+\right)$, now let's establish connections between isomorphism
+classes of transitive actions or ``the shape of orbits'' and conjugacy classes
+of subgroups of $\Z$. \\
+\input{figures/fig10} \\
+One way to think of this: an action of $\Z$ is determined by $\alpha\left(1
+\right)=f$, and the corresponding subgroup we choose is $\Stab\left(x
+\right)$, i.e., the integer powers $k$ such that $f^k\left(x\right)=x$.
+If the orbit only contains one element, then any $f^k$ has the property that
+$f^k\left(x\right)=x$, so $\Stab\left(x
+\right)=\Z$. Similarly, if orbits contain 2 elements, then $f^{2k}\left(x\right)=
+x$, so all
+even powers work. If orbit is an infinite chain, then any $f^k$ for $k\neq 0$
+will not become $\id_X$, so only $\left\lbrace 0\right\rbrace$ works.
+\end{example}
+
+\begin{exercise}
+Recall: a group $G$ is cyclic if $G=\left\langle g\right\rangle$ for some 
+$g\in G$, i.e., $G$ is generated by a single element. Show that every
+subgroup \added{of a cyclic group} is cyclic.
+\end{exercise}
+For this exercise, pick the least positive integer power of $g$ \added{in the
+subgroup}, prove it generates the entire subgroup.
+
+Next, we talk about some important applications and corollaries of 
+orbit-stabilizer.
+\begin{enumerate}
+\item Let $H\leq G$, $H\curvearrowright G$ by left multiplication:$h\cdot g
+:=hg$. Take some $g\in G$, consider the diagram:
+\begin{tikzcd}[sep = huge]
+H\arrow[r, twoheadrightarrow] \arrow[dr, bend right] & H/\Stab(g) 
+\arrow[r, twoheadrightarrow, hook, "\cong"] & H\cdot g 
+\arrow[dl, hook] \\
+& G
+\end{tikzcd} \\
+The orbit $H\cdot g$ is the right-coset of $H$ corresponding to $g$: 
+$Hg$. $\Stab\left(g\right)=\left\lbrace h\in H:hg=g\right\rbrace=
+\left\lbrace e\right\rbrace$, so we further have $Hg\cong H/\Stab\left(
+g\right)\cong H$, i.e., every right-coset of $H$ is in bijection with $H$.
+\begin{theorem}[Lagrange]
+\label{lagrange}
+If $G$ is a finite group, $H\leq G$, then $|G|=|H||G/H|$, where we usually
+use $|G:H|$ to denote $|G/H|$, called the \textit{index} of $H$ in $G$.
+\end{theorem}
+\begin{proof}
+By our above observation, each \added{right} coset of $H$ is in bijection with $H$\added{, and
+similarly, using the right action $G\curvearrowleft H:g\cdot h=gh$, whose orbits are the
+left cosets $gH$ and whose stabilizers are trivial, each left coset is
+in bijection with $H$}, which
+means they all have cardinality $|H|$.
+Moreover, either left-cosets or right-cosets partition $G$, and there are 
+$|G/H|$ or $|H\backslash G|$ such cosets in total, so $|G|=|H||G/H|$.
+\end{proof}
+\begin{corollary}
+\label{lagrangeCor}
+$\left|H\right| \mid \left|G\right|$.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{lagrange}, $|G|=|H||G/H|$, and $|G/H|$ is a positive integer.
+\end{proof}
+For instance, if $|G|$ is prime, then subgroups of $G$ are either $\left\lbrace
+e\right\rbrace$ or $G$.
+\begin{exercise}
+Show that the only group of size $p$ a prime, up to isomorphism, is 
+$\Z_p$. 
+\end{exercise}
+One can show such a group must be cyclic: suppose not, then you can
+construct another subgroup of size smaller than $p$, contradicts 
+Theorem~\ref{lagrange}. 
+
+\begin{corollary}
+\label{elementOrder}
+Let $G$ be a finite group, $g\in G$.
+\begin{enumerate}
+\item $\left\lbrace n\in \N^+:g^n=e\right\rbrace\neq \emptyset$
+\item Let $|g|:=\min\left\lbrace n\in \N^+:g^n=e\right\rbrace$, called
+the \textit{order} of $g$, then $g^n=e$ if and only if $|g|\mid n$.
+\item $|g|\mid |G|$, i.e., $g^{|G|}=e$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+\begin{enumerate}
+\item Since $G$ is finite, we cannot keep generating new elements by
+repeatedly powering $g$, so there must exist some positive $i,j\in \N^+$ with
+$j>i$, such that $g^j=g^i\Rightarrow g^{j-i}=e$.
+\item $\left(\Leftarrow\right):$ If $|g|\mid n$, then $n=k|g|$ for some
+integer $k$, so $g^n=g^{k|g|}=\left(g^{|g|}\right)^k=e^k=e$.
+
+$\left(\Rightarrow\right):$ Use the division algorithm. Suppose $|g|\nmid n$,
+so $n=k|g|+r$, for some $0<r<|g|$, so $g^n=g^{k|g|+r}=g^{k|g|}g^r=eg^r=
+g^r=e$, however, $r<|g|$, so contradicts the definition of order.
+\item Consider the subgroup $\left\langle g\right\rangle$, it has size
+$|g|$: every element in $\left\langle g\right\rangle$ can be expressed as
+$g^k$, for $0\leq k<|g|$ \added{(write $g^n=g^{q|g|+r}=g^r$ with $0\leq r<|g|$), and
+these $|g|$ powers are distinct: $g^i=g^j$ with
+$0\leq i<j<|g|$ would give $g^{j-i}=e$ with $0<j-i<|g|$}. By Corollary~\ref{lagrangeCor}, $|g|\mid |G|$, as desired.
+\end{enumerate}
+\end{proof}
+\begin{exercise}
+Let $p$ be a prime number, consider $G=\left(\Z_p\added{\setminus\{0\}},\cdot\right)$.
+\begin{enumerate}
+\item Show this is an abelian group.
+\item Conclude that for every $a\in \Z$, $a^p\equiv a \pmod{p}$, this is
+\textit{Fermat's little theorem}.
+\end{enumerate}
+\end{exercise}
+The first part is a little bit painstaking to show. The second part is just applying
+Corollary~\ref{elementOrder} to $G$ \added{(which has $p-1$ elements), with the
+case $p\mid a$ handled separately}.
+\item Let $\varphi:G\rightarrow H$ be a group homomorphism, it gives rise to
+an action $\alpha_\varphi:G\curvearrowright H$, given by $\left(\alpha_
+\varphi\left(g\right)\right)\left(h\right):=\varphi\left(g\right)h$.
+Let $e_H$ be the identity of $H$, the orbit of $e_H$ is $\im\left(\varphi\right)
+$, since $G\cdot_\alpha e_H=\left\lbrace \varphi\left(g\right):g\in G\right
+\rbrace$. $\Stab\left(e_H\right)=\left\lbrace g\in G:\varphi\left(g\right)
+e_H=e_H\right\rbrace=\left\lbrace g\in G:\varphi\left(g\right)=
+e_H\right\rbrace$, \added{i.e., the preimage of $\{e_H\}$ under $\varphi$}, we call it
+the \textit{kernel} of $\varphi$, denoted by $\ker\left(\varphi\right)$.
+
+\begin{theorem}[First Isomorphism Theorem]
+\label{firstisomorphism}
+Let $\varphi:G\rightarrow H$ be a group homomorphism, then 
+$\im\left(\varphi\right)\cong G/\ker\left(\varphi\right)$.
+\end{theorem}
+\begin{proof}
+Apply orbit-stabilizer, with element $e_H$, so $\Stab\left(e_H\right)=
+\ker\left(\varphi\right)$, and $G\cdot e_H=\im\left(\varphi\right)$.
+\added{So we get a bijection $\psi:G/K\rightarrow\im(\varphi)$, $gK\mapsto\varphi(g)$, where
+$K:=\ker(\varphi)$. If $g_1K=g_1'K$ and $g_2K=g_2'K$, then
+$\psi((g_1g_2)K)=\varphi(g_1)\varphi(g_2)=\varphi(g_1')\varphi(g_2')=\psi((g_1'g_2')K)$,
+so $(g_1g_2)K=(g_1'g_2')K$ since $\psi$ is injective, i.e., $(g_1K)(g_2K):=(g_1g_2)K$
+is well-defined. Moreover, $\psi((g_1K)(g_2K))=\psi(g_1K)\psi(g_2K)$, so $\psi$
+``copies'' the group structure of $\im(\varphi)$ to $G/K$, i.e., $G/K$ is a group and
+$\psi$ is an isomorphism. We will look at this group structure on $G/K$ in the next section.}
+\end{proof}
+\end{enumerate}
+
+\newpage
+
+\subsection{Normal subgroups and kernels}
+In this part we focus on normal subgroups and kernels of homomorphisms. Let
+$\varphi:G\rightarrow H$ be a homomorphism, recall Theorem~\ref{firstisomorphism},
+combine with Theorem~\ref{orbitstabilizer}, we have the following diagram: \\
+\begin{tikzcd}[sep = huge]
+G\arrow[r, twoheadrightarrow] \arrow[dr, bend right, "\varphi"] & 
+G/\ker(\varphi)
+\arrow[r, twoheadrightarrow, hook, "\cong"] & \im(\varphi)
+\arrow[dl, hook] \\
+& H
+\end{tikzcd} \\
+In this diagram, $\im\left(\varphi\right)$ is a subgroup of $H$, by the
+isomorphism between $G/\ker\left(\varphi\right)$ and $\im\left(\varphi\right)
+$, we can ``copy'' the group structure and operation to $G/\ker\left(\varphi
+\right)$. This makes all the arrows in the diagram group homomorphisms. 
+Let $K:=\ker\left(\varphi\right)$, what is the group structure of $G/K$? For
+each choice $C_1,C_2\in G/K$, let's do the most natural thing. Let $C_1=
+g_1K,C_2=g_2K$, then define $C_1C_2:=\left(g_1K\right)\left(g_2K\right)=
+\left(g_1g_2\right)K$. So the group operation on $G/K$ is denoted by 
+$\left(g_1K\right)\left(g_2K\right)=\left(g_1g_2\right)K$.
+
+\begin{theorem}
+\label{normalAndGroup}
+Let $K\leq G$, then there is a group operation on $G/K$ defined by 
+$\left(g_1K\right)\left(g_2K\right)=\left(g_1g_2\right)K$ if and only if $K$ is a
+\textbf{normal} subgroup.
+\end{theorem}
+
+\begin{proof}
+$\left(\Leftarrow\right):$ Assume $K$ is normal, we need to check that the
+group operation is well-defined, i.e., if $g_1K=g_1'K,g_2K=g_2'K$, then 
+$\left(g_1g_2\right)K=\left(g_1'g_2'\right)K$. Since $g_1K=g_1'K$, we have
+$g_1^{-1}g_1'K=K$, so $g_1^{-1}g_1'\in K$, similarly, $g_2^{-1}g_2'\in K$.
+\added{Since $K$ is normal, $K=g_2^{-1}Kg_2$, so $g_2^{-1}(g_1^{-1}g_1')g_2\in K$,
+and therefore $g_2^{-1}g_1^{-1}g_1'g_2'=(g_2^{-1}g_1^{-1}g_1'g_2)(g_2^{-1}g_2')\in K$},
+which means 
+$\left(g_1g_2\right)^{-1}\left(g_1'g_2'\right)\in K$, therefore, 
+$\left(g_1g_2\right)^{-1}\left(g_1'g_2'\right)K=K\Rightarrow 
+\left(g_1g_2\right)K=\left(g_1'g_2'\right)K$, as desired.
+
+$\left(\Rightarrow\right):$ Suppose $G/K$ is a group, we want to show that
+$K\unlhd G$, this means for any $g\in G$, $K=gKg^{-1}$. Take $g\in G$.
+
+$\left(\subseteq\right):$ We can reuse some arguments in the converse 
+part, i.e., suppose $g_1K=g_1'K,g_2K=g_2'K$, then $\left(g_1g_2\right)K=
+\left(g_1'g_2'\right)K$, this means that $K=\left(g_1g_2\right)^{-1}\left(g_1'
+g_2'\right)K=g_2^{-1}g_1^{-1}g_1'g_2'K$, so $g_2^{-1}g_1^{-1}g_1'g_2'\in K$,
+$g_1^{-1}g_1'g_2'g_2^{-1}\in g_2Kg_2^{-1}$. Moreover, \added{this holds whenever $g_1^{-1}g_1'\in K$ and $g_2^{-1}g_2'\in K$, and we use
+it to show $K\subseteq gKg^{-1}$.} Now, for any $k\in K$, let's take \added{$g_1=e$,
+$g_1'=k$ and $g_2=g_2'=g$, then $g_1^{-1}g_1'g_2'g_2^{-1}=e^{-1}kgg^{-1}=k$, and
+clearly, $e^{-1}k\in K$ and $g^{-1}g=e\in K$}, so we have $k\in gKg^{-1}$.
+
+$\left(\supseteq\right):$ Since $K\leq G,K\subseteq gKg^{-1}$, we have 
+$Kg\subseteq gK\Rightarrow g^{-1}Kg\subseteq K$. Set $h=g^{-1}$, so
+we have $hKh^{-1}\subseteq K$\added{, and since $g$ is arbitrary, replacing $g$ by
+$g^{-1}$ gives $gKg^{-1}\subseteq K$}, as desired.
+\end{proof}
+
+We abstract the argument in the $\supseteq$ part into a Lemma:
+\begin{lemma}
+\label{normalContainment}
+If $K\leq G$ satisfies $K\subseteq gKg^{-1}$ \added{for all $g\in G$ (equivalently,
+$gKg^{-1}\subseteq K$ for all $g\in G$)}, then $K$ is normal.
+\end{lemma}
+In fact, if $\alpha:G\curvearrowright X$ and $Y\subseteq X$ such that 
+$Y\subseteq g\cdot_\alpha Y$ \added{for all $g\in G$}, then $g\cdot_\alpha Y=Y$
+\added{for all $g\in G$}.
+\begin{corollary}
+\label{normalKernel}
+A subgroup $K\leq G$ is a kernel of some homomorphism if and only if $K$
+is normal in $G$.
+\end{corollary}
+\begin{proof}
+$\left(\Rightarrow\right):$ Let $K=\ker\left(\varphi\right)$ with $\varphi:G
+\rightarrow H$, by Theorem~\ref{firstisomorphism}, $G/K\cong \im\left(\varphi\right)$
+as groups. By Theorem~\ref{normalAndGroup}, $K\unlhd G$.
+
+$\left(\Leftarrow\right):$ Suppose $K$ is normal, by Theorem~\ref{normalAndGroup},
+$G/K$ is a group and $G\twoheadrightarrow G/K$, the quotient map, is a 
+homomorphism, we claim the kernel is $K$. What is the identity of $G/K$?
+It is $K$, since $\left(gK\right)\left(eK\right)=\left(ge\right)K=gK$. Moreover,
+what elements $g\in G$ satisfy $gK=K$? Exactly the elements in $K$.
+\end{proof}
+
+Let $\left\lbrace *\right\rbrace$ be a one-element trivial group, if $K\unlhd
+G$, consider the following sequence: \\
+\begin{tikzcd}[sep = huge]
+\left\lbrace *\right\rbrace \arrow[r] & K \arrow[r, hook] & G 
+\arrow[r, twoheadrightarrow] & G/K \arrow[r] & \left\lbrace *\right\rbrace
+\end{tikzcd} \\
+In this sequence, the image of every homomorphism is equal to the kernel
+of the next.
+\begin{itemize}
+\item $\im\left(\left\lbrace *\right\rbrace \rightarrow K\right)=\left\lbrace e_K
+\right\rbrace$, $\ker\left(K\hookrightarrow G\right)=\left\lbrace e_K\right
+\rbrace$
+\item $\im\left(K\hookrightarrow G\right)=K$, $\ker\left(G\twoheadrightarrow
+G/K\right)=K$
+\item \added{$\im\left(G\twoheadrightarrow G/K\right)=G/K$, $\ker\left(G/K\rightarrow
+\left\lbrace *\right\rbrace\right)=G/K$}
+\end{itemize}
+\begin{definition}
+The sequence with the above property is called an \textit{exact} sequence.
+\end{definition}
+
+\begin{exercise}
+Let $K,G,H$ be groups, suppose we have a sequence of homomorphisms
+which is exact: \\
+\begin{tikzcd}[sep = huge]
+\left\lbrace *\right\rbrace \arrow[r] & K \arrow[r] & G \arrow[r] & H \arrow[r]
+& \left\lbrace *\right\rbrace
+\end{tikzcd} \\
+Show that $K\cong K'\unlhd G,H\cong G/K'$.
+\end{exercise}
+
+\begin{exercise}[important]
+Suppose $\varphi:G\rightarrow H$ is a homomorphism, then
+\begin{enumerate}
+\item $\varphi$ is surjective $\Leftrightarrow$ $\im\left(\varphi\right)=H$
+\item $\varphi$ is injective $\Leftrightarrow$ $\ker\left(\varphi\right)=\left
+\lbrace e_G\right\rbrace$
+\end{enumerate}
+\end{exercise}
+Both parts are not hard to show, but the result is very useful.
+
+\begin{definition}
+A group $G$ is \textit{simple} if the only normal subgroups of $G$ are $G$
+and $\left\lbrace e\right\rbrace$.
+\end{definition}
+\begin{exercise}
+$\left(\Z_n,+_n\right)$ is simple if and only if $n$ is prime.
+\end{exercise}
+Notice $\left(\Z_n,+_n\right)$ is abelian, so every subgroup is normal. If 
+$n$ is not prime, then it has subgroups other than $G$ and $\left\lbrace e
+\right\rbrace$, so it's not simple.
+\newpage
+
+\subsection{Groups and counting}
+In this section, we use the structure of groups to facilitate counting, especially,
+we study the famous necklace problem.
+\begin{lemma}[Burnside]
+\label{burnside}
+Let $\alpha:G\curvearrowright X$ be an action of a finite group $G$, on a 
+finite set $X$. Then \[\underbrace{|X/E_\alpha|}_{\text{number of orbits}}=
+\frac{1}{|G|}\sum_{g\in G}|\underbrace{\left\lbrace x\in X:g\cdot x=x\right
+\rbrace}_{\text{points fixed by $g$}}|\]
+\end{lemma}
+Before proving the lemma, let's first look at an example.
+
+\begin{example}
+Suppose $\alpha:G\curvearrowright X$ is an action such that for any $x\in
+X$, $\Stab\left(x\right)=\left\lbrace e\right\rbrace$, such actions are
+called \textit{free}. By orbit-stabilizer, every orbit is isomorphic to 
+$G/\Stab\left(x\right)\cong G$, so every orbit has size $|G|$, and there are
+$\frac{|X|}{|G|}$ orbits in total. For each $g\in G$, $|\left\lbrace x\in X:g\cdot 
+x=x\right\rbrace|=\begin{cases}
+0, & \text{if $g\neq e$} \\
+|X|, & \text{if $g=e$}
+\end{cases}$, so RHS is also $\frac{|X|}{|G|}$.
+\end{example}
+\begin{proof}
+Let's do some calculations.
+\begin{align*}
+|X/E_\alpha| & = \sum_{O\in X/E_\alpha} 1 \\
+& = \sum_{O\in X/E_\alpha}\sum_{x\in O}\frac{1}{|O|} \\
+& = \sum_{x\in X}\frac{1}{|G\cdot x|} && \text{orbits partition $X$} 
+\end{align*}
+By orbit-stabilizer, $G\cdot x\cong G/\Stab\left(x\right)$, so 
+$|G\cdot x|=|G/\Stab\left(x\right)|=|G|/|\Stab\left(x\right)|$, where
+the last equality is due to Theorem~\ref{lagrange}, so we can write $|X/E_\alpha|$ as:
+\begin{align*}
+|X/E_\alpha| & = \sum_{x\in X}\frac{1}{|G\cdot x|} \\
+& = \sum_{x\in X}\frac{|\Stab\left(x\right)|}{|G|} \\
+& = \frac{1}{|G|} \sum_{x\in X}|\Stab\left(x\right)| \\
+& = \frac{1}{|G|}\sum_{x\in X}\sum_{g\in G} \delta\left(g\cdot x=x\right) && 
+\text{$\delta\left(\cdot\right)$ is the indicator function} \\
+& = \frac{1}{|G|}\sum_{g\in G}\sum_{x\in X} \delta\left(g\cdot x=x\right) \\
+& = \frac{1}{|G|}\sum_{g\in G}|\left\lbrace x\in X:g\cdot x=x\right\rbrace|
+\qedhere
+\end{align*}
+\end{proof}
+
+\begin{example}
+How many different types of necklaces with $n$ gems of $k$ kinds are there,
+if the necklaces are the same up to rotation? Let's first look at $n=4,k=2$: \\
+\input{figures/fig11} \\
+Let $G:$ all rotations, $X:k^n$ configurations of necklaces, so the problem
+reduces to counting the number of orbits of the action $G\curvearrowright X$
+by rotating one configuration.
+
+In this setting, $|G|=n$: we can rotate one configuration clockwise up to
+$n-1$ steps. $|X|=k^n$, so in general, number of orbits $=\frac{1}{n}
+\sum_{s\in \Z_n}|\left\lbrace x\in X: s\cdot x=x\right\rbrace|$. Let's examine
+our $n=4,k=2$ case.
+\begin{itemize}
+\item For $s=0$, all $2^4=16$ configurations are fixed.
+\item For $s=1$, only 2 configurations, namely, all squares or all triangles 
+are fixed points.
+\item For $s=2$, diagonals must be the same, so 4 configurations.
+\item For $s=3$, only 2 configurations.
+\end{itemize}
+By Lemma~\ref{burnside}, the count is $\frac{1}{4}\left(16+2+4+2\right)=6$.
+\end{example}
+\begin{exercise}
+Show that $|\left\lbrace x\in X:s\cdot x=x\right\rbrace|=k^{\gcd\left(
+n,s\right)}$.
+\end{exercise}
+\begin{exercise}
+What is the count, if you can flip the necklace?
+\end{exercise}
+For the second exercise, choose $G=D_{2n}$.
+\begin{corollary}[P\'olya]
+\label{Polya}
+Let $G$ be a finite group, $X,Y$ finite sets, and $\alpha:G\curvearrowright
+X$ be an action. For each $g\in G$, let $c\left(g\right)$ be the number of 
+cycles in the permutation $\alpha\left(g\right)$ on $X$, i.e., the number of
+orbits in the action $\Z\curvearrowright X:1\mapsto \alpha\left(g\right)$.
+The action $\alpha$ gives rise to an action $G\curvearrowright Y^X$ by
+$\left(g\cdot f\right)\left(x\right):=f\left(g^{-1}\cdot x\right)$, i.e., the
+\textit{shift} action. Then the number of orbits of this action is equal to
+$\frac{1}{|G|}\sum_{g\in G}|Y|^{c\left(g\right)}$.
+\end{corollary}
+\begin{proof}
+\begin{align*}
+\text{number of orbits} & = \frac{1}{|G|}\sum_{g\in G}
+|\left\lbrace f\in Y^X:g\cdot f=f\right\rbrace| \\
+& = \frac{1}{|G|}\sum_{g\in G}|\left\lbrace f\in Y^X:f\left(x
+\right)=f\left(g^{-1}\cdot x\right),\forall x\in X\right\rbrace|
+&& \parbox[t]{4cm}{\raggedright this means $f$ is constant on cycles in $\alpha\left(
+g\right)$} \\
+& = \frac{1}{|G|}\sum_{g\in G}|Y|^{c\left(g\right)}
+\qedhere
+\end{align*}
+\end{proof}
+
